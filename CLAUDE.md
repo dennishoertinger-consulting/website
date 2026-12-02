@@ -10,6 +10,8 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
   Website immer per Branch und PR pushen und nach grünem Deploy-Check selbst mergen, ohne weitere Rückfrage;
   danach kurz Bescheid sagen (mit Vorschau-Screenshot). Ausnahmen mit Rückfrage: Workflow, Sicherheitsregeln,
   Analytics, rechtliche Texte und alles, was sich nicht per Revert zurückholen lässt.
+- Vor jedem Merge prüfen, ob sich im SharePoint-Ordner `Website/Texte/1_Seiten/neu` seit dem Einbau etwas geändert hat
+  (Dennis, 02.12.2026). Wenn ja: Änderungen erst nachziehen, dann mergen.
 - Niemals private Daten (Privatadresse, private E-Mail, Fotos Dritter) committen.
 - Datenschutz/DSGVO hat höchste Priorität: keine externen Ressourcen. Einzige Ausnahme: Google Analytics 4,
   lädt nur nach Einwilligung im Hinweis (Entscheidung Dennis, 25.11.2026). Ohne Zustimmung keine Cookies, kein Tracking.

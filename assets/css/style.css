@@ -1198,6 +1198,157 @@ html:not(.js) .quote-ctrl {
   }
 }
 
+/* ---------- Startseite: kleine H1 über dem Claim ---------- */
+.hero-claim {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.hero-h1 {
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.hero-m .hero-h1 {
+  color: #FFFFFF;
+}
+.hero-d .hero-h1 {
+  font-size: 17px;
+  color: var(--schiefer);
+  margin-bottom: 24px;
+}
+
+/* ---------- Kompetenzen: weiße Kacheln mit Linien-Icon ---------- */
+.klist {
+  display: grid;
+  gap: 12px;
+}
+.kitem {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.kitem svg {
+  margin-bottom: 6px;
+}
+.kitem-title {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.kitem-text {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--schiefer);
+}
+.kitem .step-list {
+  margin-top: 6px;
+}
+.kitem .step-list li {
+  font-size: 15px;
+  padding: 10px 0;
+}
+@media (min-width: 900px) {
+  .klist {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .klist-lang {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .kitem {
+    padding: 32px;
+  }
+}
+
+.krows li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid var(--linie);
+}
+.krows li:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+.krows .kitem-title {
+  font-size: 17px;
+}
+.krows .kitem-text {
+  margin-top: 2px;
+  font-size: 15px;
+}
+@media (min-width: 900px) {
+  .krows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+  }
+  .krows li:nth-child(2) {
+    border-top: 0;
+    padding-top: 4px;
+  }
+}
+/* Vier Tabs auf schmalen Handys: kleinere Schrift, damit „Analysieren“ passt */
+@media (max-width: 420px) {
+  .switch-tab {
+    font-size: 13px;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+}
+
+/* ---------- Leistungen: Sprungmarken, Einstieg ---------- */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.jump a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+.start-list {
+  display: grid;
+  gap: 0;
+}
+.start-list > div {
+  border-top: 1px solid var(--linie);
+  padding: 16px 0;
+}
+.start-list dt {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.start-list dd {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--schiefer);
+}
+.pronomen {
+  font-weight: 400;
+  color: var(--schiefer);
+  font-size: 0.55em;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+[id] {
+  scroll-margin-top: 96px;
+}
+
 /* ---------- Projektliste: Kachel mit Icon, Titel, eine Zeile ---------- */
 .plist {
   display: grid;
@@ -1530,7 +1681,8 @@ html:not(.js) .quote-ctrl {
 .stepcard {
   padding: 24px;
 }
-.stepcard h2 {
+.stepcard h2,
+.stepcard h3 {
   margin-top: 28px;
   font-size: 26px;
   line-height: 1.2;
@@ -1563,7 +1715,8 @@ html:not(.js) .quote-ctrl {
     grid-template-columns: 46% 1fr;
     gap: 24px;
   }
-  .stepcard h2 {
+  .stepcard h2,
+  .stepcard h3 {
     margin-top: 40px;
     font-size: 32px;
   }
