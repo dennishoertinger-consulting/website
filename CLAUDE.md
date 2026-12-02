@@ -6,8 +6,10 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
 
 ## Arbeitsweise
 - Vor jedem Auftrag die wichtigsten Rückfragen gebündelt stellen. Genauigkeit vor Tempo.
-- Das Repo ist öffentlich. Jeder Push ist eine Veröffentlichung: erst Inhalt freigeben lassen,
-  dann direkt vor dem Push eine ausdrückliche zweite Bestätigung einholen.
+- Das Repo ist öffentlich. Jeder Push ist eine Veröffentlichung. Seit 02.12.2026 (Dennis): Änderungen an der
+  Website immer per Branch und PR pushen und nach grünem Deploy-Check selbst mergen, ohne weitere Rückfrage;
+  danach kurz Bescheid sagen (mit Vorschau-Screenshot). Ausnahmen mit Rückfrage: Workflow, Sicherheitsregeln,
+  Analytics, rechtliche Texte und alles, was sich nicht per Revert zurückholen lässt.
 - Niemals private Daten (Privatadresse, private E-Mail, Fotos Dritter) committen.
 - Datenschutz/DSGVO hat höchste Priorität: keine externen Ressourcen. Einzige Ausnahme: Google Analytics 4,
   lädt nur nach Einwilligung im Hinweis (Entscheidung Dennis, 25.11.2026). Ohne Zustimmung keine Cookies, kein Tracking.
