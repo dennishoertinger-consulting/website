@@ -63,11 +63,11 @@
    Blau bleibt #0000FF, auf Schwarz nur groß (Claim) oder als Fläche (Cursor). Links dort weiß. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --grund: #0F1214;
+    --grund: #23292F;        /* aufgehellt (Dennis 02.12.2026): schwarze Karten heben sich ab */
     --weiss: #000000;
     --schwarz: #FFFFFF;
     --schiefer: #939BA4;
-    --linie: #22272C;
+    --linie: #333A41;
     --link: #FFFFFF;
   }
 }
@@ -422,7 +422,7 @@ strong {
   z-index: 50;
   max-width: var(--wrap);
   margin: calc(-1 * env(safe-area-inset-top)) auto 0;
-  padding: 12px;
+  padding: 12px 24px;
   /* iOS: Leiste bleibt unter Statusleiste/Dynamic Island sichtbar, auch wenn Safari beim Scrollen verschiebt */
   padding-top: calc(12px + env(safe-area-inset-top));
 }
@@ -457,6 +457,24 @@ strong {
 @media (max-width: 899px) {
   .nav.is-over {
     margin-bottom: -76px;
+  }
+  /* Kontrast: Über dem hellen Foto (oben, noch transparent) ist die Schrift in beiden Modi schwarz.
+     Beim Scrollen bekommt die Pille ihre Fläche (Light weiß, Night schwarz) und die passende Schrift. */
+  .nav.is-over:not(.is-scrolled) .nav-pill {
+    color: #000000;
+  }
+}
+/* Night: beim Scrollen schwarze Pille mit heller Kontur, damit sie sich von schwarzen Karten abhebt */
+@media (prefers-color-scheme: dark) {
+  .nav.is-scrolled .nav-pill {
+    box-shadow: 0 0 0 1px #4A535C, 0 8px 28px rgba(0, 0, 0, 0.4);
+  }
+}
+/* Night: Projekt-Kacheln auf schwarzen Karten brauchen eine eigene Fläche */
+@media (prefers-color-scheme: dark) {
+  .card .pitem-tile,
+  .pitem .pitem-tile {
+    background: var(--grund);
   }
 }
 .nav-links {
