@@ -38,6 +38,7 @@
   --r-karte: 12px;
   --r-button: 10px;
   --r-leiste: 16px;
+  --r-pille: 999px;        /* Ausnahme zur CI: nur Menüleiste (Name, Burger, Links), Entscheidung Dennis 02.12.2026 */
 
   /* Unterstrich-Cursor (relativ zur Schriftgröße des Elements) */
   --cursor-w: 0.49em;
@@ -312,6 +313,29 @@ strong {
 .sec {
   margin-top: var(--sec);
 }
+/* Weiße Abschnitte stehen dicht beieinander (12 px, wie die Kacheln), Dennis 02.12.2026 */
+.sec.shell {
+  margin-top: 12px;
+}
+.sec.shell-text {
+  margin-top: 0;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+.stack > .sec-head:first-child {
+  padding-top: 40px;
+  padding-bottom: 8px;
+}
+@media (min-width: 900px) {
+  .sec.shell-text {
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+  .stack > .sec-head:first-child {
+    padding-top: 72px;
+    padding-bottom: 16px;
+  }
+}
 .center {
   text-align: center;
 }
@@ -404,38 +428,44 @@ strong {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 4px;
-  background: var(--weiss);
-  border-radius: var(--r-leiste);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0);
-  transition: box-shadow 0.25s;
 }
-.nav.is-scrolled .nav-bar {
+/* Name, Burger und (Desktop) Links sind je eine Pille: oben transparent, beim Scrollen weiß mit Schatten */
+.nav-pill {
+  border-radius: var(--r-pille);
+  background: transparent;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0);
+  transition: background-color 0.25s, box-shadow 0.25s;
+}
+.nav.is-scrolled .nav-pill {
+  background: var(--weiss);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
 }
 .nav-name {
   display: flex;
   align-items: center;
   height: 48px;
-  padding: 0 16px;
-  border-radius: var(--r-button);
+  padding: 0 20px;
+  border-radius: var(--r-pille);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+/* Startseite mobil: Leiste liegt über dem Foto */
+@media (max-width: 899px) {
+  .nav.is-over {
+    margin-bottom: -72px;
+  }
 }
 .nav-links {
   display: none;
 }
 .nav-burger,
 .menu-close {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  display: grid;
+  place-items: center;
+  width: 64px;
   height: 48px;
-  padding: 0 16px;
-  border-radius: var(--r-button);
-  font-size: 15px;
-  font-weight: 600;
+  border-radius: var(--r-pille);
 }
 @media (min-width: 900px) {
   .nav {
@@ -450,6 +480,9 @@ strong {
     gap: 4px;
     padding: 4px 4px 4px 12px;
     font-size: 15px;
+  }
+  .nav-cta {
+    border-radius: var(--r-pille);
   }
   .nav-links a.nav-link {
     padding: 10px 12px;
@@ -543,11 +576,8 @@ strong {
   flex: none;
   border-radius: var(--r-button);
 }
-.menu-proj .tile .logo-grau {
-  width: 72%;
-}
-.menu-proj .tile .logo-inspirationlabs {
-  height: 50% !important;
+.menu-proj .tile {
+  color: #FFFFFF;
 }
 .menu-proj-title {
   flex: 1;
@@ -661,7 +691,7 @@ strong {
 /* ---------- Startseite: Hero ---------- */
 .hero-m {
   position: relative;
-  height: 660px;
+  height: max(600px, calc(100svh - 92px));
   border-radius: var(--r-karte);
   overflow: hidden;
   background: var(--linie);
@@ -680,6 +710,16 @@ strong {
 .hero-m .claim {
   position: relative;
   font-size: 84px;
+}
+/* Breiter Button unter dem Foto */
+.btn-wide {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  font-size: 17px;
+}
+.hero-btn {
+  margin-top: 12px;
 }
 /* Mit Foto: „make work“ weiß auf dem dunklen unteren Bildteil */
 .hero-m.has-photo .claim {
@@ -715,6 +755,10 @@ strong {
   line-height: 1.5;
   color: var(--schiefer);
   max-width: 38ch;
+}
+.hero-d-text .btn {
+  align-self: flex-start;
+  margin-top: -16px;
 }
 .hero-d .photo {
   flex: 1 1 420px;
@@ -832,10 +876,118 @@ html.js .switch-panel > p.step.is-active {
   }
 }
 
+/* ---------- Abschnitte: Label und Karte ---------- */
+/* Kleines Abschnittslabel (Ausnahme zur CI „keine Overlines“, Entscheidung Dennis 02.12.2026) */
+.label {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--schiefer);
+}
+.sec-card {
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.sec-card .label + .h-sec {
+  margin-top: -8px;
+}
+.sec-card .body + .body {
+  margin-top: -4px;
+}
+.sec-card-lead {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.sec-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 8px;
+}
+.stack {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 900px) {
+  .label {
+    font-size: 17px;
+  }
+  .sec-card {
+    padding: clamp(48px, 6vw, 88px) clamp(28px, 5vw, 64px);
+    gap: 28px;
+  }
+  .sec-card > * {
+    width: 100%;
+    max-width: 832px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .sec-card-lead {
+    font-size: 32px;
+  }
+  .sec-head {
+    padding: 0;
+    gap: 16px;
+  }
+}
+
+/* ---------- Werte: Tabs mit Icon (wie „Offerings“) ---------- */
+.vtabs {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -20px;
+  padding: 4px 20px;
+  scroll-padding: 0 20px;
+}
+.vtabs::-webkit-scrollbar {
+  display: none;
+}
+.vtab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--schiefer);
+  white-space: nowrap;
+  transition: color 250ms var(--ease);
+}
+.vtab svg {
+  flex: none;
+}
+.vtab[aria-selected='true'] {
+  color: var(--schwarz);
+}
+.vpanel > p.step {
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--schwarz);
+}
+@media (min-width: 900px) {
+  .vtabs {
+    margin: 0;
+    padding: 4px 0;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+  .vpanel > p.step {
+    font-size: 28px;
+  }
+}
+
 /* ---------- Haltung ---------- */
 .haltung {
-  font-size: 52px;
-  line-height: 0.98;
+  font-size: 40px;
+  line-height: 1.02;
   font-weight: 700;
   letter-spacing: -0.045em;
 }
@@ -860,10 +1012,7 @@ html.js .switch-panel > p.step.is-active {
 
 /* ---------- Startseite: Zitate ---------- */
 .quotes-card {
-  padding: 40px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+  gap: 24px;
 }
 .quote-stage {
   display: grid;
@@ -882,12 +1031,43 @@ html.js .quote:not(.is-active) {
 html:not(.js) .quote + .quote {
   margin-top: 40px;
 }
+.quote {
+  gap: 14px;
+}
 .quote blockquote {
-  font-size: 24px;
-  line-height: 1.3;
+  font-size: 18px;
+  line-height: 1.45;
   font-weight: 400;
-  letter-spacing: -0.02em;
-  max-width: 30ch;
+  max-width: 60ch;
+}
+.quote blockquote p + p {
+  margin-top: 12px;
+}
+.quote figcaption {
+  font-size: 15px;
+  color: var(--schiefer);
+}
+.ref-full[hidden],
+.ref-short[hidden] {
+  display: none;
+}
+html:not(.js) .ref-short,
+html:not(.js) .ref-more {
+  display: none;
+}
+html:not(.js) .ref-full {
+  display: block;
+}
+.ref-more {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: -6px;
+  color: var(--link);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
 }
 .caps {
   text-transform: uppercase;
@@ -913,12 +1093,8 @@ html:not(.js) .quote-ctrl {
   margin-left: 8px;
 }
 @media (min-width: 900px) {
-  .quotes-card {
-    padding: clamp(48px, 6vw, 88px) clamp(28px, 5vw, 64px);
-    gap: 40px;
-  }
   .quote blockquote {
-    font-size: clamp(28px, 3.2vw, 40px);
+    font-size: 20px;
   }
 }
 
@@ -991,6 +1167,131 @@ html:not(.js) .quote-ctrl {
   }
   .proj-title {
     font-size: 26px;
+  }
+}
+
+/* ---------- Projektliste: Kachel mit Icon, Titel, eine Zeile ---------- */
+.plist {
+  display: grid;
+  gap: 12px;
+}
+.pitem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  min-height: 104px;
+  transition: color var(--t-hover) var(--ease);
+}
+.pitem-tile {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  background: var(--kachel);
+  color: #FFFFFF;
+  border-radius: var(--r-button);
+}
+.pitem-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.pitem-title {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.pitem-sub {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--schiefer);
+}
+@media (hover: hover) {
+  .pitem:hover .pitem-title {
+    color: var(--link);
+  }
+}
+@media (min-width: 900px) {
+  .plist {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pitem {
+    padding: 20px;
+  }
+  .pitem-tile {
+    width: 88px;
+    height: 88px;
+  }
+  .pitem-title {
+    font-size: 20px;
+  }
+}
+
+/* Projekt-Detailseite */
+.pd-head {
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.pd-head .pitem-tile {
+  width: 88px;
+  height: 88px;
+}
+.pd-head .lead {
+  margin-top: -8px;
+}
+.pd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: -8px 0 -8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--schiefer);
+}
+.pd-text p {
+  font-size: 19px;
+  line-height: 1.5;
+}
+.pd-text p + p {
+  margin-top: 20px;
+}
+.credits {
+  display: grid;
+  gap: 20px;
+}
+.credits dt {
+  font-size: 17px;
+  line-height: 1.4;
+}
+.credits dd {
+  margin: 2px 0 0;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--schiefer);
+}
+@media (min-width: 900px) {
+  .pd-head {
+    padding: clamp(48px, 6vw, 88px) clamp(28px, 5vw, 64px);
+  }
+  .pd-head > * {
+    width: 100%;
+    max-width: 832px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .pd-text p {
+    font-size: 21px;
+  }
+  .credits {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 32px;
   }
 }
 
@@ -1173,6 +1474,11 @@ html:not(.js) .quote-ctrl {
     grid-template-columns: 1fr 1fr;
     height: 640px;
   }
+  .subhero.is-solo {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 480px;
+  }
   .subhero-text {
     padding: 104px 64px 64px;
     display: flex;
@@ -1338,6 +1644,31 @@ html:not(.js) .quote-ctrl {
 }
 .more.is-open {
   grid-template-rows: 1fr;
+}
+html:not(.js) .more {
+  grid-template-rows: 1fr;
+}
+html:not(.js) .more-btn {
+  display: none;
+}
+/* In Abschnittskarten: zugeklappter Text nimmt keinen Platz ein */
+.sec-card .more p {
+  margin-top: 16px;
+}
+.sec-card .more > div > :first-child {
+  margin-top: 0;
+}
+.sec-card .more-btn {
+  margin-top: -4px;
+  align-self: flex-start;
+}
+html.js .sec-card .more:not(.is-open) {
+  margin-top: -20px;
+}
+@media (min-width: 900px) {
+  html.js .sec-card .more:not(.is-open) {
+    margin-top: -28px;
+  }
 }
 .more p {
   margin-top: 20px;
