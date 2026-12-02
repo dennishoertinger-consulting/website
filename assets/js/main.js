@@ -51,10 +51,10 @@
     });
   }
 
-  /* ---------- Tabs „Drei Schritte“ ---------- */
-  document.querySelectorAll('.switch').forEach(function (sw) {
-    var tabs = sw.querySelectorAll('.switch-tab');
-    var panels = sw.parentNode.querySelectorAll('.switch-panel .step');
+  /* ---------- Tabs (Arbeitsweise, Werte) ---------- */
+  document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var tabs = box.querySelectorAll('[role="tab"]');
+    var panels = box.querySelectorAll('[role="tabpanel"]');
     function select(i, focus) {
       var n = (i + tabs.length) % tabs.length;
       tabs.forEach(function (t, k) {
@@ -66,6 +66,10 @@
         p.setAttribute('aria-hidden', String(k !== n));
       });
       if (focus) tabs[n].focus();
+      var bar = tabs[n].parentNode;
+      if (bar.scrollWidth > bar.clientWidth) {
+        bar.scrollTo({ left: Math.max(0, tabs[n].offsetLeft - bar.offsetLeft - 20), behavior: reduce ? 'auto' : 'smooth' });
+      }
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { select(i); });
@@ -79,6 +83,21 @@
     select(0);
   });
 
+  /* ---------- Referenzen: „Ganze Referenz lesen“ ---------- */
+  function setRef(q, open) {
+    var b = q.querySelector('.ref-more');
+    if (!b) return;
+    q.querySelector('.ref-short').hidden = open;
+    q.querySelector('.ref-full').hidden = !open;
+    b.setAttribute('aria-expanded', String(open));
+    b.textContent = open ? 'Weniger anzeigen' : 'Ganze Referenz lesen';
+  }
+  document.querySelectorAll('.ref-more').forEach(function (b) {
+    var q = b.closest('.quote');
+    setRef(q, false);
+    b.addEventListener('click', function () { setRef(q, b.getAttribute('aria-expanded') !== 'true'); });
+  });
+
   /* ---------- Zitate: eins nach dem anderen, endlos ---------- */
   document.querySelectorAll('[data-quotes]').forEach(function (box) {
     var items = box.querySelectorAll('.quote');
@@ -86,6 +105,7 @@
     var cur = 0;
     function show(i) {
       cur = (i + items.length) % items.length;
+      items.forEach(function (q) { setRef(q, false); });
       items.forEach(function (q, k) {
         q.classList.toggle('is-active', k === cur);
         q.setAttribute('aria-hidden', String(k !== cur));

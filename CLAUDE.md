@@ -23,9 +23,11 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
 - Farben: Eisgrau #EFF2F5 (Seitengrund), Weiß (Kacheln), Schwarz (Text, primäre Buttons, Kontakt, Projekt-Kacheln),
   Schiefer #56606B (Nebentext), Linie #D9DEE4. Klein-Blau #0000FF nur für Claim „better“, Unterstrich-Cursor und Links („Mehr“).
   Keine Verläufe, keine Pillen, keine blauen Buttons, keine Kreise. Radien nur 10 (Buttons), 12 (Karten), 16 (Menüleiste).
+  Ausnahme (Dennis, 02.12.2026): Menüleiste als zwei Pillen (Name, Burger) mit voller Rundung (`--r-pille`).
 - Schrift (selbst gehostet in `assets/fonts/`): Space Grotesk 700 nur Claim, Geist für alles andere, Geist Mono nur kleine Beschriftungen.
 - Light ist Standard, Night über `prefers-color-scheme` (Werte aus der CI). Breakpoint Desktop ab 900 px.
-- Viel Luft, minimal, keine Overlines. Schatten nur an der Menüleiste beim Scrollen.
+- Viel Luft, minimal. Overlines nur als kleines Abschnittslabel (`.label`, Schiefer, normale Schreibweise; Dennis, 02.12.2026).
+- Fließtext liegt immer auf einer weißen Karte; auf dem Eisgrau nur Buttons, große Zitate/Kernsätze und Überschriften. Schatten nur an der Menüleiste beim Scrollen.
 - Bewegung: „better“ wird getippt, Cursor blinkt dauerhaft; Abschnittsüberschriften tippen sich beim Scrollen.
   Bei `prefers-reduced-motion` steht alles sofort.
 
