@@ -90,6 +90,7 @@ html {
 }
 body {
   margin: 0;
+  padding-top: env(safe-area-inset-top);
   background: var(--grund);
   color: var(--schwarz);
   font-family: var(--font);
@@ -420,8 +421,10 @@ strong {
   top: 0;
   z-index: 50;
   max-width: var(--wrap);
-  margin: 0 auto;
+  margin: calc(-1 * env(safe-area-inset-top)) auto 0;
   padding: 12px;
+  /* iOS: Leiste bleibt unter Statusleiste/Dynamic Island sichtbar, auch wenn Safari beim Scrollen verschiebt */
+  padding-top: calc(12px + env(safe-area-inset-top));
 }
 .nav-bar {
   display: flex;
@@ -443,17 +446,17 @@ strong {
 .nav-name {
   display: flex;
   align-items: center;
-  height: 48px;
+  height: 52px;
   padding: 0 20px;
   border-radius: var(--r-pille);
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 /* Startseite mobil: Leiste liegt über dem Foto */
 @media (max-width: 899px) {
   .nav.is-over {
-    margin-bottom: -72px;
+    margin-bottom: -76px;
   }
 }
 .nav-links {
@@ -463,8 +466,8 @@ strong {
 .menu-close {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 48px;
+  width: 68px;
+  height: 52px;
   border-radius: var(--r-pille);
 }
 @media (min-width: 900px) {
@@ -515,7 +518,7 @@ strong {
   background: var(--weiss);
   display: flex;
   flex-direction: column;
-  padding: 12px 12px 32px;
+  padding: calc(12px + env(safe-area-inset-top)) 12px calc(32px + env(safe-area-inset-bottom));
   overflow-y: auto;
   opacity: 0;
   visibility: hidden;
@@ -533,7 +536,6 @@ strong {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4px;
 }
 .menu-top .nav-name,
 .menu-close {
@@ -692,6 +694,14 @@ strong {
 .hero-m {
   position: relative;
   height: max(600px, calc(100svh - 92px));
+}
+/* iOS Safari 26: svh rechnet die schwebende Leiste großzügig ab, sonst bliebe unten ein Streifen frei */
+@supports (-webkit-touch-callout: none) {
+  .hero-m {
+    height: max(600px, calc(100svh - 64px));
+  }
+}
+.hero-m {
   border-radius: var(--r-karte);
   overflow: hidden;
   background: var(--linie);
