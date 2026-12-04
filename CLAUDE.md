@@ -37,7 +37,7 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
 - Viel Luft, minimal. Overlines nur als kleines Abschnittslabel (`.label`, Schiefer, normale Schreibweise; Dennis, 02.12.2026).
 - Text liegt IMMER auf einer weißen Karte (Dennis, 04.12.2026: „niemals Text ohne Kachel“). Auf dem Eisgrau nur Buttons
   und der große Kernsatz der Startseite.
-- Projekte: blaue Kacheln (#0000FF) mit weißem Icon (Ausnahme zur CI, Dennis 04.12.2026). Mehrere Karten nebeneinander
+- Projekte: schwarze Kacheln mit großem weißem Icon (blau am 04.12.2026 getestet und verworfen). Mehrere Karten nebeneinander
   werden als ganze Karten gewischt (Swipe), nicht innerhalb einer Karte geblättert.
 - Typografie nach Vorbild portorocha.com: Hierarchie über Größe und Farbe, Überschriften 600, Karten 24 px Innenabstand mobil. Schatten nur an der Menüleiste beim Scrollen.
 - Bewegung: „better“ wird getippt, Cursor blinkt dauerhaft; Abschnittsüberschriften tippen sich beim Scrollen.

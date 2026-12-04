@@ -1293,14 +1293,6 @@ html:not(.js) .quote-ctrl {
     padding-top: 4px;
   }
 }
-/* Vier Tabs auf schmalen Handys: kleinere Schrift, damit „Analysieren“ passt */
-@media (max-width: 420px) {
-  .switch-tab {
-    font-size: 13px;
-    padding-left: 2px;
-    padding-right: 2px;
-  }
-}
 
 /* ---------- Leistungen: Sprungmarken, Einstieg ---------- */
 .jump {
@@ -2615,4 +2607,57 @@ html.js .ref-card .quote:not(.is-active) {
 .swipe-komp,
 .swipe-proj {
   align-items: stretch;
+}
+
+/* Arbeitsweise-Tabs mobil: 2 × 2 statt vier gequetschter Spalten (Dennis 04.12.2026) */
+@media (max-width: 899px) {
+  .switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .switch-tab {
+    min-height: 56px;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 0 14px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .switch-tab svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+  }
+}
+
+/* Projekte: Kacheln wieder schwarz (CI), Icons größer (Dennis 04.12.2026) */
+.pcard-tile,
+.pd-tile,
+.menu-proj .tile {
+  background: var(--kachel);
+}
+.pcard-tile svg {
+  width: 30%;
+  height: auto;
+  stroke-width: 1.2;
+}
+.pgrid .pcard-tile svg {
+  width: 38%;
+}
+.pd-tile svg {
+  width: 56%;
+  height: auto;
+  stroke-width: 1.3;
+}
+.menu-proj .tile svg {
+  width: 50%;
+  height: auto;
+}
+@media (prefers-color-scheme: dark) {
+  .pcard .pcard-tile,
+  .pd-tile {
+    background: var(--grund);
+  }
 }
