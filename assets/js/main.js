@@ -83,6 +83,59 @@
     select(0);
   });
 
+  /* ---------- Swipe-Karten (Referenzen, Projekte, Leistungen) ---------- */
+  document.querySelectorAll('[data-swipe]').forEach(function (wrap) {
+    var track = wrap.querySelector('.swipe');
+    var items = Array.prototype.slice.call(track.children);
+    var count = wrap.querySelector('.swipe-count');
+    var prev = wrap.querySelector('[data-dir="-1"]');
+    var next = wrap.querySelector('[data-dir="1"]');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function pos(i) { return items[i].offsetLeft - items[0].offsetLeft; }
+    function current() {
+      var x = track.scrollLeft, best = 0, d = Infinity;
+      items.forEach(function (el, i) { var dd = Math.abs(pos(i) - x); if (dd < d) { d = dd; best = i; } });
+      return best;
+    }
+    function update() {
+      var i = current();
+      if (count) count.textContent = (i + 1) + ' / ' + items.length;
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      var ctrl = wrap.querySelector('.swipe-ctrl');
+      if (ctrl) ctrl.hidden = track.scrollWidth <= track.clientWidth + 2;
+    }
+    [prev, next].forEach(function (b) {
+      if (!b) return;
+      b.addEventListener('click', function () {
+        var i = Math.max(0, Math.min(items.length - 1, current() + Number(b.dataset.dir)));
+        track.scrollTo({ left: pos(i), behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
+    var raf = 0;
+    track.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; update(); });
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+
+  /* ---------- Menü offen: Statusleiste (theme-color) weiß statt grau ---------- */
+  (function () {
+    var menu = document.getElementById('menu');
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    if (!menu || !metas.length) return;
+    var orig = Array.prototype.map.call(metas, function (m) { return m.getAttribute('content'); });
+    new MutationObserver(function () {
+      var open = menu.getAttribute('aria-hidden') === 'false';
+      metas.forEach(function (m, i) {
+        var dark = (m.getAttribute('media') || '').indexOf('dark') > -1;
+        m.setAttribute('content', open ? (dark ? '#000000' : '#FFFFFF') : orig[i]);
+      });
+    }).observe(menu, { attributes: true, attributeFilter: ['aria-hidden'] });
+  })();
+
   /* ---------- Referenzen: „Ganze Referenz lesen“ ---------- */
   function setRef(q, open) {
     var b = q.querySelector('.ref-more');
