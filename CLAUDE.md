@@ -12,6 +12,9 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
   Analytics, rechtliche Texte und alles, was sich nicht per Revert zurückholen lässt.
 - Vor jedem Merge prüfen, ob sich im SharePoint-Ordner `Website/Texte/1_Seiten/neu` seit dem Einbau etwas geändert hat
   (Dennis, 02.12.2026). Wenn ja: Änderungen erst nachziehen, dann mergen.
+  Die Dateinamen bleiben gleich (Dateien werden überschrieben). Maßgeblich ist die erste Zeile jeder Datei
+  („Fassung N“, Datum) und das Änderungsdatum der Datei selbst. Nicht auf die SharePoint-Suche verlassen
+  (deren Index hinkt hinterher), sondern jede Datei im Ordner einzeln öffnen.
 - Niemals private Daten (Privatadresse, private E-Mail, Fotos Dritter) committen.
 - Datenschutz/DSGVO hat höchste Priorität: keine externen Ressourcen. Einzige Ausnahme: Google Analytics 4,
   lädt nur nach Einwilligung im Hinweis (Entscheidung Dennis, 25.11.2026). Ohne Zustimmung keine Cookies, kein Tracking.
