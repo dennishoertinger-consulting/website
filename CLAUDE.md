@@ -18,7 +18,8 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
 
 ## Sprache und Inhalt
 - Berufsbezeichnung nur „IT Consultant“ / „IT Consulting“.
-- Leser mit „du“ ansprechen. Claim: „make work better_“. CTA überall „Work with me“.
+- Leser mit „du“ ansprechen. Claim: „make work better_“. CTA in der Menüleiste „Work with me“, in Kontaktblöcken
+  und Buttons im Inhalt „Schreib mir“ (Dennis, 04.12.2026).
 - Ton: Dennis' eigene Sprache, fachlich fundiert, ruhig, keine Buzzwords, kein Werbeton,
   kein Technik-Bashing. Keine Kennzahlen, stattdessen Zitate aus Arbeitszeugnissen.
 
@@ -31,7 +32,11 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
 - Schrift (selbst gehostet in `assets/fonts/`): Space Grotesk 700 nur Claim, Geist für alles andere, Geist Mono nur kleine Beschriftungen.
 - Light ist Standard, Night über `prefers-color-scheme` (Werte aus der CI). Breakpoint Desktop ab 900 px.
 - Viel Luft, minimal. Overlines nur als kleines Abschnittslabel (`.label`, Schiefer, normale Schreibweise; Dennis, 02.12.2026).
-- Fließtext liegt immer auf einer weißen Karte; auf dem Eisgrau nur Buttons, große Zitate/Kernsätze und Überschriften. Schatten nur an der Menüleiste beim Scrollen.
+- Text liegt IMMER auf einer weißen Karte (Dennis, 04.12.2026: „niemals Text ohne Kachel“). Auf dem Eisgrau nur Buttons
+  und der große Kernsatz der Startseite.
+- Projekte: blaue Kacheln (#0000FF) mit weißem Icon (Ausnahme zur CI, Dennis 04.12.2026). Mehrere Karten nebeneinander
+  werden als ganze Karten gewischt (Swipe), nicht innerhalb einer Karte geblättert.
+- Typografie nach Vorbild portorocha.com: Hierarchie über Größe und Farbe, Überschriften 600, Karten 24 px Innenabstand mobil. Schatten nur an der Menüleiste beim Scrollen.
 - Bewegung: „better“ wird getippt, Cursor blinkt dauerhaft; Abschnittsüberschriften tippen sich beim Scrollen.
   Bei `prefers-reduced-motion` steht alles sofort.
 

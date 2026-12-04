@@ -2229,3 +2229,390 @@ html.js .sec-card .more:not(.is-open) {
     scroll-behavior: auto !important;
   }
 }
+
+/* =====================================================================
+   Feinschliff 04.12.2026 (Dennis): Typografie und Abstände nach dem
+   Vorbild portorocha.com, Swipe-Karten, Projekte als blaue Kacheln.
+   Grundlagen (Farben, Schriften, Radien) bleiben CI V13.
+   ===================================================================== */
+
+/* Typografie: Hierarchie über Größe und Farbe, nicht über Fettheit */
+.h-page,
+.h-sec,
+.stepcard h2,
+.stepcard h3,
+.contact h2,
+.haltung,
+.statement {
+  font-weight: 600;
+}
+.sec-card-lead {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.kitem-title,
+.pitem-title,
+.pcard-title,
+.start-list dt,
+.credits dt {
+  font-weight: 500;
+}
+.label {
+  font-size: 15px;
+}
+@media (max-width: 899px) {
+  .h-page {
+    font-size: 34px;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+  .h-sec {
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .sec-card-lead {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+  .haltung {
+    font-size: 36px;
+    line-height: 1.05;
+  }
+  .contact h2 {
+    font-size: 28px;
+    line-height: 1.12;
+  }
+  /* Karten: einheitlich 24 px Innenabstand, 16 px Rhythmus */
+  .sec-card,
+  .pd-head {
+    padding: 24px;
+    gap: 16px;
+  }
+  .sec-card .label + .h-sec,
+  .sec-card .label + .h-page {
+    margin-top: -8px;
+  }
+}
+/* Tab-Inhalte wie Fließtext (17 px, Schiefer) */
+.switch-panel > p.step,
+.vpanel > p.step {
+  font-size: 17px;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: var(--schiefer);
+}
+.strong {
+  font-weight: 600;
+  color: var(--schwarz);
+}
+.text-link {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 4px;
+}
+.page-head .h-page {
+  max-width: 16ch;
+}
+
+/* ---------- Swipe: ganze Karten wischen ---------- */
+.swipe {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 86%;
+  gap: 12px;
+  align-items: start;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin: 0 -12px;
+  padding: 0 12px;
+  scroll-padding: 0 12px;
+}
+.swipe::-webkit-scrollbar {
+  display: none;
+}
+.swipe > li {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.swipe-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.swipe-ctrl .icon-btn {
+  background: var(--weiss);
+}
+.swipe-ctrl .icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.swipe-count {
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--schiefer);
+}
+@media (min-width: 900px) {
+  .swipe {
+    grid-auto-columns: calc((100% - 24px) / 3);
+    margin: 0;
+    padding: 0;
+    scroll-padding: 0;
+  }
+  .swipe-refs,
+  .swipe-steps {
+    grid-auto-columns: calc((100% - 12px) / 2);
+  }
+}
+
+/* Referenz-Karten */
+.ref-card {
+  padding: 24px;
+}
+.ref-card .quote {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+.ref-card blockquote {
+  font-size: 18px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Schritte und Kompetenzen als Karten (Leistungen) */
+.swipe .stepcard {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+.swipe .stepcard h3 {
+  margin-top: 24px;
+  font-size: 24px;
+}
+.swipe .stepcard .body {
+  margin-top: 8px;
+}
+.swipe .stepcard .step-list li:first-child {
+  border-top: 1px solid var(--linie);
+  padding-top: 12px;
+}
+.swipe .stepcard .step-result {
+  margin-top: auto;
+}
+.swipe .kitem {
+  padding: 24px;
+}
+@media (min-width: 900px) {
+  .swipe .stepcard {
+    display: flex;
+    padding: 40px;
+  }
+}
+
+/* ---------- Projekte: blaue Kacheln mit weißem Icon (Ausnahme zur CI, Dennis 04.12.2026) ---------- */
+.pcard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px 8px 20px;
+}
+.pcard-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--blau);
+  color: #FFFFFF;
+  border-radius: var(--r-button);
+}
+.pcard-title {
+  display: block;
+  margin: 16px 12px 0;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.pcard-sub {
+  display: block;
+  margin: 4px 12px 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--schiefer);
+}
+@media (hover: hover) {
+  .pcard:hover .pcard-title {
+    color: var(--link);
+  }
+}
+.pgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.pgrid .pcard-tile {
+  aspect-ratio: 1;
+}
+.pgrid .pcard-title {
+  margin: 12px 8px 0;
+  font-size: 16px;
+}
+.pgrid .pcard-sub {
+  margin: 4px 8px 0;
+  font-size: 14px;
+}
+@media (min-width: 900px) {
+  .pgrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pgrid .pcard-tile {
+    aspect-ratio: 4 / 3;
+  }
+  .pgrid .pcard-title {
+    margin: 16px 12px 0;
+    font-size: 19px;
+  }
+  .pgrid .pcard-sub {
+    margin: 4px 12px 0;
+    font-size: 15px;
+  }
+}
+.pd-tile {
+  width: 88px;
+  height: 88px;
+  display: grid;
+  place-items: center;
+  background: var(--blau);
+  color: #FFFFFF;
+  border-radius: var(--r-button);
+}
+.pd-tile-s {
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+.next-proj {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.next-proj .pcard-title,
+.next-proj .pcard-sub {
+  margin-left: 0;
+  margin-right: 0;
+}
+.next-proj .pcard-title {
+  margin-top: 0;
+}
+.menu-proj .tile {
+  background: var(--blau);
+}
+.pd-text p {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--schiefer);
+}
+.pd-text b {
+  color: var(--schwarz);
+  font-weight: 600;
+}
+@media (min-width: 900px) {
+  .pd-text p {
+    font-size: 19px;
+  }
+}
+
+/* ---------- Über mich: Foto zuerst, Text auf Karte ---------- */
+.about-grid {
+  display: grid;
+  gap: 12px;
+}
+.about-photo {
+  height: min(560px, 72svh);
+  border-radius: var(--r-karte);
+  overflow: hidden;
+}
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.about-intro .more-btn {
+  align-self: flex-start;
+}
+.edu-head {
+  margin-top: 16px;
+}
+@media (min-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+  .about-photo {
+    height: auto;
+    min-height: 640px;
+  }
+  .about-intro {
+    justify-content: flex-end;
+  }
+}
+
+/* ---------- Menü: durchgehend weiß, Monogramm statt Name ---------- */
+.menu-top .menu-close {
+  background: transparent;
+}
+.menu-logo {
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-button);
+  overflow: hidden;
+}
+.menu-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.menu-top {
+  padding: 0 12px;
+}
+
+/* Startseite: Foto füllt den ersten Bildschirm (kein Button mehr darunter) */
+.hero-m {
+  height: max(600px, calc(100svh - 24px));
+}
+@supports (-webkit-touch-callout: none) {
+  .hero-m {
+    height: max(600px, calc(100svh + 4px));
+  }
+}
+
+/* Swipe-Referenzen: jede Karte sichtbar (altes Einzel-Slider-Verhalten aus) */
+html.js .ref-card .quote,
+html.js .ref-card .quote:not(.is-active) {
+  visibility: visible;
+  grid-area: auto;
+}
+/* Grid-Kinder dürfen schmaler als ihr Inhalt werden (sonst schiebt die Swipe-Spur die Seite breit) */
+.stack > *,
+.swipe-wrap {
+  min-width: 0;
+}
+/* Schritte und Kompetenzen: Karten in einer Reihe gleich hoch */
+.swipe-steps,
+.swipe-komp,
+.swipe-proj {
+  align-items: stretch;
+}
