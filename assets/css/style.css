@@ -2609,21 +2609,29 @@ html.js .ref-card .quote:not(.is-active) {
   align-items: stretch;
 }
 
-/* Arbeitsweise-Tabs mobil: 2 × 2 statt vier gequetschter Spalten (Dennis 04.12.2026) */
+/* Arbeitsweise-Tabs mobil: eine Reihe nebeneinander, jeder Tab in natürlicher Breite,
+   die Reihe lässt sich seitlich wischen (Dennis 04.12.2026: nebeneinander, aber nicht gequetscht) */
 @media (max-width: 899px) {
   .switch {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
     gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .switch::-webkit-scrollbar {
+    display: none;
   }
   .switch-tab {
-    min-height: 56px;
+    flex: none;
+    min-height: 52px;
     flex-direction: row;
     justify-content: flex-start;
     gap: 10px;
-    padding: 0 14px;
+    padding: 0 18px 0 14px;
     font-size: 15px;
     font-weight: 500;
+    scroll-snap-align: start;
   }
   .switch-tab svg {
     width: 22px;
