@@ -2678,3 +2678,399 @@ html.js .ref-card .quote:not(.is-active) {
     background: var(--grund);
   }
 }
+
+/* =====================================================================
+   CI V14 „kompakt“ (freigegeben 05.12.2026, Entscheidungen Dennis 05.12.):
+   kleinere Schriften, engere Abstände, Zeilenlisten, Text-Tabs.
+   Ausnahme: Menüleiste bleibt zwei Pillen, bündig mit den Kacheln.
+   ===================================================================== */
+:root {
+  --rand: 8px;
+  --kachel-gap: 8px;
+  --kachel-pad: 20px;
+  --fs-h1: 26px;
+  --fs-h2: 22px;
+  --fs-statement: 24px;
+  --fs-h3: 15px;
+  --fs-text: 15px;
+  --fs-klein: 13px;
+  --fs-label: 11px;
+  --fs-button: 14px;
+  --fs-zitat: 17px;
+  --lh-text: 1.5;
+}
+@media (min-width: 1024px) {
+  :root {
+    --rand: 12px;
+    --kachel-pad: 24px;
+    --fs-h1: 36px;
+    --fs-h2: 28px;
+    --fs-statement: 40px;
+    --fs-h3: 16px;
+    --fs-text: 16px;
+    --fs-klein: 14px;
+    --fs-label: 12px;
+    --fs-button: 15px;
+    --fs-zitat: 20px;
+  }
+}
+/* Night nach V13/V14 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grund: #0F1214;
+    --schiefer: #939BA4;
+    --linie: #22272C;
+  }
+}
+
+/* Raster: Seitenrand und Kachelabstand */
+.shell,
+.shell-text {
+  padding-left: var(--rand);
+  padding-right: var(--rand);
+}
+.sec.shell,
+.contact-wrap.is-tight {
+  margin-top: var(--kachel-gap);
+}
+.stack,
+.about-grid {
+  gap: var(--kachel-gap);
+}
+/* Menüleiste: Pillen bündig mit den Kacheln */
+.nav {
+  padding: calc(8px + env(safe-area-inset-top)) var(--rand) 8px;
+}
+@media (max-width: 899px) {
+  .nav.is-over {
+    margin-bottom: -68px;
+  }
+}
+.nav-name {
+  padding: 0 18px;
+}
+
+/* Hero */
+@media (max-width: 899px) {
+  .hero-m .claim {
+    font-size: 76px;
+  }
+  .hero-m {
+    height: max(560px, calc(100svh - 16px));
+  }
+}
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 899px) {
+    .hero-m {
+      height: max(560px, calc(100svh + 12px));
+    }
+  }
+}
+
+/* Kachel */
+.sec-card,
+.pd-head,
+.ref-card,
+.swipe .stepcard {
+  padding: var(--kachel-pad);
+  gap: 14px;
+}
+@media (min-width: 900px) {
+  .sec-card,
+  .pd-head {
+    padding: var(--kachel-pad);
+    gap: 16px;
+  }
+  .sec-card > *,
+  .pd-head > * {
+    max-width: none;
+  }
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--schiefer);
+}
+.sec-card .label + .h-sec,
+.sec-card .label + .h-page,
+.pd-head .label + .h-page {
+  margin-top: -6px;
+}
+
+/* Schrift */
+.h-page {
+  font-size: var(--fs-h1);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+.h-sec,
+.contact h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.statement-card {
+  padding: var(--kachel-pad);
+}
+.haltung {
+  font-size: var(--fs-statement);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+.body,
+.lead,
+.pd-text p,
+.switch-panel > p.step,
+.step-result {
+  font-size: var(--fs-text);
+  line-height: var(--lh-text);
+}
+.sec-card-lead {
+  font-size: calc(var(--fs-text) + 3px);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.more-link,
+.text-link,
+.ref-more,
+.jump a {
+  font-size: var(--fs-button);
+  font-weight: 500;
+}
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: var(--fs-button);
+  font-weight: 600;
+  border-radius: var(--r-button);
+}
+
+/* Zeilenlisten (Kompetenzen, Projekte, Werdegang) */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rows > li {
+  border-top: 1px solid var(--linie);
+}
+.krows > li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 12px;
+  padding: 11px 0;
+}
+.krows > li:first-child {
+  padding-top: 11px;
+}
+.krows svg {
+  margin-top: 1px;
+  color: var(--schwarz);
+}
+.row-title {
+  display: block;
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.row-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-klein);
+  line-height: 1.45;
+  color: var(--schiefer);
+}
+.prow {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 0;
+}
+.prow-tile {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-button);
+  background: var(--grund);
+  color: var(--schwarz);
+}
+@media (hover: hover) {
+  .prow:hover .row-title {
+    color: var(--link);
+  }
+}
+.row-end {
+  border-top: 1px solid var(--linie);
+  padding-top: 12px;
+  margin-top: -14px;
+}
+@media (min-width: 1024px) {
+  .krows {
+    display: block;
+  }
+  .krows > li:nth-child(2) {
+    border-top: 1px solid var(--linie);
+    padding-top: 11px;
+  }
+}
+
+/* Segment-Tabs (nur Text) */
+.seg {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--grund);
+  border-radius: var(--r-button);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seg::-webkit-scrollbar {
+  display: none;
+}
+.seg-tab {
+  flex: 1 0 auto;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--schiefer);
+  transition: background-color 200ms var(--ease), color 200ms var(--ease);
+}
+.seg-tab[aria-selected='true'] {
+  background: var(--weiss);
+  color: var(--schwarz);
+}
+@media (min-width: 1024px) {
+  .seg-tab {
+    font-size: 13px;
+  }
+}
+
+/* Referenzen: Karten wischen, Quelle mit Zähler */
+.swipe {
+  gap: var(--kachel-gap);
+  margin: 0 calc(-1 * var(--rand));
+  padding: 0 var(--rand);
+  scroll-padding: 0 var(--rand);
+  grid-auto-columns: 88%;
+}
+.swipe-refs {
+  align-items: stretch;
+}
+.ref-card {
+  display: flex;
+  flex-direction: column;
+}
+.ref-card .quote {
+  gap: 10px;
+}
+.ref-card blockquote {
+  font-size: var(--fs-zitat);
+  line-height: 1.4;
+}
+.ref-card figcaption {
+  font-size: var(--fs-klein);
+  color: var(--schiefer);
+}
+@media (min-width: 900px) {
+  .swipe {
+    margin: 0;
+    padding: 0;
+    grid-auto-columns: calc((100% - var(--kachel-gap)) / 2);
+  }
+}
+
+/* Leistungen: Schritt-Karten kompakt */
+.swipe .stepcard h3 {
+  margin-top: 14px;
+  font-size: calc(var(--fs-h2) - 2px);
+}
+.swipe .stepcard .step-list li {
+  font-size: var(--fs-klein);
+  padding: 9px 0;
+}
+.start-list > div {
+  padding: 11px 0;
+}
+.start-list dt {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+.start-list dd {
+  font-size: var(--fs-klein);
+}
+
+/* Projektdetail */
+.pd-tile {
+  width: 56px;
+  height: 56px;
+}
+.credits dt {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+.credits dd {
+  font-size: var(--fs-klein);
+}
+
+/* Kontaktblock: weiße Taste über volle Breite */
+.contact {
+  padding: var(--kachel-pad);
+  gap: 16px;
+}
+.contact .btn {
+  width: 100%;
+}
+
+/* Fußzeile: ohne Kachel, kompakt */
+.footer {
+  padding: 32px calc(var(--rand) + 12px) 32px;
+  gap: 12px;
+}
+.footer-top {
+  gap: 8px;
+}
+.footer-claim {
+  font-size: 16px;
+}
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  font-size: 13px;
+}
+.footer-nav a {
+  min-height: 32px;
+}
+.footer-nav a + a::before {
+  content: '·';
+  padding: 0 6px;
+  color: var(--schiefer);
+}
+.footer-legal {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.seg:not(.seg-5) .seg-tab {
+  flex: 1 1 auto;
+  padding: 0 6px;
+}
+.footer-legal button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
