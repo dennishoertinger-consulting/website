@@ -2609,34 +2609,43 @@ html.js .ref-card .quote:not(.is-active) {
   align-items: stretch;
 }
 
-/* Arbeitsweise-Tabs mobil: eine Reihe nebeneinander, jeder Tab in natürlicher Breite,
-   die Reihe lässt sich seitlich wischen (Dennis 04.12.2026: nebeneinander, aber nicht gequetscht) */
+/* Arbeitsweise-Tabs mobil: alle vier sichtbar, Icon oben, Text darunter (Dennis 05.12.2026).
+   Luft entsteht, weil nur das Icon eine Fläche bekommt (44 px), nicht der ganze Tab. */
 @media (max-width: 899px) {
   .switch {
-    display: flex;
-    gap: 4px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    scroll-snap-type: x proximity;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    padding: 0;
+    background: transparent;
   }
-  .switch::-webkit-scrollbar {
-    display: none;
-  }
-  .switch-tab {
-    flex: none;
-    min-height: 52px;
-    flex-direction: row;
-    justify-content: flex-start;
+  .switch-tab,
+  .switch-tab[aria-selected='true'] {
+    min-height: 0;
+    padding: 4px 0;
+    flex-direction: column;
     gap: 10px;
-    padding: 0 18px 0 14px;
-    font-size: 15px;
+    background: transparent;
+    font-size: 13px;
     font-weight: 500;
-    scroll-snap-align: start;
+    letter-spacing: -0.005em;
+    color: var(--schiefer);
   }
   .switch-tab svg {
+    box-sizing: content-box;
     width: 22px;
     height: 22px;
-    flex: none;
+    padding: 11px;
+    border-radius: var(--r-button);
+    background: var(--grund);
+    transition: background-color 250ms var(--ease), color 250ms var(--ease);
+  }
+  .switch-tab[aria-selected='true'] {
+    color: var(--schwarz);
+  }
+  .switch-tab[aria-selected='true'] svg {
+    background: var(--schwarz);
+    color: var(--weiss);
   }
 }
 
