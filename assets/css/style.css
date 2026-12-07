@@ -3468,13 +3468,60 @@ html.js .ref-card .quote:not(.is-active) {
     font-size: 112px;
   }
 }
-/* Über mich: Foto über dem Text, wie mobil */
-@media (min-width: 900px) {
-  .about-grid {
-    grid-template-columns: 1fr;
+
+/* Startseite Desktop: Claim und Foto als zwei Kacheln nebeneinander (wie bis 07.12.) */
+@media (min-width: 1024px) {
+  .hero-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--kachel-gap);
   }
-  .about-photo {
-    min-height: 0;
-    height: 640px;
+  .hero-claim {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--kachel-pad);
+    min-height: 560px;
+    box-sizing: border-box;
+  }
+  .hero-claim .claim {
+    font-size: 88px;
+    color: var(--schwarz);
+  }
+  .hero-photo {
+    position: relative;
+    border-radius: var(--r-karte);
+    overflow: hidden;
+  }
+  .hero-photo picture,
+  .hero-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 15%;
+  }
+}
+
+/* „Schreib mir“: eigener Button über die volle Breite (Dennis 07.12.2026) */
+.btn-block {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--r-button);
+}
+@media (min-width: 1024px) {
+  .only-narrow {
+    display: none;
+  }
+  .only-wide {
+    display: block;
+  }
+  .hero-pair.only-wide {
+    display: grid;
   }
 }
