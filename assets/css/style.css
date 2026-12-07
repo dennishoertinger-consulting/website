@@ -3482,18 +3482,10 @@ html.js .ref-card .quote:not(.is-active) {
   margin-left: 0;
 }
 
-/* Menüleiste: beim Runterscrollen aus dem Bild, beim Hochscrollen zurück (Dennis 07.12.2026).
+/* Menüleiste: wird beim Scrollen 1:1 aus dem Bild geschoben (JS), beim Hochscrollen zurück (Dennis 07.12.2026).
    Night: keine helle Kontur mehr um die Pillen. */
 .nav {
-  transition: transform 0.3s var(--ease);
-}
-.nav.is-hidden {
-  transform: translateY(calc(-100% - 12px));
-}
-@media (prefers-reduced-motion: reduce) {
-  .nav {
-    transition: none;
-  }
+  will-change: transform;
 }
 @media (prefers-color-scheme: dark) {
   .nav.is-scrolled .nav-pill {
