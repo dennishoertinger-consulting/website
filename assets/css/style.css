@@ -2105,3 +2105,5 @@ html.js .ref-card .quote:not(.is-active) {
 @media (min-width: 900px) {
   .newsletter .nl-fields {
     grid-template-columns: 1fr 1fr;
+  }
+}
