@@ -3656,3 +3656,67 @@ html.js .ref-card .quote:not(.is-active) {
     inset: 0;
   }
 }
+
+/* Startseite: „Schreib mir“ als eigene klickbare Kachel (Dennis 07.12.2026) */
+.write-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--kachel-pad);
+  color: var(--schwarz);
+  text-decoration: none;
+}
+.write-tile-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.write-tile-text {
+  font-size: var(--fs-h2);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.write-tile svg {
+  flex: none;
+  transition: transform var(--t-hover) var(--ease);
+}
+@media (hover: hover) {
+  .write-tile:hover .write-tile-text,
+  .write-tile:hover svg {
+    color: var(--link);
+  }
+  .write-tile:hover svg {
+    transform: translateX(4px);
+  }
+}
+.write-tile:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+/* Nav: keine Hintergrund-Überblendung, sonst blitzt die Fläche beim Wegschieben auf */
+.nav-pill {
+  transition: none;
+}
+@media (min-width: 1024px) {
+  .home-c .g-about { grid-column: 1; grid-row: 3; }
+  .home-c .g-write { grid-column: 1; grid-row: 4; }
+  .home-c .g-steps { grid-column: 2; grid-row: 3 / span 2; }
+  .home-c .g-komp { grid-column: 1; grid-row: 5; }
+  .home-c .g-contact { grid-column: 2; grid-row: 5; }
+  .home-c .g-statement { grid-column: 1 / -1; grid-row: 6; }
+  .home-c .g-refs { grid-column: 1 / -1; grid-row: 7; }
+  .home-c .g-write > .card,
+  .home-c .g-contact > .card {
+    height: 100%;
+    box-sizing: border-box;
+  }
+  .home-c .g-write .write-tile {
+    justify-content: flex-end;
+  }
+  .home-c .g-contact .contact-white .btn,
+  .home-c .g-about .sec-card > p:last-child {
+    margin-top: auto;
+  }
+}

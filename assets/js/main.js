@@ -18,7 +18,8 @@
     };
     var onScroll = function () {
       var y = Math.max(0, window.scrollY);
-      nav.classList.toggle('is-scrolled', y > 24);
+      /* Fläche erst, wenn die Pillen ganz aus dem Bild geschoben sind: so tauchen sie nur beim Hochscrollen gefüllt auf */
+      nav.classList.toggle('is-scrolled', y > navH());
       if (nav.contains(document.activeElement) || y <= 0) {
         setOff(0);
       } else {
