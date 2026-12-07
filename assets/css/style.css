@@ -3551,3 +3551,7 @@ html.js .ref-card .quote:not(.is-active) {
     justify-content: space-between;
   }
 }
+/* Statement Startseite: „Bestehendes stärken“ in Klein-Blau (Dennis 07.12.2026) */
+.haltung .akzent {
+  color: #0000FF;
+}

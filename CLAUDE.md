@@ -31,7 +31,8 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
 - Maßgeblich ist CI V13, ergänzt um **V14 Fassung 3 „Rhythmus“** (Variante C, freigegeben 07.12.2026; SharePoint Website › Umsetzung ›
   `2026-12-05_Uebergabe_CI-V14_kompakt.md`, Fassung 3). Tokens oben in `assets/css/style.css`, gültiger V14-F3-Block am Ende der Datei.
 - Farben: Eisgrau #EFF2F5 (Seitengrund), Weiß (Kacheln), Schwarz (Text, primäre Buttons), Schiefer #56606B (Nebentext),
-  Linie #D9DEE4. Klein-Blau #0000FF nur für Claim „better“, Cursor und Links. Night: #0F1214 / #939BA4 / #22272C.
+  Linie #D9DEE4. Klein-Blau #0000FF nur für Claim „better“, Cursor, Links und
+  „Bestehendes stärken“ im Statement der Startseite (Dennis, 07.12.2026). Night: #0F1214 / #939BA4 / #22272C.
 - Keine Verläufe, keine Kreise, keine blauen Buttons. Radien 10 (Buttons, Felder), 12 (Karten), 8 (Segmente).
 - Menüleiste (mobil/Tablet): zwei Pillen (Name, Burger), bündig mit den Kacheln (Dennis, 07.12.2026: Pillen bleiben,
   auch wenn V14 F3 eine weiße Leiste zeigt). Mobil beim Runterscrollen 1:1 aus dem Bild geschoben (dabei ausgeblendet), erst beim
