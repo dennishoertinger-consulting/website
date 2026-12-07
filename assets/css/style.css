@@ -3607,5 +3607,17 @@ html.js .ref-card .quote:not(.is-active) {
 @media (min-width: 900px) {
   .newsletter .nl-fields {
     grid-template-columns: 1fr 1fr;
+/* Desktop: Claim und Foto über dieselbe Breite wie die Menüleiste (1240 px, bündig mit den Pillen) */
+@media (min-width: 1024px) {
+  .hero-pair {
+    max-width: 1240px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .hero-claim {
+    min-height: 640px;
+  }
+  .hero-claim .claim {
+    font-size: 120px;
   }
 }
