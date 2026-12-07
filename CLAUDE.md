@@ -52,6 +52,19 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
 - Light ist Standard, Night über `prefers-color-scheme`. Schatten nur an der Menüleiste beim Scrollen.
 - Bewegung: nur „better“ im Claim wird getippt, Cursor blinkt dauerhaft. Überschriften tippen sich nicht (Dennis, 07.12.2026). Bei `prefers-reduced-motion` steht alles sofort.
 
+## CSS und JS pflegen (gegen Überschreiben, seit 07.12.2026)
+- Bestehende Regel an ihrer Stelle ändern, nicht unten in der Datei neu überschreiben. Keine neuen Blöcke
+  wie „Feinschliff“, „V14“ oder „Ausnahme Datum“ ans Dateiende hängen.
+- Jedes Bauteil hat genau eine Stelle in `style.css` (Basis, darunter seine `@media`-Varianten). Vor einer Änderung
+  per Suche prüfen, wo der Selektor schon steht, und dort ändern.
+- Wird ein Bauteil ersetzt oder entfernt, seine alten Regeln und sein JavaScript im selben PR löschen.
+  Verworfenes, das später wiederkommen soll, nach `assets/css/archiv-*.css` verschieben (nicht eingebunden).
+- Kein `!important`, keine Selektoren nur um Spezifität zu gewinnen. Gleicher Selektor nicht zweimal im selben Kontext.
+- Entscheidungen und Daten (wer, wann) stehen in dieser Datei, nicht als Kommentar-Historie im CSS.
+  Kommentare im CSS beschreiben nur, was ein Block tut.
+- Nach Design-Runden mit mehreren Änderungen: vor dem Merge aufräumen und per Pixelvergleich prüfen
+  (alle Seiten, 390/1024/1440 px, hell/dunkel, ganze Seite, Bewegung reduziert: vorher und nachher gleich).
+
 ## Technik
 - Relative Pfade in allen Seiten (funktioniert lokal, unter Unterordner und mit Domain).
 - Ausnahme: `404.html` nutzt absolute Pfade `/`.
