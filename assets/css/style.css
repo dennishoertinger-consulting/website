@@ -3531,3 +3531,9 @@ html.js .ref-card .quote:not(.is-active) {
     transition: background-color 0.25s, box-shadow 0.25s;
   }
 }
+/* Desktop: Menüleiste wieder über die volle Breite wie bis 07.12. (Inhalt bleibt 880 px) */
+@media (min-width: 1024px) {
+  .nav {
+    max-width: 1240px;
+  }
+}
