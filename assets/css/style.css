@@ -3500,3 +3500,78 @@ html.js .ref-card .quote:not(.is-active) {
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
   }
 }
+
+/* Fußzeile nach V14 F3 (Dennis 07.12.2026): ohne Kachel, linksbündig mit dem Kachel-Text.
+   Claim 18/20, Seitenlinks 15/16 Geist normal, Rechtliches 11/12 Geist Mono Versalien Schiefer.
+   40 px über dem Claim, 24 px zwischen den Zeilen. */
+.footer {
+  max-width: none;
+  margin: 0;
+  padding: 40px calc(var(--rand) + var(--kachel-pad)) calc(40px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.footer-claim {
+  font-family: var(--font-marke);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.footer-nav a {
+  min-height: 0;
+}
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--schiefer);
+}
+.footer-legal a,
+.footer-legal button,
+.footer-legal span {
+  color: var(--schiefer);
+}
+@media (min-width: 1024px) {
+  .footer {
+    padding: 40px var(--kachel-pad) 40px;
+  }
+  .footer-claim {
+    font-size: 20px;
+  }
+  .footer-nav {
+    font-size: 16px;
+  }
+  .footer-legal {
+    font-size: 12px;
+  }
+}
+.footer-nav a + a::before {
+  content: none;
+}
+.footer-nav a:not(:last-child)::after {
+  content: '·';
+  padding: 0 7px;
+  color: var(--schiefer);
+}
