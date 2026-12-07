@@ -3575,3 +3575,8 @@ html.js .ref-card .quote:not(.is-active) {
     min-height: max(560px, calc(100svh - 80px));
   }
 }
+/* Notizen-Übersicht nach V14 F3: Artikel als Zeilenliste */
+.nt-meta {
+  display: block;
+  margin-bottom: 6px;
+}

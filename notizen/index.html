@@ -22,9 +22,9 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/fotos/logo-dh.png">
   <link rel="preload" href="../assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=40">
+  <link rel="stylesheet" href="../assets/css/style.css?v=41">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="../assets/js/main.js?v=40" defer></script>
+  <script src="../assets/js/main.js?v=41" defer></script>
 </head>
 <body>
   <a href="#inhalt" class="skip-link">Zum Inhalt</a>
@@ -66,41 +66,25 @@
 
   <main id="inhalt">
     <div class="page">
-    <div class="shell">
-      <section class="subhero is-solo">
-        <div class="card subhero-text" data-reveal>
+      <div class="shell">
+        <section class="card sec-card page-head" data-reveal>
+          <p class="label">Notizen</p>
           <h1 class="h-page">Notizen.</h1>
-          <p class="lead">Hier schreibe ich über das, was ich in Projekten lerne.</p>
+          <p class="body">Hier schreibe ich über das, was ich in Projekten lerne.</p>
+        </section>
+      </div>
+      <section class="sec shell" aria-labelledby="art-head">
+        <div class="card sec-card" data-reveal>
+          <p class="label" id="art-head">Artikel</p>
+          <ul class="rows lrows"><li><a href="warum-ich-mich-selbststaendig-mache/" class="trow"><span class="label nt-meta">Ab 1. Dezember 2026</span><span class="row-title">Warum ich mich selbstständig mache.</span><span class="row-sub">Was ich in zehn Jahren im Unternehmen gelernt habe und was ich jetzt anders mache.</span></a></li><li><a href="erst-das-fundament-dann-die-ki/" class="trow"><span class="label nt-meta">Folgt</span><span class="row-title">Erst das Fundament, dann die KI.</span><span class="row-sub">KI hilft dort am meisten, wo Prozesse, Daten und Systeme schon gut zusammenspielen.</span></a></li><li><a href="wann-neue-systeme-wirklich-ankommen/" class="trow"><span class="label nt-meta">Folgt</span><span class="row-title">Wann neue Systeme wirklich ankommen.</span><span class="row-sub">Eine Einführung ist schnell gemacht. Bis alle gerne damit arbeiten, dauert es länger.</span></a></li></ul>
         </div>
       </section>
     </div>
-      <section class="sec col" aria-label="Artikel">
-        <div class="articles">
-          <a href="warum-ich-mich-selbststaendig-mache/" class="card articlecard" data-reveal>
-            <p class="meta">Ab 1. Dezember 2026</p>
-            <h2>Warum ich mich selbstständig mache.</h2>
-            <p class="body">Was ich in zehn Jahren im Unternehmen gelernt habe und was ich jetzt anders mache.</p>
-            <span class="readlink">Lesen <svg width="14" height="14" viewBox="-9 -9 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-3 -7 L4 0 L-3 7"/></svg></span>
-          </a>
-          <a href="erst-das-fundament-dann-die-ki/" class="card articlecard" data-reveal>
-            <p class="meta">Folgt</p>
-            <h2>Erst das Fundament, dann die KI.</h2>
-            <p class="body">KI hilft dort am meisten, wo Prozesse, Daten und Systeme schon gut zusammenspielen.</p>
-            <span class="readlink">Lesen <svg width="14" height="14" viewBox="-9 -9 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-3 -7 L4 0 L-3 7"/></svg></span>
-          </a>
-          <a href="wann-neue-systeme-wirklich-ankommen/" class="card articlecard" data-reveal>
-            <p class="meta">Folgt</p>
-            <h2>Wann neue Systeme wirklich ankommen.</h2>
-            <p class="body">Eine Einführung ist schnell gemacht. Bis alle gerne damit arbeiten, dauert es länger.</p>
-            <span class="readlink">Lesen <svg width="14" height="14" viewBox="-9 -9 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-3 -7 L4 0 L-3 7"/></svg></span>
-          </a>
-        </div>
-      </section>
-    </div>
-    <div class="shell contact-wrap">
-      <section class="contact" aria-label="Kontakt" data-reveal>
-        <h2>Du hast Lust, mit mir zu arbeiten?</h2>
-        <a href="mailto:info@hoertinger.de" class="btn btn-inv btn-cta">Schreib mir</a>
+    <div class="shell contact-wrap is-tight">
+      <section class="card contact contact-white" aria-label="Kontakt" data-reveal>
+        <h2>Was möchtest du verbessern?</h2>
+        <p class="contact-text">Schreib mir. Wir schauen gemeinsam, ob und wie ich dich unterstützen kann.</p>
+        <a href="mailto:info@hoertinger.de" class="btn btn-primary btn-cta">Schreib mir</a>
       </section>
     </div>
   </main>
