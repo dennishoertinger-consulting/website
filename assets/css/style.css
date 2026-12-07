@@ -27,19 +27,16 @@
   --linie: #D9DEE4;        /* Trennlinien, Foto-Platzhalter */
   --schiefer-night: #939BA4; /* Nebentext auf Schwarz */
   --link: #0000FF;         /* Links („Mehr“); in Night weiß */
-  --kachel: #000000;       /* Logo- und Projekt-Kacheln, in beiden Modi schwarz */
-
+  --kachel: #000000;       
   /* Schrift */
   --font: 'Geist', 'Helvetica Neue', Arial, sans-serif;            /* Titel 700, Text 400, Buttons/Tabs 600, Links 500 */
   --font-marke: 'Space Grotesk', 'Geist', sans-serif;               /* nur Claim, 700 */
-  --font-mono: 'Geist Mono', ui-monospace, Menlo, monospace;        /* nur kleine Beschriftungen, 400 */
-
+  --font-mono: 'Geist Mono', ui-monospace, Menlo, monospace;        
   /* Form */
   --r-karte: 12px;
   --r-button: 10px;
   --r-leiste: 16px;
-  --r-pille: 999px;        /* Ausnahme zur CI: nur Menüleiste (Name, Burger, Links), Entscheidung Dennis 02.12.2026 */
-
+  --r-pille: 999px;        
   /* Unterstrich-Cursor (relativ zur Schriftgröße des Elements) */
   --cursor-w: 0.49em;
   --cursor-h: 0.114em;
@@ -62,12 +59,9 @@
    --weiss steht für „Fläche“, --schwarz für „Text/primär“; in Night tauschen beide.
    Blau bleibt #0000FF, auf Schwarz nur groß (Claim) oder als Fläche (Cursor). Links dort weiß. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --grund: #23292F;        /* aufgehellt (Dennis 02.12.2026): schwarze Karten heben sich ab */
+  :root {        /* aufgehellt (Dennis 02.12.2026): schwarze Karten heben sich ab */
     --weiss: #000000;
     --schwarz: #FFFFFF;
-    --schiefer: #939BA4;
-    --linie: #333A41;
     --link: #FFFFFF;
   }
 }
@@ -130,8 +124,7 @@ img {
   display: block;
   max-width: 100%;
 }
-b,
-strong {
+b {
   font-weight: 700;
 }
 :focus-visible {
@@ -188,12 +181,7 @@ strong {
 }
 
 /* ---------- Typografie ---------- */
-.h-page {
-  font-size: 40px;
-  line-height: 1.1;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
+
 .h-sec {
   font-size: 28px;
   line-height: 1.1;
@@ -209,19 +197,8 @@ strong {
 .body {
   font-size: 17px;
   line-height: 1.55;
-  color: var(--schiefer);
 }
-.small {
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--schiefer);
-}
-.rich {
-  color: var(--schiefer);
-}
-.rich b {
-  color: var(--schwarz);
-}
+
 .mono {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -239,24 +216,6 @@ strong {
   .lead {
     font-size: 22px;
   }
-}
-
-/* Abschnittsüberschrift tippt sich (Aufbau per JS, Platz ist vorher reserviert) */
-.type-wrap {
-  position: relative;
-  display: block;
-}
-.type-ghost {
-  visibility: hidden;
-}
-.type-live {
-  position: absolute;
-  left: 0;
-  top: 0;
-  right: 0;
-}
-.type-live .cursor {
-  margin-left: 0.08em;
 }
 
 /* ---------- Link „Mehr“ ---------- */
@@ -290,15 +249,7 @@ strong {
   padding: 0 12px;
 }
 /* Freier Text: 24 px Rand */
-.shell-text {
-  width: 100%;
-  max-width: var(--wrap);
-  margin: 0 auto;
-  padding: 0 24px;
-}
-.inner {
-  padding: 0 12px;
-}
+
 .col {
   width: 100%;
   max-width: 1020px;
@@ -318,57 +269,15 @@ strong {
 .sec.shell {
   margin-top: 12px;
 }
-.sec.shell-text {
-  margin-top: 0;
-  padding-top: 64px;
-  padding-bottom: 64px;
-}
-.stack > .sec-head:first-child {
-  padding-top: 40px;
-  padding-bottom: 8px;
-}
-@media (min-width: 900px) {
-  .sec.shell-text {
-    padding-top: 120px;
-    padding-bottom: 120px;
-  }
-  .stack > .sec-head:first-child {
-    padding-top: 72px;
-    padding-bottom: 16px;
-  }
-}
-.center {
-  text-align: center;
-}
+
 @media (min-width: 900px) {
   .shell,
   .col {
     padding: 0 24px;
   }
-  .inner {
-    padding: 0;
-  }
-  .center-d {
-    text-align: center;
-  }
-  .h-sec.center-d {
-    margin-left: auto;
-    margin-right: auto;
-  }
-}
-.only-m {
-  display: block;
-}
-.only-d {
-  display: none;
-}
-@media (min-width: 900px) {
-  .only-m {
-    display: none;
-  }
-  .only-d {
-    display: block;
-  }
+  
+  
+  
 }
 
 /* ---------- Karten ---------- */
@@ -382,11 +291,6 @@ strong {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 20px;
-  border-radius: var(--r-button);
-  font-size: 16px;
-  font-weight: 600;
   white-space: nowrap;
 }
 .btn-primary {
@@ -422,7 +326,6 @@ strong {
   z-index: 50;
   max-width: var(--wrap);
   margin: calc(-1 * env(safe-area-inset-top)) auto 0;
-  padding: 12px 24px;
   /* iOS: Leiste bleibt unter Statusleiste/Dynamic Island sichtbar, auch wenn Safari beim Scrollen verschiebt */
   padding-top: calc(12px + env(safe-area-inset-top));
 }
@@ -437,7 +340,6 @@ strong {
   border-radius: var(--r-pille);
   background: transparent;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0);
-  transition: background-color 0.25s, box-shadow 0.25s;
 }
 .nav.is-scrolled .nav-pill {
   background: var(--weiss);
@@ -447,7 +349,6 @@ strong {
   display: flex;
   align-items: center;
   height: 52px;
-  padding: 0 20px;
   border-radius: var(--r-pille);
   font-size: 19px;
   font-weight: 700;
@@ -455,28 +356,16 @@ strong {
 }
 /* Startseite mobil: Leiste liegt über dem Foto */
 @media (max-width: 899px) {
-  .nav.is-over {
-    margin-bottom: -76px;
-  }
+  
   /* Kontrast: Über dem hellen Foto (oben, noch transparent) ist die Schrift in beiden Modi schwarz.
      Beim Scrollen bekommt die Pille ihre Fläche (Light weiß, Night schwarz) und die passende Schrift. */
   .nav.is-over:not(.is-scrolled) .nav-pill {
     color: #000000;
   }
 }
-/* Night: beim Scrollen schwarze Pille mit heller Kontur, damit sie sich von schwarzen Karten abhebt */
-@media (prefers-color-scheme: dark) {
-  .nav.is-scrolled .nav-pill {
-    box-shadow: 0 0 0 1px #4A535C, 0 8px 28px rgba(0, 0, 0, 0.4);
-  }
-}
+
 /* Night: Projekt-Kacheln auf schwarzen Karten brauchen eine eigene Fläche */
-@media (prefers-color-scheme: dark) {
-  .card .pitem-tile,
-  .pitem .pitem-tile {
-    background: var(--grund);
-  }
-}
+
 .nav-links {
   display: none;
 }
@@ -555,7 +444,6 @@ strong {
   align-items: center;
   justify-content: space-between;
 }
-.menu-top .nav-name,
 .menu-close {
   background: var(--grund);
 }
@@ -642,19 +530,6 @@ strong {
   background: var(--kachel);
   overflow: hidden;
 }
-.tile img {
-  height: auto;
-}
-.logo-grau {
-  width: 42%;
-}
-.logo-inspirationlabs {
-  height: 30% !important;
-  width: auto;
-}
-.logo-tevim {
-  width: 45%;
-}
 
 /* ---------- Foto-Platzhalter ---------- */
 .photo {
@@ -669,15 +544,6 @@ strong {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.photo-ph-label {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--schiefer);
 }
 
 /* ---------- Startseite: Claim ---------- */
@@ -711,14 +577,9 @@ strong {
 /* ---------- Startseite: Hero ---------- */
 .hero-m {
   position: relative;
-  height: max(600px, calc(100svh - 92px));
 }
 /* iOS Safari 26: svh rechnet die schwebende Leiste großzügig ab, sonst bliebe unten ein Streifen frei */
-@supports (-webkit-touch-callout: none) {
-  .hero-m {
-    height: max(600px, calc(100svh - 64px));
-  }
-}
+
 .hero-m {
   border-radius: var(--r-karte);
   overflow: hidden;
@@ -739,16 +600,7 @@ strong {
   position: relative;
   font-size: 84px;
 }
-/* Breiter Button unter dem Foto */
-.btn-wide {
-  display: flex;
-  width: 100%;
-  min-height: 56px;
-  font-size: 17px;
-}
-.hero-btn {
-  margin-top: 12px;
-}
+
 /* Mit Foto: „make work“ weiß auf dem dunklen unteren Bildteil */
 .hero-m.has-photo .claim {
   color: #FFFFFF;
@@ -760,45 +612,6 @@ strong {
   }
 }
 
-.hero-d {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.hero-d-text {
-  flex: 1 1 520px;
-  min-width: 0;
-  min-height: 800px;
-  padding: clamp(160px, 16vw, 240px) clamp(32px, 6vw, 80px) clamp(32px, 6vw, 80px);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 48px;
-}
-.hero-d .claim {
-  font-size: clamp(72px, 10vw, 152px);
-}
-.hero-d-lead {
-  font-size: 19px;
-  line-height: 1.5;
-  color: var(--schiefer);
-  max-width: 38ch;
-}
-.hero-d-text .btn {
-  align-self: flex-start;
-  margin-top: -16px;
-}
-.hero-d .photo {
-  flex: 1 1 420px;
-  min-height: 800px;
-  border-radius: var(--r-karte);
-}
-.hero-d .photo img {
-  position: absolute;
-  inset: 0;
-  object-position: 50% 20%;
-}
-
 /* ---------- Startseite: Einleitung ---------- */
 .intro {
   display: flex;
@@ -806,117 +619,22 @@ strong {
   gap: 20px;
   padding-top: 72px;
 }
-.intro-lead {
-  font-size: 26px;
-  line-height: 1.3;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-.intro-big {
-  display: none;
-}
+
 @media (min-width: 900px) {
   .intro {
     max-width: 880px;
     padding-top: 120px;
   }
-  .intro-lead,
-  .intro .body {
-    display: none;
-  }
-  .intro-big {
-    display: block;
-    font-size: clamp(24px, 2.6vw, 32px);
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-  }
+  
+  
 }
 
-/* ---------- Startseite: Drei Schritte (Tabs) ---------- */
-.steps-card {
-  padding: 40px 20px;
-}
-.steps-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-.switch {
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  background: var(--grund);
-  border-radius: var(--r-karte);
-}
-.switch-tab {
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: 76px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  border-radius: var(--r-button);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--schiefer);
-  transition: background-color 250ms var(--ease), color 250ms var(--ease);
-}
-.switch-tab[aria-selected='true'] {
-  background: var(--schwarz);
-  color: var(--weiss);
-}
-.switch-panel {
-  display: grid;
-}
-.switch-panel > p.step {
-  grid-area: 1 / 1;
-  font-size: 17px;
-  line-height: 1.55;
-}
-html.js .switch-panel > p.step {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 300ms var(--ease), visibility 0s linear 300ms;
-}
-html.js .switch-panel > p.step.is-active {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 300ms var(--ease), visibility 0s;
-}
-@media (min-width: 900px) {
-  .steps-card {
-    padding: clamp(48px, 6vw, 88px) clamp(28px, 5vw, 64px);
-  }
-  .steps-inner {
-    max-width: 832px;
-    margin: 0 auto;
-    gap: 28px;
-  }
-  .switch-tab {
-    flex: 1 1 140px;
-    min-height: 80px;
-    font-size: 15px;
-  }
-  .switch-panel > p.step {
-    font-size: 19px;
-  }
-}
-
-/* ---------- Abschnitte: Label und Karte ---------- */
 /* Kleines Abschnittslabel (Ausnahme zur CI „keine Overlines“, Entscheidung Dennis 02.12.2026) */
-.label {
-  font-size: 16px;
-  line-height: 1.4;
-  font-weight: 400;
-  color: var(--schiefer);
-}
+
 .sec-card {
   padding: 32px 20px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
 }
 .sec-card .label + .h-sec {
   margin-top: -8px;
@@ -924,18 +642,7 @@ html.js .switch-panel > p.step.is-active {
 .sec-card .body + .body {
   margin-top: -4px;
 }
-.sec-card-lead {
-  font-size: 24px;
-  line-height: 1.25;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-}
-.sec-head {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 0 8px;
-}
+
 .stack {
   display: grid;
   gap: 12px;
@@ -954,101 +661,23 @@ html.js .switch-panel > p.step.is-active {
     margin-left: auto;
     margin-right: auto;
   }
-  .sec-card-lead {
-    font-size: 32px;
-  }
-  .sec-head {
-    padding: 0;
-    gap: 16px;
-  }
-}
-
-/* ---------- Werte: Tabs mit Icon (wie „Offerings“) ---------- */
-.vtabs {
-  display: flex;
-  gap: 22px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin: 0 -20px;
-  padding: 4px 20px;
-  scroll-padding: 0 20px;
-}
-.vtabs::-webkit-scrollbar {
-  display: none;
-}
-.vtab {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-size: 17px;
-  font-weight: 500;
-  color: var(--schiefer);
-  white-space: nowrap;
-  transition: color 250ms var(--ease);
-}
-.vtab svg {
-  flex: none;
-}
-.vtab[aria-selected='true'] {
-  color: var(--schwarz);
-}
-.vpanel > p.step {
-  font-size: 22px;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  color: var(--schwarz);
-}
-@media (min-width: 900px) {
-  .vtabs {
-    margin: 0;
-    padding: 4px 0;
-    flex-wrap: wrap;
-    gap: 8px 28px;
-  }
-  .vpanel > p.step {
-    font-size: 28px;
-  }
+  
+  
 }
 
 /* ---------- Haltung ---------- */
-.haltung {
-  font-size: 40px;
-  line-height: 1.02;
-  font-weight: 700;
-  letter-spacing: -0.045em;
-}
+
 @media (min-width: 900px) {
   .haltung {
     font-size: clamp(56px, 9vw, 148px);
   }
 }
-/* Kernsatz auf Unterseiten (kleiner, ohne Verlauf) */
-.statement {
-  font-size: 30px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-@media (min-width: 900px) {
-  .statement {
-    font-size: clamp(44px, 3.9vw, 56px);
-    line-height: 1.12;
-  }
-}
 
 /* ---------- Startseite: Zitate ---------- */
-.quotes-card {
-  gap: 24px;
-}
-.quote-stage {
-  display: grid;
-}
+
 .quote {
   display: flex;
   flex-direction: column;
-  gap: 24px;
 }
 html.js .quote {
   grid-area: 1 / 1;
@@ -1075,8 +704,7 @@ html:not(.js) .quote + .quote {
   font-size: 15px;
   color: var(--schiefer);
 }
-.ref-full[hidden],
-.ref-short[hidden] {
+.ref-full[hidden] {
   display: none;
 }
 html:not(.js) .ref-short,
@@ -1097,104 +725,14 @@ html:not(.js) .ref-full {
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
 }
-.caps {
-  text-transform: uppercase;
-}
-.quote-ctrl {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+
 html:not(.js) .quote-ctrl {
   display: none;
 }
-.icon-btn {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--r-button);
-  background: var(--grund);
-  color: var(--schwarz);
-}
-.quote-count {
-  margin-left: 8px;
-}
+
 @media (min-width: 900px) {
   .quote blockquote {
     font-size: 20px;
-  }
-}
-
-/* ---------- Startseite: Projekte ---------- */
-.proj-head {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-.proj-row {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  margin: 0 -24px;
-  padding: 0 24px 8px;
-  scroll-snap-type: x proximity;
-  scroll-padding: 0 24px;
-}
-.proj {
-  flex: 0 0 280px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  scroll-snap-align: start;
-}
-.proj-tile {
-  height: 220px;
-  background: var(--kachel);
-  border-radius: var(--r-karte);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.proj-tile img {
-  height: 24px;
-  width: auto;
-}
-.proj-tile img.logo-inspirationlabs {
-  height: 40px !important;
-}
-.proj-title {
-  color: #FFFFFF;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
-}
-.proj-text {
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--schiefer);
-}
-@media (min-width: 900px) {
-  .proj-head {
-    gap: 32px;
-  }
-  .proj-row {
-    gap: 16px;
-    margin: 0;
-    padding: 0 0 8px;
-    scroll-padding: 0;
-  }
-  .proj {
-    flex-basis: 360px;
-  }
-  .proj-tile {
-    height: 300px;
-  }
-  .proj-title {
-    font-size: 26px;
   }
 }
 
@@ -1204,94 +742,6 @@ html:not(.js) .quote-ctrl {
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-.hero-h1 {
-  font-size: 15px;
-  line-height: 1.35;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-.hero-m .hero-h1 {
-  color: #FFFFFF;
-}
-.hero-d .hero-h1 {
-  font-size: 17px;
-  color: var(--schiefer);
-  margin-bottom: 24px;
-}
-
-/* ---------- Kompetenzen: weiße Kacheln mit Linien-Icon ---------- */
-.klist {
-  display: grid;
-  gap: 12px;
-}
-.kitem {
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.kitem svg {
-  margin-bottom: 6px;
-}
-.kitem-title {
-  font-size: 18px;
-  line-height: 1.3;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.kitem-text {
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--schiefer);
-}
-.kitem .step-list {
-  margin-top: 6px;
-}
-.kitem .step-list li {
-  font-size: 15px;
-  padding: 10px 0;
-}
-@media (min-width: 900px) {
-  .klist {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .klist-lang {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .kitem {
-    padding: 32px;
-  }
-}
-
-.krows li {
-  display: grid;
-  grid-template-columns: 26px 1fr;
-  gap: 14px;
-  padding: 16px 0;
-  border-top: 1px solid var(--linie);
-}
-.krows li:first-child {
-  border-top: 0;
-  padding-top: 4px;
-}
-.krows .kitem-title {
-  font-size: 17px;
-}
-.krows .kitem-text {
-  margin-top: 2px;
-  font-size: 15px;
-}
-@media (min-width: 900px) {
-  .krows {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 40px;
-  }
-  .krows li:nth-child(2) {
-    border-top: 0;
-    padding-top: 4px;
-  }
 }
 
 /* ---------- Leistungen: Sprungmarken, Einstieg ---------- */
@@ -1311,25 +761,7 @@ html:not(.js) .quote-ctrl {
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
 }
-.start-list {
-  display: grid;
-  gap: 0;
-}
-.start-list > div {
-  border-top: 1px solid var(--linie);
-  padding: 16px 0;
-}
-.start-list dt {
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-.start-list dd {
-  margin: 4px 0 0;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--schiefer);
-}
+
 .pronomen {
   font-weight: 400;
   color: var(--schiefer);
@@ -1341,67 +773,6 @@ html:not(.js) .quote-ctrl {
   scroll-margin-top: 96px;
 }
 
-/* ---------- Projektliste: Kachel mit Icon, Titel, eine Zeile ---------- */
-.plist {
-  display: grid;
-  gap: 12px;
-}
-.pitem {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px;
-  min-height: 104px;
-  transition: color var(--t-hover) var(--ease);
-}
-.pitem-tile {
-  flex: none;
-  width: 72px;
-  height: 72px;
-  display: grid;
-  place-items: center;
-  background: var(--kachel);
-  color: #FFFFFF;
-  border-radius: var(--r-button);
-}
-.pitem-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.pitem-title {
-  font-size: 18px;
-  line-height: 1.3;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.pitem-sub {
-  font-size: 16px;
-  line-height: 1.4;
-  color: var(--schiefer);
-}
-@media (hover: hover) {
-  .pitem:hover .pitem-title {
-    color: var(--link);
-  }
-}
-@media (min-width: 900px) {
-  .plist {
-    grid-template-columns: 1fr 1fr;
-  }
-  .pitem {
-    padding: 20px;
-  }
-  .pitem-tile {
-    width: 88px;
-    height: 88px;
-  }
-  .pitem-title {
-    font-size: 20px;
-  }
-}
-
 /* Projekt-Detailseite */
 .pd-head {
   padding: 32px 20px;
@@ -1409,13 +780,7 @@ html:not(.js) .quote-ctrl {
   flex-direction: column;
   gap: 24px;
 }
-.pd-head .pitem-tile {
-  width: 88px;
-  height: 88px;
-}
-.pd-head .lead {
-  margin-top: -8px;
-}
+
 .pd-back {
   display: inline-flex;
   align-items: center;
@@ -1426,27 +791,11 @@ html:not(.js) .quote-ctrl {
   font-weight: 500;
   color: var(--schiefer);
 }
-.pd-text p {
-  font-size: 19px;
-  line-height: 1.5;
-}
+
 .pd-text p + p {
   margin-top: 20px;
 }
-.credits {
-  display: grid;
-  gap: 20px;
-}
-.credits dt {
-  font-size: 17px;
-  line-height: 1.4;
-}
-.credits dd {
-  margin: 2px 0 0;
-  font-size: 17px;
-  line-height: 1.4;
-  color: var(--schiefer);
-}
+
 @media (min-width: 900px) {
   .pd-head {
     padding: clamp(48px, 6vw, 88px) clamp(28px, 5vw, 64px);
@@ -1457,13 +806,8 @@ html:not(.js) .quote-ctrl {
     margin-left: auto;
     margin-right: auto;
   }
-  .pd-text p {
-    font-size: 21px;
-  }
-  .credits {
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 32px;
-  }
+  
+  
 }
 
 /* ---------- Kontakt-Karte ---------- */
@@ -1477,10 +821,8 @@ html:not(.js) .quote-ctrl {
   background: var(--schwarz);
   color: var(--weiss);
   border-radius: var(--r-karte);
-  padding: 40px 24px 24px;
   display: flex;
   flex-direction: column;
-  gap: 32px;
 }
 .contact h2 {
   font-size: 34px;
@@ -1489,9 +831,7 @@ html:not(.js) .quote-ctrl {
   letter-spacing: -0.035em;
   max-width: 14ch;
 }
-.contact .btn {
-  width: 100%;
-}
+
 @media (min-width: 900px) {
   .contact-wrap.is-tight {
     margin-top: 24px;
@@ -1509,43 +849,16 @@ html:not(.js) .quote-ctrl {
 }
 
 /* ---------- Footer ---------- */
-.footer {
-  max-width: var(--wrap);
-  margin: 0 auto;
-  padding: 56px 24px 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.footer-top {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.footer-claim {
-  font-family: var(--font-marke);
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-}
+
 .footer-nav {
-  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px 16px;
-  font-size: 15px;
 }
 .footer-nav a {
-  min-height: 36px;
   display: flex;
   align-items: center;
   transition: color var(--t-hover) var(--ease);
 }
-.footer-legal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
+
 @media (hover: hover) {
   .footer-nav a:hover {
     color: var(--link);
@@ -1624,189 +937,14 @@ html:not(.js) .quote-ctrl {
   }
 }
 
-/* ---------- Unterseiten: Einstieg ---------- */
-.subhero {
-  display: grid;
-  gap: 12px;
-}
-.subhero-text {
-  padding: 64px 24px 32px;
-}
-.subhero-text .lead {
-  margin-top: 40px;
-  font-size: 17px;
-}
-.subhero .photo {
-  height: 380px;
-  border-radius: var(--r-karte);
-}
-@media (min-width: 900px) {
-  .subhero {
-    grid-template-columns: 1fr 1fr;
-    height: 640px;
-  }
-  .subhero.is-solo {
-    grid-template-columns: 1fr;
-    height: auto;
-    min-height: 480px;
-  }
-  .subhero-text {
-    padding: 104px 64px 64px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .subhero-text .lead {
-    margin-top: 32px;
-    font-size: 19px;
-  }
-  .subhero .photo {
-    height: 100%;
-  }
-}
-
 /* ---------- Leistungen ---------- */
 .steps {
   display: grid;
   gap: 12px;
 }
-.stepcard {
-  padding: 24px;
-}
-.stepcard h2,
-.stepcard h3 {
-  margin-top: 28px;
-  font-size: 26px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-.stepcard .body {
-  margin-top: 8px;
-}
-.step-list {
-  margin-top: 20px;
-}
-.step-list li {
-  border-top: 1px solid var(--linie);
-  padding: 12px 0;
-  font-size: 16px;
-  line-height: 1.5;
-}
-.step-result {
-  border-top: 1px solid var(--linie);
-  padding-top: 20px;
-  font-size: 17px;
-  line-height: 1.5;
-  font-weight: 600;
-}
-@media (min-width: 900px) {
-  .stepcard {
-    padding: 48px;
-    display: grid;
-    grid-template-columns: 46% 1fr;
-    gap: 24px;
-  }
-  .stepcard h2,
-  .stepcard h3 {
-    margin-top: 40px;
-    font-size: 32px;
-  }
-  .stepcard .body {
-    padding-right: 16px;
-  }
-  .step-list {
-    margin-top: 0;
-  }
-  .step-list li {
-    padding: 13px 0;
-    font-size: 17px;
-  }
-  .step-list li:first-child {
-    border-top: 0;
-    padding-top: 6px;
-  }
-}
-
-/* ---------- Projekte ---------- */
-.projects {
-  display: grid;
-  gap: 12px;
-}
-.projcard {
-  padding: 8px;
-  scroll-margin-top: 100px;
-}
-.projcard .tile {
-  height: 172px;
-  border-radius: var(--r-button);
-}
-.projcard-body {
-  padding: 40px 16px 24px;
-}
-.projcard h2 {
-  font-size: 24px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-.projcard .caption {
-  margin-top: 6px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--schiefer);
-}
-.projcard .parts {
-  margin-top: 24px;
-  display: grid;
-  gap: 12px;
-}
-.projcard .parts p {
-  font-size: 17px;
-  line-height: 1.5;
-}
-@media (min-width: 900px) {
-  .projcard {
-    padding: 10px;
-    display: grid;
-    grid-template-columns: 350px 1fr;
-    min-height: 360px;
-  }
-  .projcard .tile {
-    height: auto;
-  }
-  .projcard .tile img.logo-grau {
-    width: 38%;
-  }
-  .projcard-body {
-    padding: 38px 38px 38px 48px;
-  }
-  .projcard h2 {
-    font-size: 30px;
-  }
-  .projcard .parts p {
-    font-size: 18px;
-  }
-}
 
 /* ---------- Über mich ---------- */
-.about-hero {
-  display: grid;
-  gap: 12px;
-}
-.about-hero .photo {
-  aspect-ratio: 2 / 3;
-  border-radius: var(--r-karte);
-}
-.about-card {
-  padding: 56px 24px 32px;
-}
-.about-text {
-  padding: 48px 4px 0;
-}
-.about-text p + p {
-  margin-top: 20px;
-}
+
 .more {
   display: grid;
   grid-template-rows: 0fr;
@@ -1862,127 +1000,8 @@ html.js .sec-card .more:not(.is-open) {
 .more-btn[aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
-.cv {
-  margin-top: 28px;
-  padding: 0;
-  overflow: hidden;
-}
-.cv li {
-  padding: 14px 20px;
-  display: grid;
-  gap: 2px;
-  position: relative;
-}
-.cv li + li::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 20px;
-  right: 0;
-  border-top: 1px solid var(--linie);
-}
-.cv .role {
-  font-weight: 600;
-}
-.cv .meta {
-  font-size: 15px;
-  color: var(--schiefer);
-}
-.cv .when-d,
-.cv .org-d {
-  display: none;
-}
-@media (min-width: 900px) {
-  .about-hero {
-    grid-template-columns: 1fr 1fr;
-    min-height: 640px;
-  }
-  .about-hero .card {
-    padding: 104px 64px 64px;
-  }
-  .about-card {
-    display: flex;
-    flex-direction: column;
-  }
-  .about-hero .photo {
-    height: auto;
-    min-height: 640px;
-  }
-  .about-text {
-    padding: 0;
-    margin-top: 48px;
-  }
-  .cv {
-    margin-top: 48px;
-  }
-  .cv li {
-    grid-template-columns: 230px 1fr auto;
-    align-items: center;
-    padding: 0 32px;
-    height: 64px;
-  }
-  .cv li + li::before {
-    left: 32px;
-  }
-  .cv .meta {
-    display: none;
-  }
-  .cv .when-d {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--schiefer);
-  }
-  .cv .org-d {
-    display: block;
-    color: var(--schiefer);
-  }
-}
 
 /* ---------- Notizen ---------- */
-.articles {
-  display: grid;
-  gap: 12px;
-}
-.articlecard {
-  display: flex;
-  flex-direction: column;
-  padding: 24px;
-  min-height: 280px;
-}
-.articlecard .meta {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--schiefer);
-}
-.articlecard h2 {
-  margin-top: 28px;
-  font-size: 24px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-.articlecard .body {
-  margin-top: 10px;
-}
-.readlink {
-  margin-top: auto;
-  padding-top: 24px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
-}
-@media (min-width: 900px) {
-  .articlecard {
-    padding: 32px;
-    min-height: 240px;
-  }
-  .articlecard h2 {
-    margin-top: 32px;
-    font-size: 28px;
-  }
-}
 
 .page-article {
   padding-top: 48px;
@@ -2024,9 +1043,7 @@ html.js .sec-card .more:not(.is-open) {
   line-height: 1.6;
   color: var(--schwarz);
 }
-.article-body p + p {
-  margin-top: 20px;
-}
+
 .textbar {
   display: grid;
   gap: 16px;
@@ -2085,8 +1102,7 @@ html.js .sec-card .more:not(.is-open) {
 .legal section + section {
   margin-top: 24px;
 }
-.legal p,
-.legal li {
+.legal p {
   color: var(--schiefer);
 }
 .legal p + p {
@@ -2169,34 +1185,6 @@ html.js .sec-card .more:not(.is-open) {
   }
 }
 
-/* ---------- Ergänzungen Unterseiten ---------- */
-.col-text .have-text {
-  margin-top: 24px;
-}
-.price {
-  margin-top: 112px;
-}
-.edu-head {
-  margin-top: 64px;
-}
-@media (min-width: 900px) {
-  .col-text {
-    max-width: 860px;
-    margin: 0 auto;
-  }
-  .col-text .have-text {
-    max-width: 760px;
-    margin: 32px auto 0;
-  }
-  .price {
-    max-width: 760px;
-    margin: 120px auto 0;
-  }
-  .edu-head {
-    margin-top: 120px;
-  }
-}
-
 /* ---------- Einblenden beim Scrollen ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html.js [data-reveal] {
@@ -2222,36 +1210,14 @@ html.js .sec-card .more:not(.is-open) {
   }
 }
 
-/* =====================================================================
-   Feinschliff 04.12.2026 (Dennis): Typografie und Abstände nach dem
-   Vorbild portorocha.com, Swipe-Karten, Projekte als blaue Kacheln.
-   Grundlagen (Farben, Schriften, Radien) bleiben CI V13.
-   ===================================================================== */
-
 /* Typografie: Hierarchie über Größe und Farbe, nicht über Fettheit */
 .h-page,
 .h-sec,
-.stepcard h2,
-.stepcard h3,
 .contact h2,
-.haltung,
-.statement {
+.haltung {
   font-weight: 600;
 }
-.sec-card-lead {
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-.kitem-title,
-.pitem-title,
-.pcard-title,
-.start-list dt,
-.credits dt {
-  font-weight: 500;
-}
-.label {
-  font-size: 15px;
-}
+
 @media (max-width: 899px) {
   .h-page {
     font-size: 34px;
@@ -2263,10 +1229,7 @@ html.js .sec-card .more:not(.is-open) {
     line-height: 1.15;
     letter-spacing: -0.02em;
   }
-  .sec-card-lead {
-    font-size: 22px;
-    line-height: 1.3;
-  }
+  
   .haltung {
     font-size: 36px;
     line-height: 1.05;
@@ -2287,29 +1250,13 @@ html.js .sec-card .more:not(.is-open) {
   }
 }
 /* Tab-Inhalte wie Fließtext (17 px, Schiefer) */
-.switch-panel > p.step,
-.vpanel > p.step {
-  font-size: 17px;
-  line-height: 1.55;
-  letter-spacing: 0;
-  color: var(--schiefer);
-}
-.strong {
-  font-weight: 600;
-  color: var(--schwarz);
-}
+
 .text-link {
   color: var(--link);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 20px;
-  margin-top: 4px;
-}
+
 .page-head .h-page {
   max-width: 16ch;
 }
@@ -2319,16 +1266,11 @@ html.js .sec-card .more:not(.is-open) {
   position: relative;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 86%;
-  gap: 12px;
   align-items: start;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  margin: 0 -12px;
-  padding: 0 12px;
-  scroll-padding: 0 12px;
 }
 .swipe::-webkit-scrollbar {
   display: none;
@@ -2337,33 +1279,12 @@ html.js .sec-card .more:not(.is-open) {
   scroll-snap-align: start;
   min-width: 0;
 }
-.swipe-ctrl {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-}
-.swipe-ctrl .icon-btn {
-  background: var(--weiss);
-}
-.swipe-ctrl .icon-btn:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-.swipe-count {
-  margin-left: 8px;
-  font-size: 13px;
-  color: var(--schiefer);
-}
+
 @media (min-width: 900px) {
   .swipe {
-    grid-auto-columns: calc((100% - 24px) / 3);
-    margin: 0;
-    padding: 0;
     scroll-padding: 0;
   }
-  .swipe-refs,
-  .swipe-steps {
+  .swipe-refs {
     grid-auto-columns: calc((100% - 12px) / 2);
   }
 }
@@ -2375,141 +1296,14 @@ html.js .sec-card .more:not(.is-open) {
 .ref-card .quote {
   display: flex;
   flex-direction: column;
-  gap: 14px;
   margin: 0;
 }
 .ref-card blockquote {
-  font-size: 18px;
-  line-height: 1.45;
   margin: 0;
 }
 
-/* Schritte und Kompetenzen als Karten (Leistungen) */
-.swipe .stepcard {
-  display: flex;
-  flex-direction: column;
-  padding: 24px;
-}
-.swipe .stepcard h3 {
-  margin-top: 24px;
-  font-size: 24px;
-}
-.swipe .stepcard .body {
-  margin-top: 8px;
-}
-.swipe .stepcard .step-list li:first-child {
-  border-top: 1px solid var(--linie);
-  padding-top: 12px;
-}
-.swipe .stepcard .step-result {
-  margin-top: auto;
-}
-.swipe .kitem {
-  padding: 24px;
-}
-@media (min-width: 900px) {
-  .swipe .stepcard {
-    display: flex;
-    padding: 40px;
-  }
-}
-
 /* ---------- Projekte: blaue Kacheln mit weißem Icon (Ausnahme zur CI, Dennis 04.12.2026) ---------- */
-.pcard {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 8px 8px 20px;
-}
-.pcard-tile {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  background: var(--blau);
-  color: #FFFFFF;
-  border-radius: var(--r-button);
-}
-.pcard-title {
-  display: block;
-  margin: 16px 12px 0;
-  font-size: 18px;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-.pcard-sub {
-  display: block;
-  margin: 4px 12px 0;
-  font-size: 15px;
-  line-height: 1.4;
-  color: var(--schiefer);
-}
-@media (hover: hover) {
-  .pcard:hover .pcard-title {
-    color: var(--link);
-  }
-}
-.pgrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.pgrid .pcard-tile {
-  aspect-ratio: 1;
-}
-.pgrid .pcard-title {
-  margin: 12px 8px 0;
-  font-size: 16px;
-}
-.pgrid .pcard-sub {
-  margin: 4px 8px 0;
-  font-size: 14px;
-}
-@media (min-width: 900px) {
-  .pgrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .pgrid .pcard-tile {
-    aspect-ratio: 4 / 3;
-  }
-  .pgrid .pcard-title {
-    margin: 16px 12px 0;
-    font-size: 19px;
-  }
-  .pgrid .pcard-sub {
-    margin: 4px 12px 0;
-    font-size: 15px;
-  }
-}
-.pd-tile {
-  width: 88px;
-  height: 88px;
-  display: grid;
-  place-items: center;
-  background: var(--blau);
-  color: #FFFFFF;
-  border-radius: var(--r-button);
-}
-.pd-tile-s {
-  width: 64px;
-  height: 64px;
-  flex: none;
-}
-.next-proj {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.next-proj .pcard-title,
-.next-proj .pcard-sub {
-  margin-left: 0;
-  margin-right: 0;
-}
-.next-proj .pcard-title {
-  margin-top: 0;
-}
-.menu-proj .tile {
-  background: var(--blau);
-}
+
 .pd-text p {
   font-size: 17px;
   line-height: 1.55;
@@ -2544,9 +1338,7 @@ html.js .sec-card .more:not(.is-open) {
 .about-intro .more-btn {
   align-self: flex-start;
 }
-.edu-head {
-  margin-top: 16px;
-}
+
 @media (min-width: 900px) {
   .about-grid {
     grid-template-columns: 1fr 1fr;
@@ -2602,118 +1394,17 @@ html.js .ref-card .quote:not(.is-active) {
 .swipe-wrap {
   min-width: 0;
 }
-/* Schritte und Kompetenzen: Karten in einer Reihe gleich hoch */
-.swipe-steps,
-.swipe-komp,
-.swipe-proj {
-  align-items: stretch;
-}
-
-/* Arbeitsweise-Tabs mobil: alle vier sichtbar, Icon oben, Text darunter (Dennis 05.12.2026).
-   Luft entsteht, weil nur das Icon eine Fläche bekommt (44 px), nicht der ganze Tab. */
-@media (max-width: 899px) {
-  .switch {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    padding: 0;
-    background: transparent;
-  }
-  .switch-tab,
-  .switch-tab[aria-selected='true'] {
-    min-height: 0;
-    padding: 4px 0;
-    flex-direction: column;
-    gap: 10px;
-    background: transparent;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: -0.005em;
-    color: var(--schiefer);
-  }
-  .switch-tab svg {
-    box-sizing: content-box;
-    width: 22px;
-    height: 22px;
-    padding: 11px;
-    border-radius: var(--r-button);
-    background: var(--grund);
-    transition: background-color 250ms var(--ease), color 250ms var(--ease);
-  }
-  .switch-tab[aria-selected='true'] {
-    color: var(--schwarz);
-  }
-  .switch-tab[aria-selected='true'] svg {
-    background: var(--schwarz);
-    color: var(--weiss);
-  }
-}
 
 /* Projekte: Kacheln wieder schwarz (CI), Icons größer (Dennis 04.12.2026) */
-.pcard-tile,
-.pd-tile,
 .menu-proj .tile {
   background: var(--kachel);
 }
-.pcard-tile svg {
-  width: 30%;
-  height: auto;
-  stroke-width: 1.2;
-}
-.pgrid .pcard-tile svg {
-  width: 38%;
-}
-.pd-tile svg {
-  width: 56%;
-  height: auto;
-  stroke-width: 1.3;
-}
+
 .menu-proj .tile svg {
   width: 50%;
   height: auto;
 }
-@media (prefers-color-scheme: dark) {
-  .pcard .pcard-tile,
-  .pd-tile {
-    background: var(--grund);
-  }
-}
 
-/* =====================================================================
-   CI V14 „kompakt“ (freigegeben 05.12.2026, Entscheidungen Dennis 05.12.):
-   kleinere Schriften, engere Abstände, Zeilenlisten, Text-Tabs.
-   Ausnahme: Menüleiste bleibt zwei Pillen, bündig mit den Kacheln.
-   ===================================================================== */
-:root {
-  --rand: 8px;
-  --kachel-gap: 8px;
-  --kachel-pad: 20px;
-  --fs-h1: 26px;
-  --fs-h2: 22px;
-  --fs-statement: 24px;
-  --fs-h3: 15px;
-  --fs-text: 15px;
-  --fs-klein: 13px;
-  --fs-label: 11px;
-  --fs-button: 14px;
-  --fs-zitat: 17px;
-  --lh-text: 1.5;
-}
-@media (min-width: 1024px) {
-  :root {
-    --rand: 12px;
-    --kachel-pad: 24px;
-    --fs-h1: 36px;
-    --fs-h2: 28px;
-    --fs-statement: 40px;
-    --fs-h3: 16px;
-    --fs-text: 16px;
-    --fs-klein: 14px;
-    --fs-label: 12px;
-    --fs-button: 15px;
-    --fs-zitat: 20px;
-  }
-}
 /* Night nach V13/V14 */
 @media (prefers-color-scheme: dark) {
   :root {
@@ -2724,8 +1415,7 @@ html.js .ref-card .quote:not(.is-active) {
 }
 
 /* Raster: Seitenrand und Kachelabstand */
-.shell,
-.shell-text {
+.shell {
   padding-left: var(--rand);
   padding-right: var(--rand);
 }
@@ -2770,8 +1460,7 @@ html.js .ref-card .quote:not(.is-active) {
 /* Kachel */
 .sec-card,
 .pd-head,
-.ref-card,
-.swipe .stepcard {
+.ref-card {
   padding: var(--kachel-pad);
   gap: 14px;
 }
@@ -2795,29 +1484,20 @@ html.js .ref-card .quote:not(.is-active) {
   line-height: 1.3;
   color: var(--schiefer);
 }
-.sec-card .label + .h-sec,
-.sec-card .label + .h-page,
-.pd-head .label + .h-page {
-  margin-top: -6px;
-}
 
 /* Schrift */
 .h-page {
   font-size: var(--fs-h1);
-  line-height: 1.15;
   letter-spacing: -0.025em;
   font-weight: 600;
 }
 .h-sec,
 .contact h2 {
   font-size: var(--fs-h2);
-  line-height: 1.2;
   letter-spacing: -0.02em;
   font-weight: 600;
 }
-.statement-card {
-  padding: var(--kachel-pad);
-}
+
 .haltung {
   font-size: var(--fs-statement);
   line-height: 1.2;
@@ -2826,18 +1506,11 @@ html.js .ref-card .quote:not(.is-active) {
 }
 .body,
 .lead,
-.pd-text p,
-.switch-panel > p.step,
-.step-result {
+.pd-text p {
   font-size: var(--fs-text);
   line-height: var(--lh-text);
 }
-.sec-card-lead {
-  font-size: calc(var(--fs-text) + 3px);
-  line-height: 1.4;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
+
 .more-link,
 .text-link,
 .ref-more,
@@ -2862,19 +1535,7 @@ html.js .ref-card .quote:not(.is-active) {
 .rows > li {
   border-top: 1px solid var(--linie);
 }
-.krows > li {
-  display: grid;
-  grid-template-columns: 20px 1fr;
-  gap: 12px;
-  padding: 11px 0;
-}
-.krows > li:first-child {
-  padding-top: 11px;
-}
-.krows svg {
-  margin-top: 1px;
-  color: var(--schwarz);
-}
+
 .row-title {
   display: block;
   font-size: var(--fs-h3);
@@ -2886,7 +1547,6 @@ html.js .ref-card .quote:not(.is-active) {
   display: block;
   margin-top: 2px;
   font-size: var(--fs-klein);
-  line-height: 1.45;
   color: var(--schiefer);
 }
 .prow {
@@ -2912,51 +1572,6 @@ html.js .ref-card .quote:not(.is-active) {
 }
 .row-end {
   border-top: 1px solid var(--linie);
-  padding-top: 12px;
-  margin-top: -14px;
-}
-@media (min-width: 1024px) {
-  .krows {
-    display: block;
-  }
-  .krows > li:nth-child(2) {
-    border-top: 1px solid var(--linie);
-    padding-top: 11px;
-  }
-}
-
-/* Segment-Tabs (nur Text) */
-.seg {
-  display: flex;
-  gap: 2px;
-  padding: 3px;
-  background: var(--grund);
-  border-radius: var(--r-button);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.seg::-webkit-scrollbar {
-  display: none;
-}
-.seg-tab {
-  flex: 1 0 auto;
-  height: 32px;
-  padding: 0 10px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--schiefer);
-  transition: background-color 200ms var(--ease), color 200ms var(--ease);
-}
-.seg-tab[aria-selected='true'] {
-  background: var(--weiss);
-  color: var(--schwarz);
-}
-@media (min-width: 1024px) {
-  .seg-tab {
-    font-size: 13px;
-  }
 }
 
 /* Referenzen: Karten wischen, Quelle mit Zähler */
@@ -2993,39 +1608,6 @@ html.js .ref-card .quote:not(.is-active) {
   }
 }
 
-/* Leistungen: Schritt-Karten kompakt */
-.swipe .stepcard h3 {
-  margin-top: 14px;
-  font-size: calc(var(--fs-h2) - 2px);
-}
-.swipe .stepcard .step-list li {
-  font-size: var(--fs-klein);
-  padding: 9px 0;
-}
-.start-list > div {
-  padding: 11px 0;
-}
-.start-list dt {
-  font-size: var(--fs-h3);
-  font-weight: 600;
-}
-.start-list dd {
-  font-size: var(--fs-klein);
-}
-
-/* Projektdetail */
-.pd-tile {
-  width: 56px;
-  height: 56px;
-}
-.credits dt {
-  font-size: var(--fs-h3);
-  font-weight: 600;
-}
-.credits dd {
-  font-size: var(--fs-klein);
-}
-
 /* Kontaktblock: weiße Taste über volle Breite */
 .contact {
   padding: var(--kachel-pad);
@@ -3036,39 +1618,12 @@ html.js .ref-card .quote:not(.is-active) {
 }
 
 /* Fußzeile: ohne Kachel, kompakt */
-.footer {
-  padding: 32px calc(var(--rand) + 12px) 32px;
-  gap: 12px;
-}
-.footer-top {
-  gap: 8px;
-}
-.footer-claim {
-  font-size: 16px;
-}
-.footer-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0;
-  font-size: 13px;
-}
-.footer-nav a {
-  min-height: 32px;
-}
+
 .footer-nav a + a::before {
-  content: '·';
   padding: 0 6px;
   color: var(--schiefer);
 }
-.footer-legal {
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.seg:not(.seg-5) .seg-tab {
-  flex: 1 1 auto;
-  padding: 0 6px;
-}
+
 .footer-legal button {
   font: inherit;
   letter-spacing: inherit;
@@ -3148,12 +1703,6 @@ html.js .ref-card .quote:not(.is-active) {
   font-size: var(--fs-text);
   line-height: var(--lh-text);
   opacity: 0.8;
-}
-.statement-card .haltung {
-  margin: 0;
-}
-.about-intro .pd-h3 {
-  margin-top: 4px;
 }
 
 /* =====================================================================
@@ -3306,9 +1855,7 @@ html.js .ref-card .quote:not(.is-active) {
 }
 
 /* Seitenspalte: archiviert in assets/css/archiv-desktop-seitenspalte.css (nicht eingebunden) */
-.side {
-  display: none;
-}
+
 .page-head .h-page,
 .contact-white h2 {
   max-width: none;
@@ -3384,9 +1931,7 @@ html.js .ref-card .quote:not(.is-active) {
   color: var(--schiefer);
 }
 @media (min-width: 1024px) {
-  .footer {
-    padding: 40px calc(var(--rand) + var(--kachel-pad)) 40px;
-  }
+  
   .footer-claim {
     font-size: 20px;
   }
@@ -3410,44 +1955,6 @@ html.js .ref-card .quote:not(.is-active) {
   display: none;
 }
 
-/* Startseite: „Schreib mir“ als eigene klickbare Kachel (Dennis 07.12.2026) */
-.write-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: var(--kachel-pad);
-  color: var(--schwarz);
-  text-decoration: none;
-}
-.write-tile-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.write-tile-text {
-  font-size: var(--fs-h2);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 600;
-}
-.write-tile svg {
-  flex: none;
-  transition: transform var(--t-hover) var(--ease);
-}
-@media (hover: hover) {
-  .write-tile:hover .write-tile-text,
-  .write-tile:hover svg {
-    color: var(--link);
-  }
-  .write-tile:hover svg {
-    transform: translateX(4px);
-  }
-}
-.write-tile:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
-}
 /* Nav: keine Hintergrund-Überblendung, sonst blitzt die Fläche beim Wegschieben auf */
 .nav-pill {
   transition: none;
@@ -3460,7 +1967,6 @@ html.js .ref-card .quote:not(.is-active) {
     --wrap: 880px;
   }
   .footer {
-    max-width: var(--wrap);
     margin: 0 auto;
     box-sizing: border-box;
   }
@@ -3481,11 +1987,9 @@ html.js .ref-card .quote:not(.is-active) {
     flex-direction: column;
     justify-content: flex-end;
     padding: var(--kachel-pad);
-    min-height: 560px;
     box-sizing: border-box;
   }
   .hero-claim .claim {
-    font-size: 88px;
     color: var(--schwarz);
   }
   .hero-photo {
@@ -3562,9 +2066,7 @@ html.js .ref-card .quote:not(.is-active) {
     padding-left: 24px;
     padding-right: 24px;
   }
-  .hero-claim {
-    min-height: 640px;
-  }
+  
   .hero-claim .claim {
     font-size: 120px;
   }
@@ -3591,9 +2093,7 @@ html.js .ref-card .quote:not(.is-active) {
 .note-text .h-sec {
   margin-top: 24px;
 }
-.note-text > .h-sec:first-child {
-  margin-top: 0;
-}
+
 .note-text .body {
   max-width: 40em;
   margin-left: 0;
