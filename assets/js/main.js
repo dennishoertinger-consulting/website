@@ -12,9 +12,14 @@
   if (nav) {
     var lastY = Math.max(0, window.scrollY), off = 0;
     var navH = function () { return nav.offsetHeight + 16; };
+    /* Beim Wegschieben gleichzeitig ausblenden: so bleibt nie halb abgeschnittener Text unter der Statusleiste (iOS) stehen */
     var setOff = function (v) {
       off = v;
+      var h = navH();
+      var o = Math.max(0, 1 - off / (h * 0.5));
       nav.style.transform = off ? 'translateY(' + (-off) + 'px)' : '';
+      nav.style.opacity = o < 1 ? String(o) : '';
+      nav.style.pointerEvents = o === 0 ? 'none' : '';
     };
     var onScroll = function () {
       var y = Math.max(0, window.scrollY);
