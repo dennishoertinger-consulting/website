@@ -23,9 +23,9 @@
   <link rel="apple-touch-icon" href="assets/fotos/logo-dh.png">
   <link rel="preload" href="assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/SpaceGrotesk-Bold-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=28">
+  <link rel="stylesheet" href="assets/css/style.css?v=29">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="assets/js/main.js?v=28" defer></script>
+  <script src="assets/js/main.js?v=29" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -141,12 +141,27 @@
   <main id="inhalt">
     <h1 class="sr-only">Dennis Hörtinger, IT Consultant für den Mittelstand in Berlin</h1>
     <div class="page home-c">
-      <div class="shell g-hero">
+      <div class="shell g-hero only-narrow">
         <section class="hero-m hero-c has-photo" aria-label="make work better">
           <div class="photo"><picture><source type="image/webp" srcset="assets/fotos/dennis-portrait-640.webp 640w, assets/fotos/dennis-portrait-960.webp 960w, assets/fotos/dennis-portrait-1280.webp 1280w, assets/fotos/dennis-portrait-1600.webp 1600w" sizes="(min-width: 1024px) 70vw, calc(100vw - 16px)"><img src="assets/fotos/dennis-portrait-1280.jpg" width="1280" height="1920" alt="Dennis Hörtinger" fetchpriority="high"></picture></div>
           <p class="claim" aria-hidden="true"><span>make</span><span class="claim-work">work</span><span class="claim-better"><span class="claim-typed">better</span><span class="cursor"></span></span></p>
         </section>
       </div>
+
+      <div class="shell g-claim only-wide">
+        <section class="card hero-claim" aria-label="make work better">
+          <p class="claim" aria-hidden="true"><span>make</span><span class="claim-work">work</span><span class="claim-better"><span class="claim-typed">better</span><span class="cursor"></span></span></p>
+        </section>
+      </div>
+      <div class="shell g-photo only-wide">
+        <div class="photo hero-photo"><picture><source type="image/webp" srcset="assets/fotos/dennis-portrait-640.webp 640w, assets/fotos/dennis-portrait-960.webp 960w, assets/fotos/dennis-portrait-1280.webp 1280w, assets/fotos/dennis-portrait-1600.webp 1600w" sizes="35vw"><img src="assets/fotos/dennis-portrait-1280.jpg" width="1280" height="1920" alt="Dennis Hörtinger" loading="lazy"></picture></div>
+      </div>
+      <nav class="shell g-links only-wide" aria-label="Seiten und Rechtliches">
+        <div class="card link-row">
+          <p class="link-row-pages"><a href="./">Startseite</a><a href="leistungen/">Leistungen</a><a href="projekte/">Projekte</a><a href="ueber-mich/">Über mich</a><a href="notizen/">Notizen</a></p>
+          <p class="footer-legal mono"><a href="impressum/">Impressum</a><a href="impressum/#datenschutz">Datenschutz</a><span>© 2026 Dennis Hörtinger</span></p>
+        </div>
+      </nav>
 
       <section class="sec shell g-about" aria-labelledby="about-head">
         <div class="card sec-card" data-reveal>
