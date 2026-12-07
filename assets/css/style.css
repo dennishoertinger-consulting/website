@@ -3525,3 +3525,9 @@ html.js .ref-card .quote:not(.is-active) {
     display: grid;
   }
 }
+/* Desktop: Leiste bleibt stehen, Fläche blendet weich ein (wie bis 07.12.) */
+@media (min-width: 900px) {
+  .nav-pill {
+    transition: background-color 0.25s, box-shadow 0.25s;
+  }
+}
