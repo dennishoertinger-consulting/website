@@ -21,9 +21,17 @@
       nav.style.opacity = o < 1 ? String(o) : '';
       nav.style.pointerEvents = o === 0 ? 'none' : '';
     };
+    /* Desktop (ab 900 px): Leiste bleibt stehen wie bisher, Fläche und Schatten ab 24 px */
+    var wide = window.matchMedia('(min-width: 900px)');
     var onScroll = function () {
       var y = Math.max(0, window.scrollY);
-      /* Fläche erst, wenn die Pillen ganz aus dem Bild geschoben sind: so tauchen sie nur beim Hochscrollen gefüllt auf */
+      if (wide.matches) {
+        nav.classList.toggle('is-scrolled', y > 24);
+        setOff(0);
+        lastY = y;
+        return;
+      }
+      /* Mobil: Fläche erst, wenn die Pillen ganz aus dem Bild geschoben sind: so tauchen sie nur beim Hochscrollen gefüllt auf */
       nav.classList.toggle('is-scrolled', y > navH());
       if (nav.contains(document.activeElement) || y <= 0) {
         setOff(0);
@@ -33,6 +41,7 @@
       lastY = y;
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+    if (wide.addEventListener) wide.addEventListener('change', onScroll);
     nav.addEventListener('focusin', function () { setOff(0); });
     onScroll();
   }
