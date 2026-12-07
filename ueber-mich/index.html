@@ -22,9 +22,9 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/fotos/logo-dh.png">
   <link rel="preload" href="../assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=24">
+  <link rel="stylesheet" href="../assets/css/style.css?v=25">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="../assets/js/main.js?v=24" defer></script>
+  <script src="../assets/js/main.js?v=25" defer></script>
 </head>
 <body>
   <a href="#inhalt" class="skip-link">Zum Inhalt</a>
@@ -64,29 +64,37 @@
     <p class="menu-legal mono"><a href="../impressum/">Impressum</a><a href="../impressum/#datenschutz">Datenschutz</a></p>
   </div>
 
+  <aside class="side" aria-label="Seitenleiste">
+    <nav class="card side-card side-nav" aria-label="Hauptnavigation Desktop">
+      <a href="../" class="side-name">Dennis Hörtinger</a>
+      <div class="side-links"><a href="../leistungen/" class="side-link">Leistungen</a><a href="../projekte/" class="side-link">Projekte</a><a href="../ueber-mich/" class="side-link" aria-current="page">Über mich</a><a href="../notizen/" class="side-link">Notizen</a></div>
+      <a href="mailto:info@hoertinger.de" class="btn btn-primary btn-cta">Work with me</a>
+    </nav>
+        <section class="card side-card" aria-label="Projekte kurz">
+      <p class="label">Projekte</p>
+      <ul class="rows"><li><a href="../projekte/erp-und-e-commerce/" class="prow"><span class="prow-tile"><svg width="22" height="22" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="-10" y="-10" width="7" height="7" rx="1.5"/><rect x="3" y="-10" width="7" height="7" rx="1.5"/><rect x="-3.5" y="3" width="7" height="7" rx="1.5"/><path d="M-3 -6.5 H3 M-6.5 -3 L-2.5 3 M6.5 -3 L2.5 3"/></svg></span><span><span class="row-title">ERP und E-Commerce verbunden</span><span class="row-sub">ERP · SAP Business One · Shopify</span></span></a></li><li><a href="../projekte/hybrides-arbeiten/" class="prow"><span class="prow-tile"><svg width="22" height="22" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-6.5 7 H6.5 A4.6 4.6 0 0 0 7.2 -2.2 A6.6 6.6 0 0 0 -5.6 -3 A5 5 0 0 0 -6.5 7 Z"/></svg></span><span><span class="row-title">Hybrides Arbeiten in der Cloud</span><span class="row-sub">Cloud · Microsoft 365</span></span></a></li><li><a href="../projekte/kennzahlen/" class="prow"><span class="prow-tile"><svg width="22" height="22" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-10 10 H10"/><path d="M-7 6 V1 M-2.3 6 V-4 M2.3 6 V-1 M7 6 V-9" stroke-width="2.4"/></svg></span><span><span class="row-title">Kennzahlen für Abteilungen</span><span class="row-sub">Power BI · SAP Business One</span></span></a></li></ul>
+      <p class="row-end"><a href="../projekte/" class="more-link">Alle Projekte ansehen</a></p>
+    </section>
+  </aside>
+
   <main id="inhalt">
-    <h1 class="sr-only">Dennis Hörtinger</h1>
-    <div class="page">
-      <div class="shell about-grid">
-        <div class="photo about-photo"><picture><source type="image/webp" srcset="../assets/fotos/dennis-sitzend-640.webp 640w, ../assets/fotos/dennis-sitzend-960.webp 960w, ../assets/fotos/dennis-sitzend-1280.webp 1280w, ../assets/fotos/dennis-sitzend-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw"><img src="../assets/fotos/dennis-sitzend-1280.jpg" width="1280" height="1920" alt="Dennis Hörtinger, IT Consultant in Berlin, sitzend" fetchpriority="high"></picture></div>
+    <div class="page sub-c about-c">
+      <div class="shell about-grid g-full">
+        <div class="photo about-photo"><picture><source type="image/webp" srcset="../assets/fotos/dennis-sitzend-640.webp 640w, ../assets/fotos/dennis-sitzend-960.webp 960w, ../assets/fotos/dennis-sitzend-1280.webp 1280w, ../assets/fotos/dennis-sitzend-1600.webp 1600w" sizes="(min-width: 1024px) 35vw, 100vw"><img src="../assets/fotos/dennis-sitzend-1280.jpg" width="1280" height="1920" alt="Dennis Hörtinger, sitzend" fetchpriority="high"></picture></div>
         <section class="card sec-card about-intro" aria-labelledby="about-head" data-reveal>
           <p class="label">Über mich</p>
-          <h2 id="about-head" class="h-sec">IT mit Erfahrung. Und einem Blick für die Menschen dahinter.</h2>
-          <p class="body">Ich bin Dennis Hörtinger <span class="pronomen">(he/him)</span>, IT Consultant aus Berlin. Seit zehn Jahren beschäftige ich mich damit, wie Menschen in Unternehmen mit Technik arbeiten und wie sich Prozesse und Systeme sinnvoll verbessern lassen.</p><p class="body">Angefangen habe ich im Design, mit Websites und Apps. Dort habe ich gelernt, zuerst die Menschen und ihre Bedürfnisse zu verstehen und erst dann über technische Lösungen nachzudenken. Diese Perspektive prägt meine Arbeit bis heute.</p>
+          <h1 id="about-head" class="h-page">Dennis Hörtinger <span class="pronomen">(he/him)</span></h1>
+          <p class="body">IT Consultant aus Berlin. Seit zehn Jahren beschäftige ich mich damit, wie Menschen in Unternehmen mit Technik arbeiten. Angefangen habe ich im Design, und dort habe ich gelernt, zuerst die Menschen zu verstehen und dann über Technik nachzudenken.</p>
           <div id="mehr-about" class="more" inert><div>
-            <h3 class="pd-h3">Mein Weg zur IT-Beratung</h3>
-            <p class="body">Bei GRAU, einem Hersteller hochwertiger Designleuchten bei Hamburg, habe ich fünf Jahre lang die Digitalisierung verantwortet und als Head of Digital im Management-Team gearbeitet. Dort habe ich erlebt, wie eng Technologie, Geschäftsprozesse und Unternehmenskultur miteinander verbunden sind.</p><p class="body">Anschließend habe ich bei Inspirationlabs mittelständische Unternehmen beraten – von der Analyse über die Konzeption bis zur Umsetzung, unter anderem im Handwerk und im Garten- und Landschaftsbau.</p><p class="body">Seit Dezember 2026 bin ich selbstständig und unterstütze Unternehmen dabei, ihre IT und digitalen Prozesse sinnvoll weiterzuentwickeln. Dabei bringe ich Erfahrungen aus unterschiedlichen Branchen mit. Ich begleite Projekte von der Analyse und Strategieentwicklung bis zur Umsetzung.</p>
+            <p class="body">Bei GRAU, einem Hersteller hochwertiger Designleuchten bei Hamburg, habe ich fünf Jahre als Head of Digital im Management-Team die Digitalisierung verantwortet. Danach habe ich bei Inspirationlabs mittelständische Unternehmen beraten, unter anderem im Handwerk und im Garten- und Landschaftsbau. Seit Dezember 2026 bin ich selbstständig.</p>
           </div></div>
           <button type="button" class="more-btn" aria-expanded="false" aria-controls="mehr-about"><span>Mehr lesen</span><svg width="14" height="14" viewBox="-9 -9 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-6 -3 L0 3 L6 -3"/></svg></button>
         </section>
       </div>
 
-      <section class="sec shell" aria-labelledby="technik-head">
-        <div class="card sec-card" data-reveal>
-          <p class="label">Haltung</p>
-          <h2 id="technik-head" class="h-sec" data-type>Technik ist nur ein Teil der Lösung.</h2>
-          <p class="sec-card-lead">Ein neues System ist erst dann gut, wenn die Menschen gerne damit arbeiten.</p>
-          <p class="body">Deshalb gehören Gespräche, Schulungen und Geduld für mich genauso dazu wie die Technik. Ich möchte verstehen, was Menschen bei ihrer Arbeit brauchen, wo sie Schwierigkeiten haben und wie sich Dinge tatsächlich verbessern lassen.</p>
+      <section class="sec shell g-full" aria-label="Haltung">
+        <div class="card quiet" data-reveal>
+          <p class="haltung">Ein neues System ist erst dann gut, wenn die Menschen gerne damit arbeiten.</p>
         </div>
       </section>
 
@@ -94,28 +102,28 @@
         <div class="card sec-card" data-reveal>
           <p class="label">Werte</p>
           <h2 id="werte-head" class="h-sec" data-type>Was mir wichtig ist.</h2>
-          <ul class="rows krows"><li><svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="-4" y="-10.5" width="8" height="8" rx="4"/><path d="M-8 10 C-8 4 -4.5 1 0 1 C4.5 1 8 4 8 10"/></svg><div><h3 class="row-title">Nutzen vor Technik</h3><p class="row-sub">Ich schaue zuerst auf die Aufgabe und das Problem. Nicht auf die neueste Technologie oder das Produkt, das gerade alle einsetzen.</p></div></li><li><svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-10 -8.5 H10 V5 H-2 L-7 10 V5 H-10 Z"/></svg><div><h3 class="row-title">Ehrliche Empfehlungen</h3><p class="row-sub">Ich spreche offen über Chancen, Risiken und Grenzen. Und ich rate auch von Lösungen oder Projekten ab, wenn sie keinen ausreichenden Nutzen bringen.</p></div></li><li><svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="-9.5" y="-9.5" width="19" height="19" rx="2.5"/><path d="M-5 0 L-1 4 L5.5 -4"/></svg><div><h3 class="row-title">Machbar statt theoretisch</h3><p class="row-sub">Gute Konzepte müssen zum Unternehmen passen. Zu den vorhandenen Ressourcen, den Menschen und den Möglichkeiten, die tatsächlich zur Verfügung stehen.</p></div></li><li><svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-9 9 C-9 -3 -2 -9.5 10 -9.5 C10 3 3 9 -9 9 Z"/><path d="M-9 9 L3 -3"/></svg><div><h3 class="row-title">Nachhaltig statt kurzfristig</h3><p class="row-sub">Ich denke nicht nur an die Einführung eines Systems, sondern auch daran, wie es langfristig betrieben, genutzt und weiterentwickelt werden kann.</p></div></li><li><svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="-9.5" y="-9" width="6" height="6" rx="3"/><rect x="3.5" y="-9" width="6" height="6" rx="3"/><path d="M-11.5 9 C-11.5 3 -1.5 3 -1.5 9 M1.5 9 C1.5 3 11.5 3 11.5 9"/></svg><div><h3 class="row-title">Auf Augenhöhe</h3><p class="row-sub">Ich arbeite mit den Menschen im Unternehmen zusammen – von der Geschäftsführung bis zu den Mitarbeitenden, die täglich mit den Systemen arbeiten.</p></div></li></ul>
+          <ul class="rows lrows "><li><h3 class="row-title">Nutzen vor Technik</h3><p class="row-sub">Erst die Aufgabe, dann die Technologie.</p></li><li><h3 class="row-title">Ehrliche Empfehlungen</h3><p class="row-sub">Ich rate auch ab, wenn etwas keinen Nutzen bringt.</p></li><li><h3 class="row-title">Machbar statt theoretisch</h3><p class="row-sub">Konzepte, die zu deinen Ressourcen und Menschen passen.</p></li><li><h3 class="row-title">Nachhaltig statt kurzfristig</h3><p class="row-sub">Gedacht für Betrieb und Weiterentwicklung, nicht nur für den Start.</p></li><li><h3 class="row-title">Auf Augenhöhe</h3><p class="row-sub">Mit allen, von der Geschäftsführung bis zum Team.</p></li></ul>
         </div>
       </section>
 
       <section class="sec shell" aria-labelledby="cv-head">
         <div class="card sec-card" data-reveal>
-          <p class="label">Stationen</p>
+          <p class="label">Werdegang</p>
           <h2 id="cv-head" class="h-sec" data-type>Mein beruflicher Weg.</h2>
-          <ul class="cv" aria-label="Beruflicher Weg"><li><span class="when-d">seit 12/2026</span><span class="role">IT Consultant</span><span class="org-d">selbstständig, Berlin</span><span class="meta">selbstständig, Berlin · seit 12/2026</span></li><li><span class="when-d">10/2024 – 05/2026</span><span class="role">Digital Solutions Architect</span><span class="org-d">Inspirationlabs GmbH</span><span class="meta">Inspirationlabs GmbH · 10/2024 – 05/2026</span></li><li><span class="when-d">10/2019 – 09/2024</span><span class="role">Head of Digital</span><span class="org-d">GRAU GmbH</span><span class="meta">GRAU GmbH · 10/2019 – 09/2024</span></li><li><span class="when-d">10/2018 – 09/2019</span><span class="role">User Experience Designer</span><span class="org-d">tevim UG</span><span class="meta">tevim UG · 10/2018 – 09/2019</span></li><li><span class="when-d">06/2017 – 09/2018</span><span class="role">Junior Graphic Designer</span><span class="org-d">WSFT Moving Content GmbH</span><span class="meta">WSFT Moving Content GmbH · 06/2017 – 09/2018</span></li><li><span class="when-d">04/2016 – 03/2017</span><span class="role">Junior Web/UI Designer</span><span class="org-d">Selbstläufer GmbH</span><span class="meta">Selbstläufer GmbH · 04/2016 – 03/2017</span></li></ul>
-          <h2 class="h-sec edu-head">Weiterbildung.</h2>
-          <ul class="cv" aria-label="Weiterbildung"><li><span class="when-d">berufsbegleitend</span><span class="role">Business Psychology</span><span class="org-d">FOM Hochschule</span><span class="meta">FOM Hochschule · berufsbegleitend</span></li><li><span class="when-d">berufsbegleitend</span><span class="role">Digital Transformation, Data & Analytics</span><span class="org-d">Leuphana Universität Lüneburg</span><span class="meta">Leuphana Universität Lüneburg · berufsbegleitend</span></li></ul>
-          <p class="body">Welche Themen ich konkret abdecke, findest du unter <a href="../leistungen/#kompetenzen" class="text-link">Leistungen und Kompetenzen</a>.</p>
+          <ul class="rows lrows "><li><h3 class="row-title">IT Consultant</h3><p class="row-sub">selbstständig, Berlin · Seit 12/2026</p></li><li><h3 class="row-title">Digital Solutions Architect</h3><p class="row-sub">Inspirationlabs GmbH · 10/2024 – 05/2026</p></li><li><h3 class="row-title">Head of Digital</h3><p class="row-sub">GRAU GmbH · 10/2019 – 09/2024</p></li><li><h3 class="row-title">User Experience Designer</h3><p class="row-sub">tevim UG · 10/2018 – 09/2019</p></li><li><h3 class="row-title">Junior Graphic Designer</h3><p class="row-sub">WSFT Moving Content GmbH · 06/2017 – 09/2018</p></li><li><h3 class="row-title">Junior Web/UI Designer</h3><p class="row-sub">Selbstläufer GmbH · 04/2016 – 03/2017</p></li></ul>
+          <p class="label cv-label">Weiterbildung</p>
+          <ul class="rows lrows "><li><h3 class="row-title">Business Psychology</h3><p class="row-sub">FOM Hochschule (berufsbegleitend)</p></li><li><h3 class="row-title">Digital Transformation, Data & Analytics</h3><p class="row-sub">Leuphana Universität Lüneburg (berufsbegleitend)</p></li></ul>
+          <p class="row-end"><a href="../leistungen/#kompetenzen" class="more-link">Leistungen und Kompetenzen</a></p>
         </div>
       </section>
-    </div>
-    <div class="shell contact-wrap is-tight">
-      <section class="contact" aria-label="Kontakt" data-reveal>
+
+      <div class="sec shell g-full">
+        <section class="card contact contact-white" aria-label="Kontakt" data-reveal>
         <h2>Lass uns sprechen.</h2>
-        <p class="contact-text">Du suchst einen erfahrenen Ansprechpartner für deine IT, möchtest etwas verändern oder hast eine konkrete Herausforderung?</p>
         <p class="contact-text">Ich freue mich darauf, dich und dein Unternehmen kennenzulernen.</p>
-        <a href="mailto:info@hoertinger.de" class="btn btn-inv btn-cta">Schreib mir</a>
+        <a href="mailto:info@hoertinger.de" class="btn btn-primary btn-cta">Schreib mir</a>
       </section>
+      </div>
     </div>
   </main>
 
