@@ -3567,3 +3567,92 @@ html.js .ref-card .quote:not(.is-active) {
   padding: 0 7px;
   color: var(--schiefer);
 }
+
+/* Desktop-Startseite (Dennis 07.12.2026): Claim und Foto als zwei Kacheln nebeneinander,
+   darunter eine Reihe mit den Links aus der Fußzeile (wie Porto Rocha). */
+.only-wide {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .only-narrow {
+    display: none !important;
+  }
+  .only-wide {
+    display: block;
+  }
+  .home-c .g-claim { grid-column: 1; grid-row: 1; }
+  .home-c .g-photo { grid-column: 2; grid-row: 1; }
+  .home-c .g-links { grid-column: 1 / -1; grid-row: 2; }
+  .home-c .g-about { grid-row: 3; }
+  .home-c .g-steps { grid-row: 3 / span 2; }
+  .home-c .g-komp { grid-row: 4 / span 2; }
+  .home-c .g-contact { grid-row: 5; }
+  .home-c .g-statement { grid-row: 6; }
+  .home-c .g-refs { grid-row: 7; }
+  .hero-claim {
+    height: 100%;
+    min-height: 560px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--kachel-pad);
+  }
+  .hero-claim .claim {
+    font-size: clamp(96px, 9vw, 144px);
+    color: var(--schwarz);
+  }
+  .hero-photo {
+    height: 100%;
+    min-height: 560px;
+    border-radius: var(--r-karte);
+    overflow: hidden;
+  }
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding: 20px var(--kachel-pad);
+  }
+  .link-row-pages {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 16px;
+  }
+  .link-row-pages a:not(:last-child)::after {
+    content: '·';
+    padding: 0 8px;
+    color: var(--schiefer);
+  }
+  .link-row .footer-legal {
+    font-size: 12px;
+  }
+  @media (hover: hover) {
+    .link-row-pages a:hover {
+      color: var(--link);
+    }
+  }
+}
+@media (min-width: 1024px) {
+  .hero-claim,
+  .hero-photo {
+    min-height: 0;
+    height: min(640px, calc(100vh - 2 * var(--rand) - 84px));
+  }
+  .hero-photo {
+    position: relative;
+  }
+  .hero-photo picture,
+  .hero-photo img {
+    position: absolute;
+    inset: 0;
+  }
+}
