@@ -226,48 +226,7 @@
     setTimeout(function () { if (cursor) cursor.classList.add('is-blinking'); }, t + 60);
   });
 
-  /* ---------- Abschnittsüberschriften tippen sich beim Scrollen ---------- */
-  if (!reduce && hasIO) {
-    var heads = [];
-    document.querySelectorAll('[data-type]').forEach(function (h) {
-      if (h.getBoundingClientRect().top <= window.innerHeight * 0.85) return; // schon sichtbar: steht sofort
-      var text = h.textContent.trim();
-      h.setAttribute('aria-label', text);
-      h.textContent = '';
-      var wrap = document.createElement('span');
-      wrap.className = 'type-wrap';
-      wrap.setAttribute('aria-hidden', 'true');
-      var ghost = document.createElement('span');
-      ghost.className = 'type-ghost';
-      ghost.textContent = text;
-      var live = document.createElement('span');
-      live.className = 'type-live';
-      var typed = document.createTextNode('');
-      live.appendChild(typed);
-      wrap.appendChild(ghost);
-      wrap.appendChild(live);
-      h.appendChild(wrap);
-      h._type = { text: text, typed: typed, live: live };
-      heads.push(h);
-    });
-    var tio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        tio.unobserve(e.target);
-        var d = e.target._type;
-        var cur = document.createElement('span');
-        cur.className = 'cursor';
-        d.live.appendChild(cur);
-        var n = 0;
-        var timer = setInterval(function () {
-          n += 1;
-          d.typed.nodeValue = d.text.slice(0, n);
-          if (n >= d.text.length) { clearInterval(timer); cur.remove(); }
-        }, 32);
-      });
-    }, { threshold: 0.6 });
-    heads.forEach(function (h) { tio.observe(h); });
-  }
+  /* Abschnittsüberschriften: kein Tipp-Effekt mehr (Dennis 07.12.2026). Nur „better“ im Claim wird getippt. */
 
   /* ---------- Google Analytics 4: lädt nur nach Zustimmung ---------- */
   var GA_ID = 'G-494G3RX0CJ';
