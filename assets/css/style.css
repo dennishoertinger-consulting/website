@@ -3587,3 +3587,15 @@ html.js .ref-card .quote:not(.is-active) {
   margin-left: 0.12em;
   vertical-align: baseline;
 }
+/* Blog-Artikel: Fließtext auf einer Kachel, Zwischenüberschriften mit Abstand */
+.note-text .h-sec {
+  margin-top: 24px;
+}
+.note-text > .h-sec:first-child {
+  margin-top: 0;
+}
+.note-text .body {
+  max-width: 40em;
+  margin-left: 0;
+  margin-right: 0;
+}
