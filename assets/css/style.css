@@ -3569,3 +3569,9 @@ html.js .ref-card .quote:not(.is-active) {
     font-size: 120px;
   }
 }
+/* Desktop: Kopfbereich reicht bis zum unteren Bildschirmrand (Menüleiste oben ca. 68 px, unten 12 px Rand) */
+@media (min-width: 1024px) {
+  .hero-claim {
+    min-height: max(560px, calc(100svh - 80px));
+  }
+}
