@@ -3537,3 +3537,17 @@ html.js .ref-card .quote:not(.is-active) {
     max-width: 1240px;
   }
 }
+/* Desktop: Fußzeile wieder volle Breite wie bis 07.12. – Claim links, Seitenlinks rechts, Rechtliches darunter.
+   Größen bleiben nach Dennis' Vorgabe (20 / 16 / 12 px). */
+@media (min-width: 1024px) {
+  .footer {
+    max-width: 1240px;
+    padding: 40px 24px 48px;
+  }
+  .footer-top {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
