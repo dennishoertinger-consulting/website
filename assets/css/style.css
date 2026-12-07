@@ -3305,171 +3305,9 @@ html.js .ref-card .quote:not(.is-active) {
   font-size: 80px;
 }
 
-/* Seitenspalte nur am Desktop */
+/* Seitenspalte: archiviert in assets/css/archiv-desktop-seitenspalte.css (nicht eingebunden) */
 .side {
   display: none;
-}
-@media (min-width: 1024px) {
-  body {
-    display: grid;
-    grid-template-columns: 340px minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    column-gap: var(--kachel-gap);
-    padding: var(--rand) var(--rand) 0;
-    max-width: 1680px;
-    margin: 0 auto;
-    box-sizing: border-box;
-  }
-  body > .nav {
-    display: none;
-  }
-  .side {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    position: sticky;
-    top: var(--rand);
-    align-self: start;
-    display: flex;
-    flex-direction: column;
-    gap: var(--kachel-gap);
-  }
-  body > main {
-    grid-column: 2;
-    grid-row: 1;
-    min-width: 0;
-  }
-  body > .footer {
-    grid-column: 2;
-    grid-row: 2;
-  }
-  main .shell {
-    max-width: none;
-    padding-left: 0;
-    padding-right: 0;
-  }
-  main > .page > .shell:first-child,
-  main > .page > .sec:first-child,
-  main > .page:first-child > .shell:first-child {
-    margin-top: 0;
-  }
-  .side-card {
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .side-nav {
-    gap: 20px;
-  }
-  .side-name {
-    font-weight: 700;
-    font-size: 18px;
-    letter-spacing: -0.02em;
-    color: var(--schwarz);
-  }
-  .side-links {
-    display: flex;
-    flex-direction: column;
-    border-bottom: 1px solid var(--linie);
-  }
-  .side-link {
-    padding: 10px 0;
-    border-top: 1px solid var(--linie);
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--schwarz);
-  }
-  .side-link[aria-current='page'] {
-    color: var(--link);
-  }
-  .side-text {
-    font-size: 16px;
-    line-height: 1.5;
-    color: var(--schiefer);
-  }
-  .side .prow {
-    padding: 10px 0;
-    grid-template-columns: 48px 1fr;
-  }
-  .side .row-title {
-    font-size: 16px;
-  }
-  .side .row-sub {
-    font-size: 14px;
-  }
-  .side .row-end {
-    margin-top: -12px;
-  }
-  .side .btn {
-    width: 100%;
-  }
-
-  /* Startseite: Raster */
-  .home-c {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--kachel-gap);
-    align-items: stretch;
-  }
-  .home-c > * {
-    margin-top: 0 !important;
-    min-width: 0;
-  }
-  .home-c > * > .card {
-    height: 100%;
-    box-sizing: border-box;
-  }
-  .home-c .g-hero { grid-column: 1 / -1; grid-row: 1; }
-  .home-c .g-about { grid-column: 1; grid-row: 2; }
-  .home-c .g-steps { grid-column: 2; grid-row: 2 / span 2; }
-  .home-c .g-komp { grid-column: 1; grid-row: 3 / span 2; }
-  .home-c .g-contact { grid-column: 2; grid-row: 4; }
-  .home-c .g-statement { grid-column: 1 / -1; grid-row: 5; }
-  .home-c .g-refs { grid-column: 1 / -1; grid-row: 6; }
-  .home-c .g-proj { display: none; }
-  .home-c .g-about .card-actions {
-    margin-top: auto;
-  }
-  .hero-c {
-    height: 560px !important;
-  }
-  .hero-c .claim {
-    font-size: 112px;
-  }
-  .hero-c .photo img {
-    object-position: 50% 22%;
-  }
-
-  /* Unterseiten: zweispaltig, wo sinnvoll */
-  .sub-c {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--kachel-gap);
-    align-items: start;
-  }
-  .sub-c > * {
-    margin-top: 0 !important;
-    min-width: 0;
-  }
-  .sub-c > .g-full {
-    grid-column: 1 / -1;
-  }
-  .proj-c {
-    align-items: stretch;
-  }
-  .proj-c > .shell.stack {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .proj-c .page-head {
-    grid-column: 1 / -1;
-  }
-  .lrows-2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 32px;
-  }
 }
 .page-head .h-page,
 .contact-white h2 {
@@ -3547,7 +3385,7 @@ html.js .ref-card .quote:not(.is-active) {
 }
 @media (min-width: 1024px) {
   .footer {
-    padding: 40px var(--kachel-pad) 40px;
+    padding: 40px calc(var(--rand) + var(--kachel-pad)) 40px;
   }
   .footer-claim {
     font-size: 20px;
@@ -3568,93 +3406,8 @@ html.js .ref-card .quote:not(.is-active) {
   color: var(--schiefer);
 }
 
-/* Desktop-Startseite (Dennis 07.12.2026): Claim und Foto als zwei Kacheln nebeneinander,
-   darunter eine Reihe mit den Links aus der Fußzeile (wie Porto Rocha). */
 .only-wide {
   display: none;
-}
-@media (min-width: 1024px) {
-  .only-narrow {
-    display: none !important;
-  }
-  .only-wide {
-    display: block;
-  }
-  .home-c .g-claim { grid-column: 1; grid-row: 1; }
-  .home-c .g-photo { grid-column: 2; grid-row: 1; }
-  .home-c .g-links { grid-column: 1 / -1; grid-row: 2; }
-  .home-c .g-about { grid-row: 3; }
-  .home-c .g-steps { grid-row: 3 / span 2; }
-  .home-c .g-komp { grid-row: 4 / span 2; }
-  .home-c .g-contact { grid-row: 5; }
-  .home-c .g-statement { grid-row: 6; }
-  .home-c .g-refs { grid-row: 7; }
-  .hero-claim {
-    height: 100%;
-    min-height: 560px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: var(--kachel-pad);
-  }
-  .hero-claim .claim {
-    font-size: clamp(96px, 9vw, 144px);
-    color: var(--schwarz);
-  }
-  .hero-photo {
-    height: 100%;
-    min-height: 560px;
-    border-radius: var(--r-karte);
-    overflow: hidden;
-  }
-  .hero-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 18%;
-  }
-  .link-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 32px;
-    padding: 20px var(--kachel-pad);
-  }
-  .link-row-pages {
-    display: flex;
-    flex-wrap: wrap;
-    font-size: 16px;
-  }
-  .link-row-pages a:not(:last-child)::after {
-    content: '·';
-    padding: 0 8px;
-    color: var(--schiefer);
-  }
-  .link-row .footer-legal {
-    font-size: 12px;
-  }
-  @media (hover: hover) {
-    .link-row-pages a:hover {
-      color: var(--link);
-    }
-  }
-}
-@media (min-width: 1024px) {
-  .hero-claim,
-  .hero-photo {
-    min-height: 0;
-    height: min(640px, calc(100vh - 2 * var(--rand) - 84px));
-  }
-  .hero-photo {
-    position: relative;
-  }
-  .hero-photo picture,
-  .hero-photo img {
-    position: absolute;
-    inset: 0;
-  }
 }
 
 /* Startseite: „Schreib mir“ als eigene klickbare Kachel (Dennis 07.12.2026) */
@@ -3699,24 +3452,29 @@ html.js .ref-card .quote:not(.is-active) {
 .nav-pill {
   transition: none;
 }
+
+/* One-Pager (Dennis 07.12.2026): Desktop wie die mobile Ansicht, eine Spalte, mittig.
+   Die Desktop-Seitenspalte (Porto-Rocha-Raster) ist archiviert, nicht gelöscht. */
 @media (min-width: 1024px) {
-  .home-c .g-about { grid-column: 1; grid-row: 3; }
-  .home-c .g-write { grid-column: 1; grid-row: 4; }
-  .home-c .g-steps { grid-column: 2; grid-row: 3 / span 2; }
-  .home-c .g-komp { grid-column: 1; grid-row: 5; }
-  .home-c .g-contact { grid-column: 2; grid-row: 5; }
-  .home-c .g-statement { grid-column: 1 / -1; grid-row: 6; }
-  .home-c .g-refs { grid-column: 1 / -1; grid-row: 7; }
-  .home-c .g-write > .card,
-  .home-c .g-contact > .card {
-    height: 100%;
+  :root {
+    --wrap: 880px;
+  }
+  .footer {
+    max-width: var(--wrap);
+    margin: 0 auto;
     box-sizing: border-box;
   }
-  .home-c .g-write .write-tile {
-    justify-content: flex-end;
+  .hero-c .claim {
+    font-size: 112px;
   }
-  .home-c .g-contact .contact-white .btn,
-  .home-c .g-about .sec-card > p:last-child {
-    margin-top: auto;
+}
+/* Über mich: Foto über dem Text, wie mobil */
+@media (min-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-photo {
+    min-height: 0;
+    height: 640px;
   }
 }
