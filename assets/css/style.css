@@ -195,8 +195,10 @@ b {
   color: var(--schiefer);
 }
 .body {
+  max-width: 40em;
   font-size: 17px;
   line-height: 1.55;
+  color: var(--schiefer);
 }
 
 .mono {
@@ -379,7 +381,7 @@ b {
 }
 @media (min-width: 900px) {
   .nav {
-    padding: 12px 24px;
+    padding: 12px var(--rand);
   }
   .nav-burger {
     display: none;
@@ -1556,7 +1558,7 @@ html.js .ref-card .quote:not(.is-active) {
   grid-template-columns: 48px 1fr;
   gap: 12px;
   align-items: center;
-  padding: 11px 0;
+  padding: var(--zeile-pad) 0;
 }
 .prow-tile {
   width: 48px;
@@ -1734,9 +1736,6 @@ html.js .ref-card .quote:not(.is-active) {
 .h-page {
   line-height: 1.15;
 }
-.body {
-  color: var(--schiefer);
-}
 .sec-card .label + .h-sec,
 .sec-card .label + .h-page {
   margin-top: -4px;
@@ -1777,7 +1776,8 @@ html.js .ref-card .quote:not(.is-active) {
   display: block;
   padding: var(--zeile-pad) 0;
 }
-.lrows > li:has(.trow) {
+.lrows > li:has(.trow),
+.lrows > li:has(.prow) {
   padding: 0;
 }
 @media (hover: hover) {
@@ -1851,13 +1851,66 @@ html.js .ref-card .quote:not(.is-active) {
   outline-color: var(--link);
 }
 
-/* Hero: Claim-Größe nach V14 F3 */
+/* ---------- Startseite: Kopfbereich ---------- */
+/* Handy und Tablet: Foto mit Claim darauf. Desktop: Claim-Kachel und Foto nebeneinander, bis zum unteren Bildschirmrand. */
 .hero-c .claim {
   font-size: 80px;
 }
+.only-wide {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .only-narrow {
+    display: none;
+  }
+  .only-wide {
+    display: block;
+  }
+  .hero-pair.only-wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--kachel-gap);
+  }
+  .hero-claim {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: max(560px, calc(100svh - 80px));
+    padding: var(--kachel-pad);
+    box-sizing: border-box;
+  }
+  .hero-claim .claim {
+    font-size: 104px;
+    color: var(--schwarz);
+  }
+  .hero-photo {
+    position: relative;
+    border-radius: var(--r-karte);
+    overflow: hidden;
+  }
+  .hero-photo picture,
+  .hero-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 15%;
+  }
+}
 
-/* Seitenspalte: archiviert in assets/css/archiv-desktop-seitenspalte.css (nicht eingebunden) */
+/* ---------- Startseite: Statement mit blauem Akzent und Unterstrich ---------- */
+.haltung .akzent {
+  color: var(--blau);
+}
+.haltung .cursor {
+  width: 0.5em;
+  height: 0.11em;
+  margin-left: 0.12em;
+  vertical-align: baseline;
+}
 
+/* ---------- Kopf- und Kontaktkacheln: Überschrift ohne Breitenbegrenzung ---------- */
 .page-head .h-page,
 .contact-white h2 {
   max-width: none;
@@ -1869,10 +1922,18 @@ html.js .ref-card .quote:not(.is-active) {
   margin-left: 0;
 }
 
-/* Menüleiste: wird beim Scrollen 1:1 aus dem Bild geschoben (JS), beim Hochscrollen zurück (Dennis 07.12.2026).
-   Night: keine helle Kontur mehr um die Pillen. */
+/* ---------- Menüleiste: Verhalten beim Scrollen ---------- */
+/* Mobil schiebt main.js die Leiste 1:1 aus dem Bild, ohne Überblendung der Fläche. Desktop: Leiste steht, Fläche blendet weich ein. */
 .nav {
   will-change: transform;
+}
+.nav-pill {
+  transition: none;
+}
+@media (min-width: 900px) {
+  .nav-pill {
+    transition: background-color 0.25s, box-shadow 0.25s;
+  }
 }
 @media (prefers-color-scheme: dark) {
   .nav.is-scrolled .nav-pill {
@@ -1880,13 +1941,12 @@ html.js .ref-card .quote:not(.is-active) {
   }
 }
 
-/* Fußzeile nach V14 F3 (Dennis 07.12.2026): ohne Kachel, linksbündig mit dem Kachel-Text.
-   Claim 18/20, Seitenlinks 15/16 Geist normal, Rechtliches 11/12 Geist Mono Versalien Schiefer.
-   40 px über dem Claim, 24 px zwischen den Zeilen. */
+/* ---------- Fußzeile: ohne Kachel, bündig mit dem Text in den Kacheln ---------- */
 .footer {
-  max-width: none;
-  margin: 0;
+  max-width: var(--wrap);
+  margin: 0 auto;
   padding: 40px calc(var(--rand) + var(--kachel-pad)) calc(40px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -1908,13 +1968,17 @@ html.js .ref-card .quote:not(.is-active) {
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0;
   font-size: 15px;
   font-weight: 400;
   line-height: 1.4;
 }
 .footer-nav a {
   min-height: 0;
+}
+.footer-nav a:not(:last-child)::after {
+  content: '·';
+  padding: 0 7px;
+  color: var(--schiefer);
 }
 .footer-legal {
   display: flex;
@@ -1933,7 +1997,12 @@ html.js .ref-card .quote:not(.is-active) {
   color: var(--schiefer);
 }
 @media (min-width: 1024px) {
-  
+  .footer-top {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
   .footer-claim {
     font-size: 20px;
   }
@@ -1944,73 +2013,15 @@ html.js .ref-card .quote:not(.is-active) {
     font-size: 12px;
   }
 }
-.footer-nav a + a::before {
-  content: none;
-}
-.footer-nav a:not(:last-child)::after {
-  content: '·';
-  padding: 0 7px;
-  color: var(--schiefer);
-}
 
-.only-wide {
-  display: none;
-}
-
-/* Nav: keine Hintergrund-Überblendung, sonst blitzt die Fläche beim Wegschieben auf */
-.nav-pill {
-  transition: none;
-}
-
-/* One-Pager (Dennis 07.12.2026): Desktop wie die mobile Ansicht, eine Spalte, mittig.
-   Die Desktop-Seitenspalte (Porto-Rocha-Raster) ist archiviert, nicht gelöscht. */
+/* ---------- Seitenbreite Desktop: eine Spalte für Menüleiste, Kacheln und Fußzeile ---------- */
 @media (min-width: 1024px) {
   :root {
-    --wrap: 880px;
-  }
-  .footer {
-    margin: 0 auto;
-    box-sizing: border-box;
-  }
-  .hero-c .claim {
-    font-size: 112px;
+    --wrap: 1040px;
   }
 }
 
-/* Startseite Desktop: Claim und Foto als zwei Kacheln nebeneinander (wie bis 07.12.) */
-@media (min-width: 1024px) {
-  .hero-pair {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--kachel-gap);
-  }
-  .hero-claim {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: var(--kachel-pad);
-    box-sizing: border-box;
-  }
-  .hero-claim .claim {
-    color: var(--schwarz);
-  }
-  .hero-photo {
-    position: relative;
-    border-radius: var(--r-karte);
-    overflow: hidden;
-  }
-  .hero-photo picture,
-  .hero-photo img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 15%;
-  }
-}
-
-/* „Schreib mir“: eigener Button über die volle Breite (Dennis 07.12.2026) */
+/* ---------- Button über die volle Breite (z. B. Newsletter) ---------- */
 .btn-block {
   display: flex;
   width: 100%;
@@ -2020,84 +2031,25 @@ html.js .ref-card .quote:not(.is-active) {
   align-items: center;
   border-radius: var(--r-button);
 }
-@media (min-width: 1024px) {
-  .only-narrow {
-    display: none;
-  }
-  .only-wide {
-    display: block;
-  }
-  .hero-pair.only-wide {
-    display: grid;
-  }
-}
-/* Desktop: Leiste bleibt stehen, Fläche blendet weich ein (wie bis 07.12.) */
-@media (min-width: 900px) {
-  .nav-pill {
-    transition: background-color 0.25s, box-shadow 0.25s;
-  }
-}
-/* Desktop: Menüleiste wieder über die volle Breite wie bis 07.12. (Inhalt bleibt 880 px) */
-@media (min-width: 1024px) {
-  .nav {
-    max-width: 1240px;
-  }
-}
-/* Desktop: Fußzeile wieder volle Breite wie bis 07.12. – Claim links, Seitenlinks rechts, Rechtliches darunter.
-   Größen bleiben nach Dennis' Vorgabe (20 / 16 / 12 px). */
-@media (min-width: 1024px) {
-  .footer {
-    max-width: 1240px;
-    padding: 40px 24px 48px;
-  }
-  .footer-top {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-  }
-}
-/* Statement Startseite: „Bestehendes stärken“ in Klein-Blau (Dennis 07.12.2026) */
-.haltung .akzent {
-  color: #0000FF;
-}
-/* Desktop: Claim und Foto über dieselbe Breite wie die Menüleiste (1240 px, bündig mit den Pillen) */
-@media (min-width: 1024px) {
-  .hero-pair {
-    max-width: 1240px;
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-  
-  .hero-claim .claim {
-    font-size: 120px;
-  }
-}
-/* Desktop: Kopfbereich reicht bis zum unteren Bildschirmrand (Menüleiste oben ca. 68 px, unten 12 px Rand) */
-@media (min-width: 1024px) {
-  .hero-claim {
-    min-height: max(560px, calc(100svh - 80px));
-  }
-}
-/* Notizen-Übersicht nach V14 F3: Artikel als Zeilenliste */
+
+/* ---------- Notizen ---------- */
 .nt-meta {
   display: block;
   margin-bottom: 6px;
 }
-/* Statement Startseite: Unterstrich statt Punkt, wie im Claim (Dennis 07.12.2026) */
-.haltung .cursor {
-  width: 0.5em;
-  height: 0.11em;
-  margin-left: 0.12em;
-  vertical-align: baseline;
-}
-/* Blog-Artikel: Fließtext auf einer Kachel, Zwischenüberschriften mit Abstand */
 .note-text .h-sec {
   margin-top: 24px;
 }
-
 .note-text .body {
-  max-width: 40em;
   margin-left: 0;
   margin-right: 0;
+}
+
+/* ---------- Kachel-Aktionen: Button und Link nebeneinander ---------- */
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 8px;
 }
