@@ -49,7 +49,7 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
 - Ruhige Kacheln: Statement (nur der Satz, viel Luft) und Zitat (Label, Zitat groß, Quelle mit Zähler „1 / 8“, wischen).
 - Kontaktblock: weiße Kachel, schwarzer Button über volle Breite.
 - Light ist Standard, Night über `prefers-color-scheme`. Schatten nur an der Menüleiste beim Scrollen.
-- Bewegung: „better“ wird getippt, Cursor blinkt dauerhaft. Bei `prefers-reduced-motion` steht alles sofort.
+- Bewegung: nur „better“ im Claim wird getippt, Cursor blinkt dauerhaft. Überschriften tippen sich nicht (Dennis, 07.12.2026). Bei `prefers-reduced-motion` steht alles sofort.
 
 ## Technik
 - Relative Pfade in allen Seiten (funktioniert lokal, unter Unterordner und mit Domain).
