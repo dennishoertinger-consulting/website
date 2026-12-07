@@ -24,7 +24,8 @@ const CSP = [
   "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' mailto:",
+  // Newsletter-Anmeldung (Brevo, Seite /notizen/): Formular wird direkt an Brevo gesendet, ohne Skript von Brevo
+  "form-action 'self' mailto: https://266410c7.sibforms.com",
   'upgrade-insecure-requests',
 ].join('; ');
 const ZEILEN =

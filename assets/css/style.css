@@ -3580,3 +3580,55 @@ html.js .ref-card .quote:not(.is-active) {
   display: block;
   margin-bottom: 6px;
 }
+
+/* Newsletter-Anmeldung (Notizen): eigenes Formular, sendet direkt an Brevo, lädt nichts Externes */
+.newsletter .nl-fields {
+  display: grid;
+  gap: 12px;
+}
+.nl-field {
+  display: grid;
+  gap: 6px;
+}
+.nl-label {
+  font-size: 15px;
+  font-weight: 600;
+}
+.nl-field input {
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--linie);
+  border-radius: var(--r-button);
+  background: var(--grund);
+  color: var(--schwarz);
+  font: inherit;
+  font-size: 17px;
+}
+.nl-field input:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+}
+.nl-consent {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--schiefer);
+}
+.nl-consent input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #000;
+}
+.nl-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+@media (min-width: 900px) {
+  .newsletter .nl-fields {
+    grid-template-columns: 1fr 1fr;
