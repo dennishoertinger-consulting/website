@@ -7,25 +7,27 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
 
-  /* ---------- Menüleiste: Schatten beim Scrollen; runter = weg, hoch = wieder da (Dennis 07.12.2026) ---------- */
+  /* ---------- Menüleiste: wird beim Runterscrollen 1:1 aus dem Bild geschoben, beim Hochscrollen 1:1 zurückgezogen (Dennis 07.12.2026) ---------- */
   var nav = document.querySelector('.nav');
   if (nav) {
-    var lastY = window.scrollY;
+    var lastY = Math.max(0, window.scrollY), off = 0;
+    var navH = function () { return nav.offsetHeight + 16; };
+    var setOff = function (v) {
+      off = v;
+      nav.style.transform = off ? 'translateY(' + (-off) + 'px)' : '';
+    };
     var onScroll = function () {
       var y = Math.max(0, window.scrollY);
       nav.classList.toggle('is-scrolled', y > 24);
-      var d = y - lastY;
-      if (y < 80 || nav.contains(document.activeElement)) {
-        nav.classList.remove('is-hidden');
-      } else if (d > 6) {
-        nav.classList.add('is-hidden');
-      } else if (d < -6) {
-        nav.classList.remove('is-hidden');
+      if (nav.contains(document.activeElement) || y <= 0) {
+        setOff(0);
+      } else {
+        setOff(Math.min(navH(), Math.max(0, off + (y - lastY))));
       }
-      if (Math.abs(d) > 6 || y < 80) lastY = y;
+      lastY = y;
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    nav.addEventListener('focusin', function () { nav.classList.remove('is-hidden'); });
+    nav.addEventListener('focusin', function () { setOff(0); });
     onScroll();
   }
 
