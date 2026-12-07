@@ -7,11 +7,25 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
 
-  /* ---------- Menüleiste: Schatten beim Scrollen ---------- */
+  /* ---------- Menüleiste: Schatten beim Scrollen; runter = weg, hoch = wieder da (Dennis 07.12.2026) ---------- */
   var nav = document.querySelector('.nav');
   if (nav) {
-    var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 24); };
+    var lastY = window.scrollY;
+    var onScroll = function () {
+      var y = Math.max(0, window.scrollY);
+      nav.classList.toggle('is-scrolled', y > 24);
+      var d = y - lastY;
+      if (y < 80 || nav.contains(document.activeElement)) {
+        nav.classList.remove('is-hidden');
+      } else if (d > 6) {
+        nav.classList.add('is-hidden');
+      } else if (d < -6) {
+        nav.classList.remove('is-hidden');
+      }
+      if (Math.abs(d) > 6 || y < 80) lastY = y;
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
+    nav.addEventListener('focusin', function () { nav.classList.remove('is-hidden'); });
     onScroll();
   }
 
