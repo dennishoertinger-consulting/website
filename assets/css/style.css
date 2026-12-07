@@ -3074,3 +3074,84 @@ html.js .ref-card .quote:not(.is-active) {
   letter-spacing: inherit;
   text-transform: inherit;
 }
+
+/* Texte 07.12.2026: Projektkarten, Detailseiten, Kontakttext */
+.pcard2-link {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+@media (hover: hover) {
+  .pcard2-link:hover .row-title {
+    color: var(--link);
+  }
+}
+.pd-icon {
+  width: 56px;
+  height: 56px;
+}
+.pd-meta {
+  margin-top: -6px;
+}
+.pd-sec .pd-text p + p,
+.pd-sec .pd-text p + ul,
+.pd-sec .pd-text ul + p {
+  margin-top: 12px;
+}
+.pd-h3 {
+  margin-top: 20px;
+  margin-bottom: 6px;
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--schwarz);
+}
+.pd-text > .pd-h3:first-child {
+  margin-top: 0;
+}
+.pd-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pd-list li {
+  position: relative;
+  padding: 9px 0 9px 16px;
+  border-top: 1px solid var(--linie);
+  font-size: var(--fs-text);
+  line-height: var(--lh-text);
+  color: var(--schiefer);
+}
+.pd-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.15em;
+  width: 6px;
+  height: 1.5px;
+  background: var(--schiefer);
+}
+.pd-list b,
+.pd-text b {
+  color: var(--schwarz);
+  font-weight: 600;
+}
+.pd-claim {
+  margin-top: 16px;
+  font-size: calc(var(--fs-text) + 2px);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--schwarz) !important;
+}
+.contact-text {
+  font-size: var(--fs-text);
+  line-height: var(--lh-text);
+  opacity: 0.8;
+}
+.statement-card .haltung {
+  margin: 0;
+}
+.about-intro .pd-h3 {
+  margin-top: 4px;
+}
