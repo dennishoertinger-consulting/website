@@ -10,7 +10,8 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
   Website immer per Branch und PR pushen und nach grünem Deploy-Check selbst mergen, ohne weitere Rückfrage;
   danach kurz Bescheid sagen (mit Vorschau-Screenshot). Ausnahmen mit Rückfrage: Workflow, Sicherheitsregeln,
   Analytics, rechtliche Texte und alles, was sich nicht per Revert zurückholen lässt.
-- Vor jedem Merge prüfen, ob sich im SharePoint-Ordner `Website/Texte/1_Seiten/neu` seit dem Einbau etwas geändert hat
+- Vor jedem Merge prüfen, ob sich in den SharePoint-Ordnern `Website/Texte/1_Seiten` und `Website/Texte/4_Projekte`
+  (seit 07.12.2026; `alt/` und `neu/` gibt es nicht mehr) seit dem Einbau etwas geändert hat
   (Dennis, 02.12.2026). Wenn ja: Änderungen erst nachziehen, dann mergen.
   Die Dateinamen bleiben gleich (Dateien werden überschrieben). Maßgeblich ist die erste Zeile jeder Datei
   („Fassung N“, Datum) und das Änderungsdatum der Datei selbst. Nicht auf die SharePoint-Suche verlassen
