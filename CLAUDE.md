@@ -34,8 +34,9 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
   Linie #D9DEE4. Klein-Blau #0000FF nur für Claim „better“, Cursor und Links. Night: #0F1214 / #939BA4 / #22272C.
 - Keine Verläufe, keine Kreise, keine blauen Buttons. Radien 10 (Buttons, Felder), 12 (Karten), 8 (Segmente).
 - Menüleiste (mobil/Tablet): zwei Pillen (Name, Burger), bündig mit den Kacheln (Dennis, 07.12.2026: Pillen bleiben,
-  auch wenn V14 F3 eine weiße Leiste zeigt). Desktop ≥ 1024 px: linke Seitenspalte (Navigation mit „Work with me“,
-  Über-mich-Kurztext, drei Projekte), Inhalt rechts zweispaltig, wo sinnvoll (Entwurf „Porto-Rocha-Raster“).
+  auch wenn V14 F3 eine weiße Leiste zeigt). Beim Runterscrollen 1:1 aus dem Bild geschoben, erst beim Hochscrollen
+  gefüllt zurück. Desktop = One-Pager wie mobil: eine Spalte, mittig, max. 880 px (Dennis, 07.12.2026).
+  Desktop-Seitenspalte („Porto-Rocha-Raster“) ist zurückgestellt, nicht verworfen: `assets/css/archiv-desktop-seitenspalte.css`.
 - Schrift (selbst gehostet): Space Grotesk 700 nur Claim/Monogramm, Geist für alles andere (Titel 600),
   Geist Mono nur für Labels (11/12 px, Versalien, +0,06 em).
 - V14-F3-Maße mobil/Desktop: Seitenrand 8/12, Kachelabstand 8, Innenabstand 28/40. H1 30/40, H2 26/32,
