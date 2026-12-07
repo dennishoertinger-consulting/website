@@ -3632,3 +3632,10 @@ html.js .ref-card .quote:not(.is-active) {
 @media (min-width: 900px) {
   .newsletter .nl-fields {
     grid-template-columns: 1fr 1fr;
+/* Statement Startseite: Unterstrich statt Punkt, wie im Claim (Dennis 07.12.2026) */
+.haltung .cursor {
+  width: 0.5em;
+  height: 0.11em;
+  margin-left: 0.12em;
+  vertical-align: baseline;
+}
