@@ -22,9 +22,9 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/fotos/logo-dh.png">
   <link rel="preload" href="../assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=24">
+  <link rel="stylesheet" href="../assets/css/style.css?v=25">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="../assets/js/main.js?v=24" defer></script>
+  <script src="../assets/js/main.js?v=25" defer></script>
 </head>
 <body>
   <a href="#inhalt" class="skip-link">Zum Inhalt</a>
@@ -64,9 +64,27 @@
     <p class="menu-legal mono"><a href="../impressum/">Impressum</a><a href="../impressum/#datenschutz">Datenschutz</a></p>
   </div>
 
+  <aside class="side" aria-label="Seitenleiste">
+    <nav class="card side-card side-nav" aria-label="Hauptnavigation Desktop">
+      <a href="../" class="side-name">Dennis Hörtinger</a>
+      <div class="side-links"><a href="../leistungen/" class="side-link" aria-current="page">Leistungen</a><a href="../projekte/" class="side-link">Projekte</a><a href="../ueber-mich/" class="side-link">Über mich</a><a href="../notizen/" class="side-link">Notizen</a></div>
+      <a href="mailto:info@hoertinger.de" class="btn btn-primary btn-cta">Work with me</a>
+    </nav>
+    <section class="card side-card" aria-label="Über mich kurz">
+      <p class="label">Über mich</p>
+      <p class="side-text">IT Consultant aus Berlin. Seit zehn Jahren beschäftige ich mich damit, wie Menschen in Unternehmen mit Technik arbeiten.</p>
+      <a href="../ueber-mich/" class="more-link">Mehr über mich</a>
+    </section>
+        <section class="card side-card" aria-label="Projekte kurz">
+      <p class="label">Projekte</p>
+      <ul class="rows"><li><a href="../projekte/erp-und-e-commerce/" class="prow"><span class="prow-tile"><svg width="22" height="22" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="-10" y="-10" width="7" height="7" rx="1.5"/><rect x="3" y="-10" width="7" height="7" rx="1.5"/><rect x="-3.5" y="3" width="7" height="7" rx="1.5"/><path d="M-3 -6.5 H3 M-6.5 -3 L-2.5 3 M6.5 -3 L2.5 3"/></svg></span><span><span class="row-title">ERP und E-Commerce verbunden</span><span class="row-sub">ERP · SAP Business One · Shopify</span></span></a></li><li><a href="../projekte/hybrides-arbeiten/" class="prow"><span class="prow-tile"><svg width="22" height="22" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-6.5 7 H6.5 A4.6 4.6 0 0 0 7.2 -2.2 A6.6 6.6 0 0 0 -5.6 -3 A5 5 0 0 0 -6.5 7 Z"/></svg></span><span><span class="row-title">Hybrides Arbeiten in der Cloud</span><span class="row-sub">Cloud · Microsoft 365</span></span></a></li><li><a href="../projekte/kennzahlen/" class="prow"><span class="prow-tile"><svg width="22" height="22" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-10 10 H10"/><path d="M-7 6 V1 M-2.3 6 V-4 M2.3 6 V-1 M7 6 V-9" stroke-width="2.4"/></svg></span><span><span class="row-title">Kennzahlen für Abteilungen</span><span class="row-sub">Power BI · SAP Business One</span></span></a></li></ul>
+      <p class="row-end"><a href="../projekte/" class="more-link">Alle Projekte ansehen</a></p>
+    </section>
+  </aside>
+
   <main id="inhalt">
-    <div class="page">
-      <div class="shell">
+    <div class="page sub-c leist-c">
+      <div class="shell g-full">
         <section class="card sec-card page-head" data-reveal>
           <p class="label">Leistungen</p>
           <h1 class="h-page">IT Consulting für den Mittelstand.</h1>
@@ -75,73 +93,46 @@
         </section>
       </div>
 
-      <section id="arbeitsweise" class="sec shell stack" aria-labelledby="arbeit-head">
+      <section id="arbeitsweise" class="sec shell g-full" aria-labelledby="arbeit-head">
         <div class="card sec-card" data-reveal>
-          <p class="label">Arbeitsweise</p>
-          <h2 id="arbeit-head" class="h-sec" data-type>Wie ich arbeite.</h2>
-          <p class="body">Die vier Schritte bauen aufeinander auf: Aus einer fundierten Analyse entwickle ich eine Strategie. Daraus leiten wir gemeinsam konkrete Maßnahmen ab, die anschließend umgesetzt werden. Auf Wunsch begleite ich das Unternehmen auch darüber hinaus.</p>
+          <p class="label">Wie ich arbeite</p>
+          <h2 id="arbeit-head" class="h-sec" data-type>Vom Verstehen zum Verbessern.</h2>
+          <ol class="rows steps"><li><span class="step-no label" aria-hidden="true">01</span><div><h3 class="row-title">Analysieren</h3><p class="row-sub">Ich verschaffe mir einen Überblick über Abläufe, Systeme und Daten und spreche mit den Beteiligten.</p><p class="row-sub row-themen">Prozesse · Systeme und ERP · Schnittstellen · Infrastruktur · Automatisierung und KI</p><p class="row-sub row-erg"><b>Ergebnis:</b> eine Bestandsaufnahme mit Schwachstellen und Verbesserungspotenzial.</p></div></li><li><span class="step-no label" aria-hidden="true">02</span><div><h3 class="row-title">Strategie</h3><p class="row-sub">Ich entwickle eine Digital- und IT-Strategie, die zu deinen Zielen und Möglichkeiten passt.</p><p class="row-sub row-themen">Zielbild · Systeme und Technologien · Prozesse · Automatisierung und KI · Aufwand und Nutzen</p><p class="row-sub row-erg"><b>Ergebnis:</b> eine Strategie und eine priorisierte Roadmap.</p></div></li><li><span class="step-no label" aria-hidden="true">03</span><div><h3 class="row-title">Umsetzen</h3><p class="row-sub">Gemeinsam legen wir Maßnahmen, Reihenfolge und Budget fest. Ich steuere die Umsetzung.</p><p class="row-sub row-themen">Planung · Dienstleister · Projektleitung · Einführung · Schulung · auf Wunsch befristete IT-Leitung</p><p class="row-sub row-erg"><b>Ergebnis:</b> Lösungen, die im Alltag angenommen werden. Dokumentation, Zugänge und Verträge bleiben bei dir.</p></div></li><li><span class="step-no label" aria-hidden="true">04</span><div><h3 class="row-title">Begleiten</h3><p class="row-sub">Auf Wunsch bleibe ich Ansprechpartner und entwickle die IT mit dir weiter.</p><p class="row-sub row-themen">regelmäßige Prüfung · Hilfe bei Problemen · kleinere Anpassungen · Austausch mit der Geschäftsführung</p><p class="row-sub row-erg"><b>Ergebnis:</b> jemand, der die Zusammenhänge kennt und den Überblick behält.</p></div></li></ol>
         </div>
-        <div class="swipe-wrap" data-swipe><ul class="swipe swipe-steps" aria-label="Vier Schritte"><li class="card stepcard">
-            <p class="label">Schritt 1</p>
-            <h3>Analysieren.</h3>
-            <p class="body">Ich verschaffe mir einen Überblick über deine IT, die Abläufe im Unternehmen und die eingesetzten Systeme. Dazu spreche ich mit den Beteiligten und betrachte technische und organisatorische Zusammenhänge.</p>
-            <ul class="step-list"><li>Geschäftsprozesse und Zusammenarbeit</li><li>Systeme und Software, einschließlich ERP</li><li>Schnittstellen und Datenflüsse</li><li>Netzwerk, Hardware und Arbeitsplätze</li><li>Potenziale für Automatisierung und KI</li></ul>
-            <p class="step-result"><b class="strong">Ergebnis:</b> Eine fundierte Bestandsaufnahme mit einer Bewertung der bestehenden IT, erkannten Schwachstellen und konkreten Verbesserungspotenzialen.</p>
-          </li><li class="card stepcard">
-            <p class="label">Schritt 2</p>
-            <h3>Strategie.</h3>
-            <p class="body">Auf Grundlage der Analyse entwickle ich eine Digital- und IT-Strategie, die zu deinem Unternehmen, seinen Zielen und seinen Möglichkeiten passt. Ich zeige auf, welche Veränderungen sinnvoll sind, welche Lösungen infrage kommen und wie die IT langfristig aufgestellt werden sollte.</p>
-            <ul class="step-list"><li>Zielbild für die zukünftige IT und Systemlandschaft</li><li>Empfehlungen zu Systemen, Technologien und Infrastruktur</li><li>Optimierungspotenziale in Prozessen und Zusammenarbeit</li><li>Möglichkeiten für Automatisierung und KI</li><li>Einschätzung von Aufwand, Nutzen und Abhängigkeiten</li></ul>
-            <p class="step-result"><b class="strong">Ergebnis:</b> Eine fundierte Strategie und eine priorisierte Roadmap mit konkreten Handlungsempfehlungen als Grundlage für die weitere Planung.</p>
-          </li><li class="card stepcard">
-            <p class="label">Schritt 3</p>
-            <h3>Umsetzen.</h3>
-            <p class="body">Aus der Strategie leiten wir gemeinsam mit den Verantwortlichen die konkreten Maßnahmen ab. Wir legen fest, was zuerst angegangen wird, welche Ressourcen benötigt werden und in welchem Zeitraum die Umsetzung erfolgen soll. Ich übernehme anschließend die Steuerung der vereinbarten Projekte.</p>
-            <ul class="step-list"><li>Abstimmung der Maßnahmen und Prioritäten mit den Verantwortlichen</li><li>Zeit-, Ressourcen- und Budgetplanung</li><li>Auswahl und Steuerung geeigneter Dienstleister</li><li>Projektleitung und Qualitätssicherung</li><li>Einführung neuer Systeme und Anpassung bestehender Abläufe</li><li>Schulung und Unterstützung der Mitarbeitenden</li><li>Bei Bedarf befristete Übernahme der Leitung deiner IT- und Digitalisierungsthemen</li></ul>
-            <p class="step-result"><b class="strong">Ergebnis:</b> Eine abgestimmte Umsetzungsplanung und Lösungen, die im Unternehmen funktionieren und von den Mitarbeitenden angenommen werden. Dokumentation, Zugänge und Verträge bleiben bei dir.</p>
-          </li><li class="card stepcard">
-            <p class="label">Schritt 4</p>
-            <h3>Begleiten.</h3>
-            <p class="body">IT und Digitalisierung sind keine einmaligen Projekte. Anforderungen verändern sich, Systeme entwickeln sich weiter und neue Möglichkeiten entstehen. Auf Wunsch bleibe ich dein Ansprechpartner und unterstütze dich dabei, die IT kontinuierlich weiterzuentwickeln.</p>
-            <ul class="step-list"><li>Regelmäßige Überprüfung von Systemen und Prozessen</li><li>Bewertung neuer Anforderungen und Entwicklungen</li><li>Unterstützung bei Problemen und Abstimmung mit Dienstleistern</li><li>Begleitung kleinerer Anpassungen und Weiterentwicklungen</li><li>Regelmäßiger Austausch mit der Geschäftsführung</li></ul>
-            <p class="step-result"><b class="strong">Ergebnis:</b> Ein erfahrener Ansprechpartner, der die Zusammenhänge kennt, den Überblick behält und die Weiterentwicklung deiner IT begleitet.</p>
-          </li></ul></div>
+      </section>
+
+      <section class="sec shell g-full" aria-label="Herstellerunabhängig">
+        <div class="card quiet quiet-text" data-reveal>
+          <p class="haltung">Oft lässt sich mit dem Bestehenden mehr erreichen.</p>
+          <p class="body">Ich bin an keinen Hersteller gebunden: Microsoft, Google, SAP, Shopify oder Speziallösung. Entscheidend ist, was für dein Unternehmen funktioniert.</p>
+        </div>
       </section>
 
       <section id="kompetenzen" class="sec shell" aria-labelledby="komp-head">
         <div class="card sec-card" data-reveal>
           <p class="label">Kompetenzen</p>
-          <h2 id="komp-head" class="h-sec" data-type>Kompetenzen.</h2>
-          <ul class="rows krows"><li><svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="-2.2" cy="-2.2" r="7.6"/><path d="M3.3 3.3 L10 10" stroke-width="2.3"/></svg><div><h3 class="row-title">Digitalstrategie und IT-Architektur</h3><p class="row-sub">Analyse und Bewertung von Prozessen, Systemen, Daten und IT-Infrastruktur · Entwicklung von Digitalstrategien und IT-Roadmaps · Bewertung von Lösungsalternativen und Investitionen · Entscheidungsvorlagen für die Geschäftsführung</p></div></li><li><svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="-10" y="-10" width="7" height="7" rx="1.5"/><rect x="3" y="-10" width="7" height="7" rx="1.5"/><rect x="-3.5" y="3" width="7" height="7" rx="1.5"/><path d="M-3 -6.5 H3 M-6.5 -3 L-2.5 3 M6.5 -3 L2.5 3"/></svg><div><h3 class="row-title">ERP und E-Commerce</h3><p class="row-sub">Konzeption und Weiterentwicklung von ERP-Landschaften, unter anderem SAP Business One · Cloudbasierte ERP-Systeme · Shopify und E-Commerce-Plattformen · Produktdatenmanagement und Schnittstellen zwischen Systemen</p></div></li><li><svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-6.5 7 H6.5 A4.6 4.6 0 0 0 7.2 -2.2 A6.6 6.6 0 0 0 -5.6 -3 A5 5 0 0 0 -6.5 7 Z"/></svg><div><h3 class="row-title">Microsoft 365 und Cloud</h3><p class="row-sub">Migration bestehender IT-Infrastrukturen in die Microsoft Cloud · Microsoft 365, Teams und SharePoint · Netzwerk, Arbeitsplätze und Telefonie · Integration von Kassensystemen und weiteren Geschäftsanwendungen</p></div></li><li><svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-10 10 H10"/><path d="M-7 6 V1 M-2.3 6 V-4 M2.3 6 V-1 M7 6 V-9" stroke-width="2.4"/></svg><div><h3 class="row-title">Daten, Reporting und KI</h3><p class="row-sub">Datenstrategien und Datenmanagement · Reporting und Unternehmenssteuerung mit Power BI · Prozessautomatisierung mit der Microsoft Power Platform · Identifikation und Bewertung sinnvoller KI-Anwendungen</p></div></li><li><svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="-3.5" y="-11" width="7" height="7" rx="1.5"/><rect x="-11" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="4" width="7" height="7" rx="1.5"/><path d="M0 -4 V0 M-7.5 4 V0 H7.5 V4"/></svg><div><h3 class="row-title">Projektleitung und Umsetzung</h3><p class="row-sub">Leitung von ERP-, Cloud- und Infrastrukturprojekten · Auswahl, Bewertung und Steuerung von IT-Dienstleistern · Angebotsvergleiche und Vertragsverhandlungen · Budget-, Termin- und Qualitätskontrolle</p></div></li><li><svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-10 9 H-4.5 V3.5 H1 V-2 H6.5 V-7.5 H10"/><path d="M-10 9 H10"/></svg><div><h3 class="row-title">Wissenstransfer und Veränderung</h3><p class="row-sub">Konzeption und Durchführung von Anwenderschulungen · Onboarding und Wissenstransfer · Workshops für Teams und Führungskräfte · Begleitung bei der Einführung neuer Systeme und Arbeitsweisen</p></div></li><li><svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="-6" y="-11" width="12" height="22" rx="2.5"/><path d="M-2 7.5 H2"/></svg><div><h3 class="row-title">Nutzerzentrierte Anwendungen</h3><p class="row-sub">Analyse von Nutzeranforderungen und Arbeitsabläufen · Nutzerforschung und Entwicklung von Prototypen · Usability-Tests mit Nutzer*innen · Fachliche Abstimmung mit Design und Entwicklung</p></div></li></ul>
+          <h2 id="komp-head" class="h-sec" data-type>Womit ich dich unterstütze.</h2>
+          <ul class="rows lrows "><li><h3 class="row-title">Digitalstrategie und IT-Architektur</h3><p class="row-sub">Analyse, Strategie, Roadmap, Entscheidungsvorlagen für die Geschäftsführung.</p></li><li><h3 class="row-title">ERP und E-Commerce</h3><p class="row-sub">ERP-Landschaften (u. a. SAP Business One), Shopify, Produktdaten, Schnittstellen.</p></li><li><h3 class="row-title">Microsoft 365 und Cloud</h3><p class="row-sub">Cloud-Migration, Teams und SharePoint, Netzwerk, Arbeitsplätze, Telefonie, Kassensysteme und Geschäftsanwendungen.</p></li><li><h3 class="row-title">Daten, Reporting und KI</h3><p class="row-sub">Datenstrategie, Reporting und Unternehmenssteuerung mit Power BI, Power Platform, KI-Anwendungen bewerten.</p></li><li><h3 class="row-title">Projektleitung</h3><p class="row-sub">ERP-, Cloud- und Infrastrukturprojekte, Dienstleister, Verhandlungen, Budget und Qualität.</p></li><li><h3 class="row-title">Wissenstransfer und Veränderung</h3><p class="row-sub">Schulungen, Onboarding, Workshops, Einführung neuer Arbeitsweisen.</p></li><li><h3 class="row-title">Nutzerzentrierte Anwendungen</h3><p class="row-sub">Anforderungen, Prototypen, Usability-Tests mit Nutzer*innen.</p></li></ul>
           <p class="row-end"><a href="../projekte/" class="more-link">Projekte, in denen ich das gemacht habe</a></p>
-        </div>
-      </section>
-
-      <section class="sec shell" aria-labelledby="have-head">
-        <div class="card sec-card" data-reveal>
-          <p class="label">Herstellerunabhängig</p>
-          <h2 id="have-head" class="h-sec" data-type>Mit dem, was du hast.</h2>
-          <p class="body">Ich kenne unterschiedliche IT-Landschaften: Microsoft-, Google- und gemischte Umgebungen, ERP-Systeme wie SAP, E-Commerce mit Shopify und zahlreiche branchenspezifische Speziallösungen.</p><p class="body">Ich bin nicht auf bestimmte Hersteller oder Produkte festgelegt. Ich schaue mir an, was bereits vorhanden ist, was gut funktioniert und wo Veränderungen sinnvoll sind. Manchmal ist eine neue Lösung die richtige Antwort. Oft lässt sich aber auch mit dem Bestehenden mehr erreichen.</p><p class="body">Meine Empfehlungen richten sich danach, was für dein Unternehmen am besten funktioniert.</p>
         </div>
       </section>
 
       <section id="einstieg" class="sec shell" aria-labelledby="start-head">
         <div class="card sec-card" data-reveal>
-          <p class="label">Zusammenarbeit</p>
-          <h2 id="start-head" class="h-sec" data-type>Einstieg.</h2>
-          <p class="body">Eine Zusammenarbeit kann klein anfangen oder direkt ein größeres Vorhaben umfassen. Entscheidend ist, wo du gerade stehst und wobei du Unterstützung brauchst.</p>
-          <dl class="start-list"><div><dt>Erstgespräch</dt><dd>Wir sprechen über deine Situation, deine Fragen und mögliche nächste Schritte. Dabei klären wir, ob und wie ich dich unterstützen kann. Das Gespräch ist unverbindlich.</dd></div><div><dt>Kurzanalyse oder Workshop</dt><dd>Ein konkreter Einstieg mit einer klar umrissenen Fragestellung. Wir schauen uns ein bestimmtes Thema genauer an und erarbeiten erste Einschätzungen oder Lösungsansätze. Zum vereinbarten Festpreis.</dd></div><div><dt>Projekt für einen Unternehmensbereich</dt><dd>Wir analysieren die Ausgangssituation, entwickeln eine passende Strategie und begleiten die Umsetzung in einem ausgewählten Bereich. Typischer Zeitraum: zwei bis drei Monate.</dd></div><div><dt>Projekt für das ganze Unternehmen</dt><dd>Wir betrachten die IT und digitalen Prozesse unternehmensweit, entwickeln eine übergreifende Strategie und stimmen die Maßnahmen gemeinsam mit den Verantwortlichen ab. Anschließend begleite und steuere ich die Umsetzung. Typischer Zeitraum: vier bis sechs Monate.</dd></div></dl>
-          <p class="body">Den Umfang und das Honorar besprechen wir nach dem ersten Gespräch und stimmen sie individuell ab.</p>
+          <p class="label">Einstieg</p>
+          <h2 id="start-head" class="h-sec" data-type>Klein anfangen oder groß denken.</h2>
+          <ul class="rows lrows "><li><h3 class="row-title">Erstgespräch</h3><p class="row-sub">Wir klären, ob und wie ich dich unterstützen kann. Unverbindlich.</p></li><li><h3 class="row-title">Kurzanalyse oder Workshop</h3><p class="row-sub">Eine klar umrissene Frage, zum vereinbarten Festpreis.</p></li><li><h3 class="row-title">Projekt für einen Bereich</h3><p class="row-sub">Analyse, Strategie und Umsetzung, meist zwei bis drei Monate.</p></li><li><h3 class="row-title">Projekt für das ganze Unternehmen</h3><p class="row-sub">Unternehmensweit, mit Steuerung der Umsetzung, meist vier bis sechs Monate.</p></li></ul>
+          <p class="body row-end-text">Umfang und Honorar besprechen wir nach dem ersten Gespräch.</p>
         </div>
       </section>
-    </div>
-    <div class="shell contact-wrap is-tight">
-      <section class="contact" aria-label="Kontakt" data-reveal>
+
+      <div class="sec shell g-full">
+        <section class="card contact contact-white" aria-label="Kontakt" data-reveal>
         <h2>Was möchtest du verbessern?</h2>
-        <p class="contact-text">Du hast Fragen zu deiner IT, planst Veränderungen oder möchtest wissen, wo dein Unternehmen besser aufgestellt sein könnte?</p>
         <p class="contact-text">Schreib mir. Wir schauen gemeinsam, ob und wie ich dich unterstützen kann.</p>
-        <a href="mailto:info@hoertinger.de" class="btn btn-inv btn-cta">Schreib mir</a>
+        <a href="mailto:info@hoertinger.de" class="btn btn-primary btn-cta">Schreib mir</a>
       </section>
+      </div>
     </div>
   </main>
 

@@ -28,23 +28,24 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
   kein Technik-Bashing. Keine Kennzahlen, stattdessen Zitate aus Arbeitszeugnissen.
 
 ## Design
-- Maßgeblich ist CI V13, ergänzt um **V14 „kompakt“** (freigegeben 05.12.2026; SharePoint Website › Umsetzung ›
-  `2026-12-05_Uebergabe_CI-V14_kompakt.md`). Tokens oben in `assets/css/style.css`, V14-Block am Ende der Datei.
-- Farben: Eisgrau #EFF2F5 (Seitengrund), Weiß (Kacheln), Schwarz (Text, primäre Buttons, Kontakt),
-  Schiefer #56606B (Nebentext), Linie #D9DEE4. Klein-Blau #0000FF nur für Claim „better“, Cursor und Links.
-  Night nach V13/V14: #0F1214 / #939BA4 / #22272C.
+- Maßgeblich ist CI V13, ergänzt um **V14 Fassung 3 „Rhythmus“** (Variante C, freigegeben 07.12.2026; SharePoint Website › Umsetzung ›
+  `2026-12-05_Uebergabe_CI-V14_kompakt.md`, Fassung 3). Tokens oben in `assets/css/style.css`, gültiger V14-F3-Block am Ende der Datei.
+- Farben: Eisgrau #EFF2F5 (Seitengrund), Weiß (Kacheln), Schwarz (Text, primäre Buttons), Schiefer #56606B (Nebentext),
+  Linie #D9DEE4. Klein-Blau #0000FF nur für Claim „better“, Cursor und Links. Night: #0F1214 / #939BA4 / #22272C.
 - Keine Verläufe, keine Kreise, keine blauen Buttons. Radien 10 (Buttons, Felder), 12 (Karten), 8 (Segmente).
-  Ausnahme (Dennis, 02. und 05.12.2026): Menüleiste als zwei Pillen (Name, Burger) mit voller Rundung,
-  bündig mit den Kacheln (gleicher Seitenrand).
+- Menüleiste (mobil/Tablet): zwei Pillen (Name, Burger), bündig mit den Kacheln (Dennis, 07.12.2026: Pillen bleiben,
+  auch wenn V14 F3 eine weiße Leiste zeigt). Desktop ≥ 1024 px: linke Seitenspalte (Navigation mit „Work with me“,
+  Über-mich-Kurztext, drei Projekte), Inhalt rechts zweispaltig, wo sinnvoll (Entwurf „Porto-Rocha-Raster“).
 - Schrift (selbst gehostet): Space Grotesk 700 nur Claim/Monogramm, Geist für alles andere (Titel 600),
   Geist Mono nur für Labels (11/12 px, Versalien, +0,06 em).
-- V14-Maße: Seitenrand 8/12 px, Kachelabstand 8 px, Innenabstand 20/24 px. H1 26/36, H2 22/28, Kernsatz 24/40,
-  Listentitel 15/16, Fließtext 15/16 (nie kleiner als 15), Nebentext 13/14, Buttons 44 px hoch.
+- V14-F3-Maße mobil/Desktop: Seitenrand 8/12, Kachelabstand 8, Innenabstand 28/40. H1 30/40, H2 26/32,
+  Statement 34/56, Zitat 21/28, Listentitel 17/18, Fließtext 17/18, Listentext 15/16, Buttons 44 px hoch.
+- Je Kachel höchstens 2–3 Sätze Fließtext. Wechsel: dichte Liste → ruhige Fläche → Liste.
 - Text liegt IMMER auf einer weißen Karte (Dennis, 04.12.2026), auch der Kernsatz.
-- Zeilenlisten statt Einzelkacheln (Kompetenzen, Projekte, Werdegang), getrennt durch 1 px Linie.
-  Projekt-Zeile: 48 px Bildfläche (Eisgrau, Icon schwarz), Titel, Themen mit „ · “.
-- Tabs („Wie ich arbeite“, „Werte“): Segmentleiste nur Text, aktiv weiß. Keine Icons in Tabs.
-- Referenzen: ganze Karten wischen (Swipe), Quelle mit Zähler „1 / 8“.
+- Listen statt Tabs (Dennis, 07.12.2026): Schritte als nummerierte Liste (01–04), Kompetenzen, Werte, Werdegang, Projekte
+  als Zeilenlisten, getrennt durch 1 px Linie. Keine Tabs.
+- Ruhige Kacheln: Statement (nur der Satz, viel Luft) und Zitat (Label, Zitat groß, Quelle mit Zähler „1 / 8“, wischen).
+- Kontaktblock: weiße Kachel, schwarzer Button über volle Breite.
 - Light ist Standard, Night über `prefers-color-scheme`. Schatten nur an der Menüleiste beim Scrollen.
 - Bewegung: „better“ wird getippt, Cursor blinkt dauerhaft. Bei `prefers-reduced-motion` steht alles sofort.
 
