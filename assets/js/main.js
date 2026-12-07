@@ -1,4 +1,4 @@
-/* make work better – kleine Helfer für Menü, Menüleiste, Tabs, Zitate, Tippen, „Mehr lesen“ und Einblenden.
+/* make work better – kleine Helfer für Menüleiste, Menü, Referenzen, Claim, Cookie-Hinweis, „Mehr lesen“ und Einblenden.
    Ohne JavaScript bleibt alles lesbar und sichtbar. */
 (function () {
   'use strict';
@@ -82,79 +82,8 @@
     });
   }
 
-  /* ---------- Tabs (Arbeitsweise, Werte) ---------- */
-  document.querySelectorAll('[data-tabs]').forEach(function (box) {
-    var tabs = box.querySelectorAll('[role="tab"]');
-    var panels = box.querySelectorAll('[role="tabpanel"]');
-    function select(i, focus) {
-      var n = (i + tabs.length) % tabs.length;
-      tabs.forEach(function (t, k) {
-        t.setAttribute('aria-selected', String(k === n));
-        t.tabIndex = k === n ? 0 : -1;
-      });
-      panels.forEach(function (p, k) {
-        p.classList.toggle('is-active', k === n);
-        p.setAttribute('aria-hidden', String(k !== n));
-      });
-      if (focus) tabs[n].focus();
-      var bar = tabs[n].parentNode;
-      if (bar.scrollWidth > bar.clientWidth) {
-        bar.scrollTo({ left: Math.max(0, tabs[n].offsetLeft - bar.offsetLeft - 20), behavior: reduce ? 'auto' : 'smooth' });
-      }
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(i); });
-      t.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') { e.preventDefault(); select(i + 1, true); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); select(i - 1, true); }
-        if (e.key === 'Home') { e.preventDefault(); select(0, true); }
-        if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
-      });
-    });
-    select(0);
-  });
-
-  /* ---------- Swipe-Karten (Referenzen, Projekte, Leistungen) ---------- */
-  document.querySelectorAll('[data-swipe]').forEach(function (wrap) {
-    var track = wrap.querySelector('.swipe');
-    var items = Array.prototype.slice.call(track.children);
-    var count = wrap.querySelector('.swipe-count');
-    var prev = wrap.querySelector('[data-dir="-1"]');
-    var next = wrap.querySelector('[data-dir="1"]');
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function pos(i) { return items[i].offsetLeft - items[0].offsetLeft; }
-    function current() {
-      var x = track.scrollLeft, best = 0, d = Infinity;
-      items.forEach(function (el, i) { var dd = Math.abs(pos(i) - x); if (dd < d) { d = dd; best = i; } });
-      return best;
-    }
-    function update() {
-      var i = current();
-      if (count) count.textContent = (i + 1) + ' / ' + items.length;
-      if (prev) prev.disabled = track.scrollLeft <= 2;
-      if (next) next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-      var ctrl = wrap.querySelector('.swipe-ctrl');
-      if (ctrl) ctrl.hidden = track.scrollWidth <= track.clientWidth + 2;
-    }
-    [prev, next].forEach(function (b) {
-      if (!b) return;
-      b.addEventListener('click', function () {
-        var i = Math.max(0, Math.min(items.length - 1, current() + Number(b.dataset.dir)));
-        track.scrollTo({ left: pos(i), behavior: reduceMotion ? 'auto' : 'smooth' });
-      });
-    });
-    var raf = 0;
-    track.addEventListener('scroll', function () {
-      if (raf) return;
-      raf = requestAnimationFrame(function () { raf = 0; update(); });
-    }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  });
-
   /* ---------- Menü offen: Statusleiste (theme-color) weiß statt grau ---------- */
   (function () {
-    var menu = document.getElementById('menu');
     var metas = document.querySelectorAll('meta[name="theme-color"]');
     if (!menu || !metas.length) return;
     var orig = Array.prototype.map.call(metas, function (m) { return m.getAttribute('content'); });
@@ -182,25 +111,6 @@
     b.addEventListener('click', function () { setRef(q, b.getAttribute('aria-expanded') !== 'true'); });
   });
 
-  /* ---------- Zitate: eins nach dem anderen, endlos ---------- */
-  document.querySelectorAll('[data-quotes]').forEach(function (box) {
-    var items = box.querySelectorAll('.quote');
-    var count = box.querySelector('.quote-count');
-    var cur = 0;
-    function show(i) {
-      cur = (i + items.length) % items.length;
-      items.forEach(function (q) { setRef(q, false); });
-      items.forEach(function (q, k) {
-        q.classList.toggle('is-active', k === cur);
-        q.setAttribute('aria-hidden', String(k !== cur));
-      });
-      if (count) count.textContent = (cur + 1) + ' / ' + items.length;
-    }
-    box.querySelector('[data-dir="-1"]').addEventListener('click', function () { show(cur - 1); });
-    box.querySelector('[data-dir="1"]').addEventListener('click', function () { show(cur + 1); });
-    show(0);
-  });
-
   /* ---------- Claim: „better“ wird getippt, dann blinkt der Unterstrich ---------- */
   document.querySelectorAll('.claim-better').forEach(function (el) {
     var cursor = el.querySelector('.cursor');
@@ -225,8 +135,6 @@
     });
     setTimeout(function () { if (cursor) cursor.classList.add('is-blinking'); }, t + 60);
   });
-
-  /* Abschnittsüberschriften: kein Tipp-Effekt mehr (Dennis 07.12.2026). Nur „better“ im Claim wird getippt. */
 
   /* ---------- Google Analytics 4: lädt nur nach Zustimmung ---------- */
   var GA_ID = 'G-494G3RX0CJ';
