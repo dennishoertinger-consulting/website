@@ -44,7 +44,7 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
 - Schrift (selbst gehostet): Space Grotesk 700 nur Claim/Monogramm, Geist für alles andere (Titel 600),
   Geist Mono nur für Labels (11/12 px, Versalien, +0,06 em).
 - V14-F3-Maße mobil/Desktop: Seitenrand 8/12, Kachelabstand 8, Innenabstand 28/40. H1 30/40, H2 26/32,
-  Statement 34/56, Zitat 21/28, Listentitel 17/18, Fließtext 17/18, Listentext 15/16, Buttons 44 px hoch.
+  Statement 34/56, Zitat 19/22 (Dennis 08.12.2026, kleiner als V14 F3), Listentitel 17/18, Fließtext 17/18, Listentext 15/16, Buttons 44 px hoch.
 - Je Kachel höchstens 2–3 Sätze Fließtext. Wechsel: dichte Liste → ruhige Fläche → Liste.
 - Text liegt IMMER auf einer weißen Karte (Dennis, 04.12.2026), auch der Kernsatz.
 - Listen statt Tabs (Dennis, 07.12.2026): Schritte als nummerierte Liste (01–04), Kompetenzen, Werte, Werdegang, Projekte

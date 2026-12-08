@@ -1718,14 +1718,14 @@ html.js .ref-card .quote:not(.is-active) {
 :root {
   --rand: 8px; --kachel-gap: 8px; --kachel-pad: 28px;
   --pad-statement: 72px; --pad-zitat: 48px; --zeile-pad: 14px;
-  --fs-h1: 30px; --fs-h2: 26px; --fs-statement: 34px; --fs-zitat: 21px;
+  --fs-h1: 30px; --fs-h2: 26px; --fs-statement: 34px; --fs-zitat: 19px;
   --fs-h3: 17px; --fs-text: 17px; --fs-klein: 15px;
   --fs-label: 11px; --fs-button: 15px; --lh-text: 1.55;
 }
 @media (min-width: 1024px) {
   :root {
     --rand: 12px; --kachel-pad: 40px; --pad-statement: 120px; --pad-zitat: 72px; --zeile-pad: 16px;
-    --fs-h1: 40px; --fs-h2: 32px; --fs-statement: 56px; --fs-zitat: 28px;
+    --fs-h1: 40px; --fs-h2: 32px; --fs-statement: 56px; --fs-zitat: 22px;
     --fs-h3: 18px; --fs-text: 18px; --fs-klein: 16px; --fs-label: 12px; --fs-button: 16px;
   }
 }
@@ -1822,8 +1822,6 @@ html.js .ref-card .quote:not(.is-active) {
   gap: 20px;
 }
 .ref-quiet blockquote {
-  font-size: var(--fs-zitat);
-  line-height: 1.35;
   font-weight: 400;
   letter-spacing: -0.01em;
 }
