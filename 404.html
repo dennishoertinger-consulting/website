@@ -15,9 +15,9 @@
   <meta property="og:description" content="Vielleicht hat sich die Adresse geändert. Von der Startseite aus findest du alles wieder.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=58">
+  <link rel="stylesheet" href="/assets/css/style.css?v=59">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="/assets/js/main.js?v=58" defer></script>
+  <script src="/assets/js/main.js?v=59" defer></script>
 </head>
 <body>
   <a href="#inhalt" class="skip-link">Zum Inhalt</a>
@@ -59,17 +59,20 @@
 
   <main id="inhalt">
     <div class="page">
-      <section class="col nf">
-        <p class="code">404</p>
-        <h1>Diese Seite gibt es nicht.</h1>
-        <p class="lead">Vielleicht hat sich die Adresse geändert. Von der Startseite aus findest du alles wieder.</p>
-        <a href="/" class="btn btn-primary">Zur Startseite</a>
-      </section>
+      <div class="shell">
+        <section class="card sec-card page-head" data-reveal>
+          <p class="label">404</p>
+          <h1 class="h-page">Diese Seite gibt es nicht.</h1>
+          <p class="body">Vielleicht hat sich die Adresse geändert. Von der Startseite aus findest du alles wieder.</p>
+          <a href="/" class="btn btn-primary btn-block">Zur Startseite</a>
+        </section>
+      </div>
     </div>
-    <div class="shell contact-wrap">
-      <section class="contact" aria-label="Kontakt" data-reveal>
-        <h2>Du hast Lust, mit mir zu arbeiten?</h2>
-        <a href="mailto:info@hoertinger.de" class="btn btn-inv btn-cta">Schreib mir</a>
+    <div class="shell contact-wrap is-tight">
+      <section class="card contact contact-white" aria-label="Kontakt" data-reveal>
+        <h2>Lass uns sprechen.</h2>
+        <p class="contact-text">Ich freue mich darauf, dich und dein Unternehmen kennenzulernen.</p>
+        <a href="mailto:info@hoertinger.de" class="btn btn-primary btn-cta">Schreib mir</a>
       </section>
     </div>
   </main>
