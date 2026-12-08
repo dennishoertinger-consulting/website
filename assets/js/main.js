@@ -218,20 +218,32 @@
      aber die Anmeldung kommt an) und selbst auf /newsletter/danke/ weiterleiten. Ohne JavaScript schickt
      das Formular wie gewohnt direkt an Brevo. */
   document.querySelectorAll('form.newsletter').forEach(function (form) {
+    if (!window.fetch || !window.FormData) return;
     var status = form.querySelector('.nl-status');
+    var email = form.querySelector('input[name="EMAIL"]');
+    var fehler = 'Das hat nicht geklappt. Bitte prüfe deine E-Mail-Adresse.';
+    form.setAttribute('novalidate', '');
     form.addEventListener('submit', function (e) {
-      if (!window.fetch || !window.FormData) return;
       e.preventDefault();
+      if (status) status.textContent = '';
+      if (email && !email.checkValidity()) {
+        if (status) status.textContent = fehler;
+        email.focus();
+        return;
+      }
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
-      if (status) status.textContent = '';
       fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' })
         .then(function () {
           window.location.href = form.getAttribute('data-danke');
         })
         .catch(function () {
           btn.disabled = false;
-          if (status) status.textContent = 'Das hat nicht geklappt. Bitte prüfe deine Verbindung und versuch es noch einmal.';
+          if (status) status.textContent = fehler;
         });
     });
   });

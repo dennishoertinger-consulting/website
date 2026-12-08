@@ -2069,10 +2069,16 @@ html.js .ref-card .quote:not(.is-active) {
   display: grid;
   gap: 6px;
 }
+.nl-label {
+  font-size: var(--fs-klein);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--schwarz);
+}
 .nl-field input {
-  height: 44px;
+  height: 48px;
   padding: 0 14px;
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
   border-radius: var(--r-button);
   background: var(--grund);
   color: var(--schwarz);
@@ -2088,12 +2094,9 @@ html.js .ref-card .quote:not(.is-active) {
 .nl-field input:focus {
   outline: none;
   border-color: var(--schwarz);
-  box-shadow: 0 0 0 1px var(--schwarz);
-}
-.nl-field input:-webkit-autofill:focus {
-  box-shadow: 0 0 0 100px var(--grund) inset, 0 0 0 1px var(--schwarz);
 }
 .nl-consent {
+  margin-top: 4px;
   display: grid;
   grid-template-columns: 20px 1fr;
   gap: 12px;
@@ -2130,6 +2133,9 @@ html.js .ref-card .quote:not(.is-active) {
 .nl-consent input:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
+}
+.newsletter .btn-block {
+  margin-top: 8px;
 }
 .nl-status {
   margin: 0;
