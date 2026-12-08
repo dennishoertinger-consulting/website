@@ -310,7 +310,8 @@ b {
   width: var(--cursor-w);
   height: var(--cursor-h);
   margin-left: 0.08em;
-  vertical-align: var(--cursor-y);
+  /* Button ist Flex-Container: vertical-align greift nicht, daher auf die Grundlinie schieben */
+  transform: translateY(0.42em);
   background: var(--blau);
   opacity: 0;
   transition: opacity 0.15s;
@@ -942,10 +943,6 @@ html:not(.js) .quote-ctrl {
 }
 
 /* ---------- Leistungen ---------- */
-.steps {
-  display: grid;
-  gap: 12px;
-}
 
 /* ---------- Über mich ---------- */
 
@@ -1623,10 +1620,6 @@ html.js .ref-card .quote:not(.is-active) {
 
 /* Fußzeile: ohne Kachel, kompakt */
 
-.footer-nav a + a::before {
-  padding: 0 6px;
-  color: var(--schiefer);
-}
 
 .footer-legal button {
   font: inherit;
@@ -1746,10 +1739,9 @@ html.js .ref-card .quote:not(.is-active) {
 
 /* Listen: Schritte (nummeriert), Kompetenzen, Werte, Werdegang, Projekte */
 .lrows > li,
-.steps > li {
-  padding: var(--zeile-pad) 0;
-}
 .steps {
+  display: grid;
+  gap: 12px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1758,19 +1750,49 @@ html.js .ref-card .quote:not(.is-active) {
   display: grid;
   grid-template-columns: 32px 1fr;
   gap: 8px;
+  padding: var(--zeile-pad) 0;
 }
+/* Nummer in Größe und Zeilenhöhe des Schritt-Titels */
 .step-no {
-  padding-top: 0.35em;
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+@media (min-width: 900px) {
+  .steps > li {
+    grid-template-columns: 48px 1fr;
+  }
+}
+/* Themen und Ergebnis (Leistungen): zwei gleich gebaute Zeilen mit Label */
+.step-meta {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 0;
+}
+.step-meta div {
+  display: grid;
+  gap: 2px;
+}
+.step-meta dt {
+  padding-top: 0.2em;
+}
+.step-meta dd {
+  margin: 0;
+  font-size: var(--fs-klein);
+  line-height: 1.45;
+  color: var(--schiefer);
+}
+@media (min-width: 900px) {
+  .step-meta {
+    gap: 6px;
+  }
+  .step-meta div {
+    grid-template-columns: 96px 1fr;
+    gap: 16px;
+  }
 }
 .row-sub {
   line-height: 1.45;
-}
-.row-themen {
-  margin-top: 8px;
-}
-.row-erg b {
-  color: var(--schwarz);
-  font-weight: 600;
 }
 .trow {
   display: block;
@@ -1943,11 +1965,11 @@ html.js .ref-card .quote:not(.is-active) {
 .footer {
   max-width: var(--wrap);
   margin: 0 auto;
-  padding: 40px calc(var(--rand) + var(--kachel-pad)) calc(40px + env(safe-area-inset-bottom));
+  padding: 56px calc(var(--rand) + var(--kachel-pad)) calc(56px + env(safe-area-inset-bottom));
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 32px;
 }
 .footer-top {
   display: flex;
@@ -1975,13 +1997,13 @@ html.js .ref-card .quote:not(.is-active) {
 }
 .footer-nav a:not(:last-child)::after {
   content: '·';
-  padding: 0 7px;
+  padding: 0 12px;
   color: var(--schiefer);
 }
 .footer-legal {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
+  gap: 10px 24px;
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.06em;
