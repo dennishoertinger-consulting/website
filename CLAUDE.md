@@ -62,6 +62,12 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
 - Light ist Standard, Night über `prefers-color-scheme`. Schatten nur an der Menüleiste beim Scrollen.
 - Bewegung: nur „better“ im Claim wird getippt, Cursor blinkt dauerhaft. Überschriften tippen sich nicht (Dennis, 07.12.2026). Bei `prefers-reduced-motion` steht alles sofort.
 
+## Newsletter (Brevo, seit 08.12.2026)
+- Formular auf /notizen/ (eigenes HTML, kein Brevo-Skript). main.js sendet es im Hintergrund (fetch, no-cors) an
+  `266410c7.sibforms.com` und leitet auf `/newsletter/danke/`. Nach Klick auf den Bestätigungslink leitet Brevo auf
+  `/newsletter/bestaetigt/`. Beide Seiten dauerhaft noindex, nicht in der Sitemap. CSP: form-action und connect-src
+  für den Brevo-Host. Datenschutz Abschnitt 6.
+
 ## CSS und JS pflegen (gegen Überschreiben, seit 07.12.2026)
 - Bestehende Regel an ihrer Stelle ändern, nicht unten in der Datei neu überschreiben. Keine neuen Blöcke
   wie „Feinschliff“, „V14“ oder „Ausnahme Datum“ ans Dateiende hängen.

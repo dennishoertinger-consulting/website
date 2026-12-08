@@ -2131,6 +2131,14 @@ html.js .ref-card .quote:not(.is-active) {
   outline: 2px solid var(--link);
   outline-offset: 2px;
 }
+.nl-status {
+  margin: 0;
+  font-size: var(--fs-klein);
+  color: var(--schiefer);
+}
+.nl-status:empty {
+  display: none;
+}
 .nl-hp {
   position: absolute;
   left: -9999px;

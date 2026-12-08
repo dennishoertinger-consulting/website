@@ -213,6 +213,29 @@
     p.appendChild(b);
   });
 
+  /* ---------- Newsletter: im Hintergrund an Brevo senden, dann Danke-Seite ----------
+     Brevo antwortet ohne eigenes Skript nur mit JSON. Darum hier senden (no-cors: Antwort nicht lesbar,
+     aber die Anmeldung kommt an) und selbst auf /newsletter/danke/ weiterleiten. Ohne JavaScript schickt
+     das Formular wie gewohnt direkt an Brevo. */
+  document.querySelectorAll('form.newsletter').forEach(function (form) {
+    var status = form.querySelector('.nl-status');
+    form.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData) return;
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      if (status) status.textContent = '';
+      fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' })
+        .then(function () {
+          window.location.href = form.getAttribute('data-danke');
+        })
+        .catch(function () {
+          btn.disabled = false;
+          if (status) status.textContent = 'Das hat nicht geklappt. Bitte prüfe deine Verbindung und versuch es noch einmal.';
+        });
+    });
+  });
+
   /* ---------- „Mehr lesen“ ---------- */
   document.querySelectorAll('.more-btn').forEach(function (b) {
     var box = document.getElementById(b.getAttribute('aria-controls'));
