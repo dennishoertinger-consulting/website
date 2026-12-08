@@ -20,7 +20,8 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self'",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  // Newsletter-Anmeldung: main.js sendet das Formular im Hintergrund an Brevo und leitet dann auf /newsletter/danke/
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://266410c7.sibforms.com",
   "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
