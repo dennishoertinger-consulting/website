@@ -2039,7 +2039,7 @@ html.js .ref-card .quote:not(.is-active) {
 .btn-block {
   display: flex;
   width: 100%;
-  min-height: 56px;
+  min-height: 44px;
   box-sizing: border-box;
   justify-content: center;
   align-items: center;
@@ -2069,37 +2069,67 @@ html.js .ref-card .quote:not(.is-active) {
   display: grid;
   gap: 6px;
 }
-.nl-label {
-  font-size: 15px;
-  font-weight: 600;
-}
 .nl-field input {
-  height: 48px;
+  height: 44px;
   padding: 0 14px;
-  border: 1px solid var(--linie);
+  border: 1px solid transparent;
   border-radius: var(--r-button);
   background: var(--grund);
   color: var(--schwarz);
   font: inherit;
-  font-size: 17px;
+  font-size: var(--fs-text);
+  transition: border-color var(--t-hover) var(--ease);
 }
-.nl-field input:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 1px;
+/* Autofill des Browsers: keine blaue Fläche, gleiche Farben wie leere Felder */
+.nl-field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--schwarz);
+  box-shadow: 0 0 0 100px var(--grund) inset;
+}
+.nl-field input:focus {
+  outline: none;
+  border-color: var(--schwarz);
+  box-shadow: 0 0 0 1px var(--schwarz);
+}
+.nl-field input:-webkit-autofill:focus {
+  box-shadow: 0 0 0 100px var(--grund) inset, 0 0 0 1px var(--schwarz);
 }
 .nl-consent {
   display: grid;
   grid-template-columns: 20px 1fr;
-  gap: 10px;
-  font-size: 15px;
+  gap: 12px;
+  font-size: var(--fs-klein);
   line-height: 1.45;
   color: var(--schiefer);
 }
+/* Häkchen im Stil der Seite: Quadrat mit Linie, angehakt schwarz */
 .nl-consent input {
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
-  accent-color: #000;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  border: 1.5px solid var(--schiefer);
+  border-radius: 5px;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.nl-consent input:checked {
+  border-color: var(--schwarz);
+  background: var(--schwarz);
+}
+.nl-consent input:checked::after {
+  content: '';
+  width: 5px;
+  height: 9px;
+  margin-top: -2px;
+  border: solid var(--weiss);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.nl-consent input:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
 }
 .nl-hp {
   position: absolute;
