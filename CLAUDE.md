@@ -78,6 +78,9 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
 - Kein `!important`, keine Selektoren nur um Spezifität zu gewinnen. Gleicher Selektor nicht zweimal im selben Kontext.
 - Entscheidungen und Daten (wer, wann) stehen in dieser Datei, nicht als Kommentar-Historie im CSS.
   Kommentare im CSS beschreiben nur, was ein Block tut.
+- Neue Seiten und Bauteile vor dem Merge gegen das Gesamtsystem prüfen (Dennis 08.12.2026): nur Bauteile und
+  Stile, die es schon gibt; keine Einzelfälle (z. B. Label als blauer Link nur auf einer Seite). Screenshot neben eine
+  vergleichbare bestehende Seite legen und Abweichungen vorher nennen.
 - Nach Design-Runden mit mehreren Änderungen: vor dem Merge aufräumen und per Pixelvergleich prüfen
   (alle Seiten, 390/1024/1440 px, hell/dunkel, ganze Seite, Bewegung reduziert: vorher und nachher gleich).
 
