@@ -33,7 +33,7 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
 - Farben: Eisgrau #EFF2F5 (Seitengrund), Weiß (Kacheln), Schwarz (Text, primäre Buttons), Schiefer #56606B (Nebentext),
   Linie #D9DEE4. Klein-Blau #0000FF nur für Claim „better“, Cursor, Links und
   je ein Akzent in den Statements: „Bestehendes stärken“ (Startseite, 07.12.), „Evolution“ (Leistungen)
-  und „neues System“ (Über mich) (Dennis, 08.12.2026), im Zitat der Notiz „besser werden kann“ (Dennis 08.12.2026). Klasse `.akzent`. Night: #0F1214 / #939BA4 / #22272C.
+  und „neues System“ (Über mich) (Dennis, 08.12.2026), im Zitat der Notiz „Menschen mitnimmt“ (Dennis 08.12.2026). Klasse `.akzent`. Night: #0F1214 / #939BA4 / #22272C.
 - Keine Verläufe, keine Kreise, keine blauen Buttons. Radien 10 (Buttons, Felder), 12 (Karten), 8 (Segmente).
 - Menüleiste (mobil/Tablet): zwei Pillen (Name, Burger), bündig mit den Kacheln (Dennis, 07.12.2026: Pillen bleiben,
   auch wenn V14 F3 eine weiße Leiste zeigt). Mobil beim Runterscrollen 1:1 aus dem Bild geschoben (dabei ausgeblendet), erst beim
