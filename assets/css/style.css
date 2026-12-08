@@ -2060,9 +2060,30 @@ html.js .ref-card .quote:not(.is-active) {
 .note-text .h-sec {
   margin-top: 24px;
 }
+.note-text .h-sec:first-child {
+  margin-top: 0;
+}
 .note-text .body {
   margin-left: 0;
   margin-right: 0;
+}
+/* Leitsatz als eigene Zeile im Text: Claim-Schrift, „better“ und Cursor blau */
+.note-claim {
+  margin: 8px 0;
+  font-family: var(--font-marke);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.note-claim .akzent {
+  color: var(--blau);
+}
+.note-claim .cursor {
+  width: 0.5em;
+  height: 0.11em;
+  margin-left: 0.08em;
+  vertical-align: baseline;
 }
 
 
