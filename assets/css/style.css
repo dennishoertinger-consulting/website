@@ -853,45 +853,9 @@ html:not(.js) .quote-ctrl {
   }
 }
 
-/* ---------- Footer ---------- */
-
-.footer-nav {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.footer-nav a {
-  display: flex;
-  align-items: center;
-  transition: color var(--t-hover) var(--ease);
-}
-
 @media (hover: hover) {
-  .footer-nav a:hover {
-    color: var(--link);
-  }
-  .menu-legal a:hover,
-  .footer-legal a:hover {
+  .menu-legal a:hover {
     color: var(--schwarz);
-  }
-}
-@media (min-width: 900px) {
-  .footer {
-    padding: 64px 24px 48px;
-    gap: 28px;
-  }
-  .footer-top {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .footer-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    font-size: 14px;
-  }
-  .footer-nav a {
-    min-height: 0;
   }
 }
 
@@ -1618,15 +1582,6 @@ html.js .ref-card .quote:not(.is-active) {
   width: 100%;
 }
 
-/* Fußzeile: ohne Kachel, kompakt */
-
-
-.footer-legal button {
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-}
-
 /* Texte 07.12.2026: Projektkarten, Detailseiten, Kontakttext */
 .pcard2-link {
   display: grid;
@@ -1934,7 +1889,8 @@ html.js .ref-card .quote:not(.is-active) {
 
 /* ---------- Kopf- und Kontaktkacheln: Überschrift ohne Breitenbegrenzung ---------- */
 .page-head .h-page,
-.contact-white h2 {
+.contact-white h2,
+.ref-quiet .h-sec {
   max-width: none;
   margin-left: 0;
   margin-right: 0;
@@ -1963,23 +1919,23 @@ html.js .ref-card .quote:not(.is-active) {
   }
 }
 
-/* ---------- Fußzeile: ohne Kachel, bündig mit dem Text in den Kacheln ---------- */
+/* ---------- Fußzeile: ohne Kachel, drei Spalten (Marke, Seiten, Kontakt), darunter Rechtliches ---------- */
 .footer {
   max-width: var(--wrap);
   margin: 0 auto;
-  padding: 56px calc(var(--rand) + var(--kachel-pad)) calc(56px + env(safe-area-inset-bottom));
+  padding: 56px calc(var(--rand) + var(--kachel-pad)) calc(40px + env(safe-area-inset-bottom));
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
 }
-.footer-top {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+.footer-brand {
+  grid-column: 1 / -1;
 }
 .footer-claim {
+  margin: 0 0 12px;
   font-family: var(--font-marke);
   font-weight: 700;
   font-size: 18px;
@@ -1987,25 +1943,42 @@ html.js .ref-card .quote:not(.is-active) {
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
-.footer-nav {
-  display: flex;
-  flex-wrap: wrap;
+.footer-who {
+  margin: 0;
   font-size: 15px;
-  font-weight: 400;
-  line-height: 1.4;
-}
-.footer-nav a {
-  min-height: 0;
-}
-.footer-nav a:not(:last-child)::after {
-  content: '·';
-  padding: 0 12px;
+  line-height: 1.5;
   color: var(--schiefer);
 }
-.footer-legal {
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.footer-col .label {
+  margin-bottom: 4px;
+}
+.footer-col a {
+  color: var(--schwarz);
+  transition: color var(--t-hover) var(--ease);
+}
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--linie);
+}
+.footer-legal,
+.footer-copy {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 24px;
+  margin: 0;
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.06em;
@@ -2014,24 +1987,39 @@ html.js .ref-card .quote:not(.is-active) {
   color: var(--schiefer);
 }
 .footer-legal a,
-.footer-legal button,
-.footer-legal span {
+.footer-legal button {
   color: var(--schiefer);
 }
-@media (min-width: 1024px) {
-  .footer-top {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
+.footer-legal button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+@media (hover: hover) {
+  .footer-col a:hover {
+    color: var(--link);
+  }
+  .footer-legal a:hover,
+  .footer-legal button:hover {
+    color: var(--schwarz);
+  }
+}
+@media (min-width: 900px) {
+  .footer-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .footer-brand {
+    grid-column: auto;
   }
   .footer-claim {
     font-size: 20px;
   }
-  .footer-nav {
+  .footer-who,
+  .footer-col {
     font-size: 16px;
   }
-  .footer-legal {
+  .footer-legal,
+  .footer-copy {
     font-size: 12px;
   }
 }

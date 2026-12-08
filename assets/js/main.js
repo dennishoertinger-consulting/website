@@ -210,8 +210,7 @@
     b.className = 'consent-open';
     b.textContent = 'Cookie-Einstellungen';
     b.addEventListener('click', function () { showBanner(true); });
-    var last = p.lastElementChild;
-    p.insertBefore(b, last);
+    p.appendChild(b);
   });
 
   /* ---------- „Mehr lesen“ ---------- */
