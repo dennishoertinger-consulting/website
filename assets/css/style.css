@@ -1303,6 +1303,12 @@ html.js .sec-card .more:not(.is-open) {
 .about-intro .more-btn {
   align-self: flex-start;
 }
+/* Variante Notiz: Text links, Foto rechts; mobil Foto trotzdem oben */
+@media (max-width: 899px) {
+  .foto-rechts .about-photo {
+    order: -1;
+  }
+}
 
 @media (min-width: 900px) {
   .about-grid {
