@@ -54,6 +54,10 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
   als Zeilenlisten, getrennt durch 1 px Linie. Keine Tabs.
 - Ruhige Kacheln: Statement (nur der Satz, viel Luft) und Zitat (Label, Zitat groß, Quelle mit Zähler „1 / 8“, wischen).
 - Kontaktblock: weiße Kachel, schwarzer Button über volle Breite.
+- Referenzen: Label „Referenzen“, H2 „Wie andere die Zusammenarbeit erlebt haben.“, darunter Zitat (Dennis 08.12.2026).
+- Fußzeile (Dennis 08.12.2026): ohne Kachel; drei Spalten Marke (Claim, Name, „IT Consultant, Berlin“) · Seiten · Kontakt
+  (Mail, LinkedIn sobald URL da); darunter Linie, links Impressum/Datenschutz/Cookie-Einstellungen, rechts ©. Mobil:
+  Marke oben, Seiten und Kontakt nebeneinander.
 - Light ist Standard, Night über `prefers-color-scheme`. Schatten nur an der Menüleiste beim Scrollen.
 - Bewegung: nur „better“ im Claim wird getippt, Cursor blinkt dauerhaft. Überschriften tippen sich nicht (Dennis, 07.12.2026). Bei `prefers-reduced-motion` steht alles sofort.
 
