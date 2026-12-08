@@ -2045,14 +2045,6 @@ html.js .ref-card .quote:not(.is-active) {
   margin-right: 0;
 }
 
-/* ---------- Kachel-Aktionen: Button und Link nebeneinander ---------- */
-.card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 24px;
-  margin-top: 8px;
-}
 
 /* ---------- Newsletter-Anmeldung (Notizen): eigenes Formular, sendet direkt an Brevo, lädt nichts Externes ---------- */
 .newsletter .nl-fields {
