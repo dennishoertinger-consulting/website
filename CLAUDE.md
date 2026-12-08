@@ -38,7 +38,7 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
   auch wenn V14 F3 eine weiße Leiste zeigt). Mobil beim Runterscrollen 1:1 aus dem Bild geschoben (dabei ausgeblendet), erst beim
   Hochscrollen gefüllt zurück. Desktop = One-Pager wie mobil: eine Spalte, mittig, 1040 px breit für Menüleiste, Kacheln und Fußzeile
   (gleiche Kanten); Text in Kacheln max. 40em. Menüleiste dort fest stehend (Dennis, 07.12.2026).
-- Startseite (Reihenfolge): Kopf (Desktop: Claim-Kachel + Foto) → Über mich (mit „Schreib mir“ + „Mehr über mich“)
+- Startseite (Reihenfolge): Kopf (Desktop: Claim-Kachel + Foto) → Über mich (nur Link „Mehr über mich“, kein Button; Dennis 08.12.2026)
   → Wie ich arbeite → Statement → Kompetenzen → Zitat → Projekte (Zeilen mit 48-px-Icon) → Kontakt.
   Desktop-Seitenspalte („Porto-Rocha-Raster“) ist zurückgestellt, nicht verworfen: `assets/css/archiv-desktop-seitenspalte.css`.
 - Schrift (selbst gehostet): Space Grotesk 700 nur Claim/Monogramm, Geist für alles andere (Titel 600),
