@@ -32,13 +32,16 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
   `2026-12-05_Uebergabe_CI-V14_kompakt.md`, Fassung 3). Tokens oben in `assets/css/style.css`, gültiger V14-F3-Block am Ende der Datei.
 - Farben: Eisgrau #EFF2F5 (Seitengrund), Weiß (Kacheln), Schwarz (Text, primäre Buttons), Schiefer #56606B (Nebentext),
   Linie #D9DEE4. Klein-Blau #0000FF nur für Claim „better“, Cursor, Links und
-  „Bestehendes stärken“ im Statement der Startseite (Dennis, 07.12.2026). Night: #0F1214 / #939BA4 / #22272C.
+  je ein Akzent in den Statements: „Bestehendes stärken“ (Startseite, 07.12.), „Evolution“ (Leistungen)
+  und „neues System“ (Über mich) (Dennis, 08.12.2026). Klasse `.akzent`. Night: #0F1214 / #939BA4 / #22272C.
 - Keine Verläufe, keine Kreise, keine blauen Buttons. Radien 10 (Buttons, Felder), 12 (Karten), 8 (Segmente).
 - Menüleiste (mobil/Tablet): zwei Pillen (Name, Burger), bündig mit den Kacheln (Dennis, 07.12.2026: Pillen bleiben,
   auch wenn V14 F3 eine weiße Leiste zeigt). Mobil beim Runterscrollen 1:1 aus dem Bild geschoben (dabei ausgeblendet), erst beim
   Hochscrollen gefüllt zurück. Desktop = One-Pager wie mobil: eine Spalte, mittig, 1040 px breit für Menüleiste, Kacheln und Fußzeile
   (gleiche Kanten); Text in Kacheln max. 40em. Menüleiste dort fest stehend (Dennis, 07.12.2026).
-- Startseite (Reihenfolge): Kopf (Desktop: Claim-Kachel + Foto) → Über mich (nur Link „Mehr über mich“, kein Button; Dennis 08.12.2026)
+- Projekttitel ohne Punkt (Titel, keine Sätze; Dennis 08.12.2026).
+- Startseite (Reihenfolge): Kopf (Desktop: Claim-Kachel + Foto) → Über mich (nur Link „Mehr über mich“, kein Button; Dennis 08.12.2026;
+  gilt auch, wenn die Textdatei noch einen Button nennt)
   → Wie ich arbeite → Statement → Kompetenzen → Zitat → Projekte (Zeilen mit 48-px-Icon) → Kontakt.
   Desktop-Seitenspalte („Porto-Rocha-Raster“) ist zurückgestellt, nicht verworfen: `assets/css/archiv-desktop-seitenspalte.css`.
 - Schrift (selbst gehostet): Space Grotesk 700 nur Claim/Monogramm, Geist für alles andere (Titel 600),
