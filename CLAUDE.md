@@ -16,6 +16,9 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
   Die Dateinamen bleiben gleich (Dateien werden überschrieben). Maßgeblich ist die erste Zeile jeder Datei
   („Fassung N“, Datum) und das Änderungsdatum der Datei selbst. Nicht auf die SharePoint-Suche verlassen
   (deren Index hinkt hinterher), sondern jede Datei im Ordner einzeln öffnen.
+- Nach jeder Arbeitsrunde eine Übergabe für Marketing schreiben (Dennis 08.12.2026): SharePoint Website › Umsetzung ›
+  `JJJJ-MM-TT_Uebergabe_Development-an-Marketing.md` (gibt es die Datei vom selben Tag schon, dort ergänzen). Inhalt:
+  was live ist, bewusste Abweichungen von Textdateien, was Marketing prüfen oder liefern soll, Hinweise für künftige Texte.
 - Niemals private Daten (Privatadresse, private E-Mail, Fotos Dritter) committen.
 - Datenschutz/DSGVO hat höchste Priorität: keine externen Ressourcen. Einzige Ausnahme: Google Analytics 4,
   lädt nur nach Einwilligung im Hinweis (Entscheidung Dennis, 25.11.2026). Ohne Zustimmung keine Cookies, kein Tracking.
