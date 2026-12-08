@@ -53,7 +53,8 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
 - Listen statt Tabs (Dennis, 07.12.2026): Schritte als nummerierte Liste (01–04), Kompetenzen, Werte, Werdegang, Projekte
   als Zeilenlisten, getrennt durch 1 px Linie. Keine Tabs.
 - Ruhige Kacheln: Statement (nur der Satz, viel Luft) und Zitat (Label, Zitat groß, Quelle mit Zähler „1 / 8“, wischen).
-- Kontaktblock: weiße Kachel, schwarzer Button über volle Breite.
+- Kontaktblock: weiße Kachel, schwarzer Button über volle Breite. Auf allen Seiten „Lass uns sprechen.“ + „Ich freue mich darauf,
+  dich und dein Unternehmen kennenzulernen.“ (Dennis 08.12.2026, auch wenn Textdateien noch „Was möchtest du verbessern?“ nennen).
 - Referenzen: Label „Referenzen“, H2 „Wie andere die Zusammenarbeit erlebt haben.“, darunter Zitat (Dennis 08.12.2026).
 - Fußzeile (Dennis 08.12.2026): ohne Kachel; drei Spalten Marke (Claim, Name, „IT Consultant, Berlin“) · Seiten · Kontakt
   (Mail, LinkedIn sobald URL da); darunter Linie, links Impressum/Datenschutz/Cookie-Einstellungen, rechts ©. Mobil:
