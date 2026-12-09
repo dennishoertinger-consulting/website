@@ -1,0 +1,75 @@
+/* Druckansicht: nur mit media="print" eingebunden. Ruhiger Lebenslauf auf weißem Papier. */
+@page {
+  margin: 16mm 14mm;
+}
+html,
+body {
+  background: #fff;
+  color: #000;
+}
+
+/* Bedienelemente und Bildschirm-Navigation ausblenden */
+.skip-link,
+.nav,
+.menu,
+.consent,
+.footer-cols,
+.btn-block,
+.row-end,
+.prow-tile {
+  display: none;
+}
+
+/* Einblenden beim Scrollen: im Druck steht alles sofort */
+html.js [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Kopf: Foto klein neben dem Text */
+.about-grid {
+  display: grid;
+  grid-template-columns: 34mm 1fr;
+  gap: 8mm;
+  align-items: start;
+}
+.about-photo {
+  height: 45mm;
+}
+
+/* Karten ohne Fläche, nur Abstand */
+.card {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.sec {
+  margin-top: 0;
+  padding-top: 10mm;
+}
+.rows > li {
+  break-inside: avoid;
+}
+h2,
+.label {
+  break-after: avoid;
+}
+
+/* Projekte: Zeilen ohne Kachel, Link nicht farbig */
+.prow {
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Kontakt: statt Button die Adresse */
+.contact .btn {
+  display: none;
+}
+.contact-text::after {
+  content: " Kontakt: info@hoertinger.de";
+}

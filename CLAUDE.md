@@ -87,6 +87,13 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
 - Nach Design-Runden mit mehreren Änderungen: vor dem Merge aufräumen und per Pixelvergleich prüfen
   (alle Seiten, 390/1024/1440 px, hell/dunkel, ganze Seite, Bewegung reduziert: vorher und nachher gleich).
 
+## Bewerberseite `/profil-r8kx4/` (seit 09.12.2026)
+- Versteckte Seite für Bewerbungen (Briefing Dennis 09.12.2026). Nirgends verlinken, nicht in `sitemap.xml`,
+  nicht in `robots.txt`. `noindex, nofollow` bleibt dauerhaft. Link nur in Bewerbungen und privater Signatur.
+- Ausnahme von „Sprache und Inhalt“ nur für diese Seite: Ich-Form, Rollentitel und Zahlen wie im Lebenslauf.
+- Keine Zeugnisse, Privatadresse, Telefonnummer, Gehalt oder Freelance-Preise auf die Seite oder in die PDF (Repo ist öffentlich).
+- Druckansicht über `assets/css/druck.css` (nur `media="print"`, nur auf dieser Seite eingebunden).
+
 ## Technik
 - Relative Pfade in allen Seiten (funktioniert lokal, unter Unterordner und mit Domain).
 - Ausnahme: `404.html` nutzt absolute Pfade `/`.
