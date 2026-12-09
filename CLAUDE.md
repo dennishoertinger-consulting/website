@@ -42,6 +42,8 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
   auch wenn V14 F3 eine weiße Leiste zeigt). Mobil beim Runterscrollen 1:1 aus dem Bild geschoben (dabei ausgeblendet), erst beim
   Hochscrollen gefüllt zurück. Desktop = One-Pager wie mobil: eine Spalte, mittig, 1040 px breit für Menüleiste, Kacheln und Fußzeile
   (gleiche Kanten); Text in Kacheln max. 40em. Menüleiste dort fest stehend (Dennis, 07.12.2026).
+- Notiz-Kopf: immer wie „Warum ich mich selbstständig gemacht habe“ mit Foto rechts (`about-grid foto-rechts`), bis auf Weiteres
+  immer dasselbe Foto `dennis-sitzend-*` (Dennis 09.12.2026).
 - Grafik in Notizen (Dennis 09.12.2026): `figure.grafik` im Textblock, Bild über die volle Textbreite, ohne Rahmen und Schatten.
   PNG 1x/2x in `assets/grafiken/`, der eisgraue Rand der Marketing-Datei wird beim Einbau abgeschnitten. Quelle darunter als `.note-src`.
 - Projekttitel ohne Punkt (Titel, keine Sätze; Dennis 08.12.2026).
