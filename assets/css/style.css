@@ -1964,6 +1964,22 @@ html.js .ref-card .quote:not(.is-active) {
   margin-left: 0;
   margin-right: 0;
 }
+/* Grafik im Text: Bild über die volle Textbreite, ohne Rahmen und Schatten */
+.grafik {
+  margin: 24px 0;
+}
+.grafik img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-button);
+}
+/* Quellenangabe klein unter dem Text */
+.note-src {
+  margin-top: 24px;
+  font-size: var(--fs-klein);
+  color: var(--schiefer);
+}
 /* Leitsatz als eigene Zeile im Text: Claim-Schrift, „better“ und Cursor blau */
 .note-claim {
   margin: 8px 0;
