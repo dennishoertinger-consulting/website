@@ -1,11 +1,16 @@
 /* Druckansicht: nur mit media="print" eingebunden. Ruhiger Lebenslauf auf weißem Papier. */
 @page {
+  size: A4;
   margin: 16mm 14mm;
 }
 html,
 body {
   background: #fff;
   color: #000;
+}
+/* Schrift im Druck etwas kleiner als am Bildschirm */
+body {
+  zoom: 0.85;
 }
 
 /* Bedienelemente und Bildschirm-Navigation ausblenden */
