@@ -93,6 +93,12 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
 - Ausnahme von „Sprache und Inhalt“ nur für diese Seite: Ich-Form, Rollentitel und Zahlen wie im Lebenslauf.
 - Keine Zeugnisse, Privatadresse, Telefonnummer, Gehalt oder Freelance-Preise auf die Seite oder in die PDF (Repo ist öffentlich).
 - Druckansicht über `assets/css/druck.css` (nur `media="print"`, nur auf dieser Seite eingebunden).
+- Eigene Mini-Website (Dennis 10.12.2026): Menü nur Profil · Projekte · Kontakt, Fußzeile ohne Freelancer-Seiten.
+  Unter `profil-r8kx4/projekte/` liegen Kopien der fünf öffentlichen Projektseiten und der Übersicht (noindex, ohne canonical,
+  Kontakttext „Arbeitszeugnisse sende ich gern auf Anfrage.“). Ändert sich ein Projekt in `projekte/` oder in
+  `Texte/4_Projekte`, die Kopie im selben PR mitziehen.
+- `lebenslauf-dennis-hoertinger.pdf` wird aus der Druckansicht erzeugt (Chrome, A4, ohne Kopf-/Fußzeile). Nach jeder
+  Textänderung auf der Profilseite neu erzeugen.
 
 ## Technik
 - Relative Pfade in allen Seiten (funktioniert lokal, unter Unterordner und mit Domain).
