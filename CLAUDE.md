@@ -44,6 +44,10 @@ Einzige Ausnahme: Die Zugangscode-Verschlüsselung läuft nur in GitHub Actions 
   (gleiche Kanten); Text in Kacheln max. 40em. Menüleiste dort fest stehend (Dennis, 07.12.2026).
 - Notiz-Kopf: immer wie „Warum ich mich selbstständig gemacht habe“ mit Foto rechts (`about-grid foto-rechts`), bis auf Weiteres
   immer dasselbe Foto `dennis-sitzend-*` (Dennis 09.12.2026).
+- Karussell-Notiz (Dennis 15.12.2026, „Betrug am Handy“): Story-Folien von Marketing 1:1 als HTML-Folien im Bauteil
+  `.karussell` (9:16, mobil wischen, Desktop Pfeile, Zähler „1 / 13“). Kopf dann ohne Foto (Kachel über volle Breite).
+  Kreise, Blauflächen und Illustrationen der Story gelten nur innerhalb der Folien. Maße der Folien in `calc(N * var(--u))`
+  (1080 px Folienbreite), Bilder in `assets/fotos/` bzw. `assets/grafiken/`, keine Google-Fonts-Links aus dem Canvas übernehmen.
 - Grafik in Notizen (Dennis 09.12.2026): `figure.grafik` im Textblock, Bild über die volle Textbreite, ohne Rahmen und Schatten.
   PNG 1x/2x in `assets/grafiken/`, der eisgraue Rand der Marketing-Datei wird beim Einbau abgeschnitten. Quelle darunter als `.note-src`.
 - Projekttitel ohne Punkt (Titel, keine Sätze; Dennis 08.12.2026).
