@@ -261,6 +261,30 @@
     });
   });
 
+  /* ---------- Karussell: Pfeile und Zähler ---------- */
+  document.querySelectorAll('[data-karussell]').forEach(function (k) {
+    var spur = k.querySelector('.karussell-spur');
+    var folien = spur.children;
+    var pfeile = k.querySelectorAll('.karussell-pfeil');
+    var zaehler = k.querySelector('.karussell-zaehler');
+    function index() { return Math.round(spur.scrollLeft / spur.clientWidth); }
+    function zeigen() {
+      var i = index();
+      zaehler.textContent = (i + 1) + ' / ' + folien.length;
+      pfeile[0].disabled = i === 0;
+      pfeile[1].disabled = i === folien.length - 1;
+    }
+    pfeile.forEach(function (p) {
+      p.hidden = false;
+      p.addEventListener('click', function () {
+        var ziel = index() + Number(p.getAttribute('data-richtung'));
+        spur.scrollTo({ left: ziel * spur.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+    spur.addEventListener('scroll', function () { window.requestAnimationFrame(zeigen); }, { passive: true });
+    zeigen();
+  });
+
   /* ---------- Einblenden beim Scrollen ---------- */
   var els = document.querySelectorAll('[data-reveal]');
   if (!hasIO) {
