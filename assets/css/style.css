@@ -1974,6 +1974,76 @@ html.js .ref-card .quote:not(.is-active) {
   height: auto;
   border-radius: var(--r-button);
 }
+/* Karussell: Folien im Hochformat 9:16, wischen (Scroll-Snap), auf breiten Schirmen Pfeile */
+.karussell {
+  padding: var(--kachel-pad) 0;
+}
+.karussell-buehne {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+.karussell-spur {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  width: min(100% - 2 * var(--kachel-pad), 486px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 8px;
+}
+.karussell-spur::-webkit-scrollbar {
+  display: none;
+}
+.folie {
+  --u: calc(100cqw / 1080);
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  color: #000000;
+}
+.karussell-pfeil {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-button);
+  background: var(--grund);
+  color: var(--schwarz);
+}
+.karussell-pfeil[hidden] {
+  display: none;
+}
+.karussell-pfeil:disabled {
+  opacity: 0.35;
+}
+.karussell-zaehler {
+  margin-top: 16px;
+  text-align: center;
+}
+@media (max-width: 899px) {
+  .karussell {
+    padding: 0 0 16px;
+  }
+  .karussell-spur {
+    width: 100%;
+    border-radius: var(--r-karte) var(--r-karte) 0 0;
+  }
+  .karussell-pfeil {
+    display: none;
+  }
+}
 /* Quellenangabe klein unter dem Text */
 .note-src {
   margin-top: 24px;
